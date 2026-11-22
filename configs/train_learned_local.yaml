@@ -1,0 +1,26 @@
+# Train LearnedDefog locally on scene-split synthetic fog pairs (no data leakage)
+seed: 42
+device: cuda
+data_mode: scene_pairs
+arch: resdehaze # aodnet | resdehaze
+dataset_root: /home/lys/Desktop/robotvision&ai_perception_dataset
+no_fog_root: /home/lys/Desktop/robotvision&ai_perception_original_rgb_no_fog
+clean_cache_dir: data/clean_cache
+out_dir: runs/train_learned_local
+frame_stride: 6
+crop_size: 256
+batch_size: 16
+num_workers: 4
+epochs: 20
+lr: 0.001
+time_limit_hours: 11.0
+
+train_scenes:
+  scene_01: S01_meat_multi_static
+  scene_02: S02_meat_single_static
+  scene_04: S04_meat_multi_moving
+  scene_05: S05_icebox_static
+
+val_scenes:
+  scene_03: S03_meat_single_moving
+  scene_06: S06_icebox_moving

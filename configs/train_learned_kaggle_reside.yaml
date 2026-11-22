@@ -1,0 +1,16 @@
+# Train LearnedDefog on Kaggle using public RESIDE-6K dataset (`kmljts/reside-6k`)
+# Automatically saves ckpt_last.pt every epoch and stops safely at 11h (< 12h Kaggle limit).
+seed: 42
+device: cuda
+data_mode: reside
+arch: resdehaze # aodnet | resdehaze
+train_dir: /kaggle/input/reside-6k/RESIDE-6K/train
+val_dir: /kaggle/input/reside-6k/RESIDE-6K/test
+out_dir: /kaggle/working/runs/train_reside6k
+crop_size: 256
+batch_size: 16
+num_workers: 4
+epochs: 60
+lr: 0.001
+time_limit_hours: 11.0
+resume: null # Set to /kaggle/input/<prev-version-output>/runs/train_reside6k/ckpt_last.pt to resume

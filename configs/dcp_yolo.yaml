@@ -1,0 +1,29 @@
+# Stage 2-1 local config: Defog + YOLO (+ ByteTrack extension)
+# Keep detector weights, conf, classes, seed IDENTICAL across all 4 defog conditions!
+seed: 42
+scene_dir: /home/lys/Desktop/robotvision&ai_perception_dataset/scene_10
+out_dir: runs/dcp_yolo_scene10
+stride: 1
+save_restored: false
+save_vis: false
+defog:
+  name: dcp # identity | clahe | dcp | learned
+  kwargs:
+    patch: 15
+    omega: 0.95
+    t0: 0.1
+    use_guided_filter: true
+detector:
+  weights: yolov8n.pt
+  conf: 0.25 # Fixed across all 4 conditions
+  device: cuda
+  classes: [0, 56, 63] # person, chair, laptop (COCO class IDs)
+  imgsz: 640
+tracker:
+  name: bytetrack # sort | bytetrack
+  kwargs:
+    high_thresh: 0.45
+    low_thresh: 0.10
+    new_track_thresh: 0.45
+    max_age: 30
+    min_hits: 2

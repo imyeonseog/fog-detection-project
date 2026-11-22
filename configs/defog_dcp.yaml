@@ -1,0 +1,16 @@
+# Stage 1-3 local config (copy & change defog.name: identity | clahe | dcp | learned)
+seed: 42
+scene_dir: /home/lys/Desktop/robotvision&ai_perception_dataset/scene_10
+out_dir: runs/defog_dcp_scene10
+clean_video: /home/lys/Desktop/robotvision&ai_perception_original_rgb_no_fog/S07_warehouse_entry_30s/original_rgb_no_fog.mp4
+stride: 1
+save_frames: true
+defog:
+  name: dcp
+  kwargs:
+    patch: 15
+    omega: 0.95
+    t0: 0.1
+    guided_radius: 60
+    guided_eps: 0.001
+    use_guided_filter: true

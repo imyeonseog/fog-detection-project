@@ -1,0 +1,57 @@
+# Scene-level train / val / test split (Stage 1-2)
+# Strictly split by scene to prevent adjacent-frame data leakage.
+
+dataset_root: /home/lys/Desktop/robotvision&ai_perception_dataset
+no_fog_root: /home/lys/Desktop/robotvision&ai_perception_original_rgb_no_fog
+
+splits:
+  train:
+    - scene: scene_01
+      scenario: S01
+      description: "고기 여러 개 고정"
+      no_fog_dir: S01_meat_multi_static
+      fog_level: heavy
+    - scene: scene_02
+      scenario: S02
+      description: "고기 한 개 고정"
+      no_fog_dir: S02_meat_single_static
+      fog_level: heavy
+    - scene: scene_04
+      scenario: S04
+      description: "고기 여러 개 이동"
+      no_fog_dir: S04_meat_multi_moving
+      fog_level: heavy
+    - scene: scene_05
+      scenario: S05
+      description: "아이스박스 고정"
+      no_fog_dir: S05_icebox_static
+      fog_level: heavy
+
+  val:
+    - scene: scene_03
+      scenario: S03
+      description: "고기 한 개 이동"
+      no_fog_dir: S03_meat_single_moving
+      fog_level: heavy
+    - scene: scene_06
+      scenario: S06
+      description: "아이스박스 이동"
+      no_fog_dir: S06_icebox_moving
+      fog_level: heavy
+
+  test:
+    - scene: scene_10
+      scenario: S10
+      description: "입장 30초 풀 구분 (사람/노트북/작업대 포함, clear 원본 대응)"
+      no_fog_dir: S07_warehouse_entry_30s
+      fog_level: heavy
+    - scene: scene_07
+      scenario: S07
+      description: "입장 20초 구분 (보조 정성/추적 평가)"
+      no_fog_dir: null
+      fog_level: heavy
+    - scene: scene_08
+      scenario: S08
+      description: "입장 20초 구분 (보조 정성/추적 평가)"
+      no_fog_dir: null
+      fog_level: heavy

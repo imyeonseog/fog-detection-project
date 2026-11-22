@@ -1,0 +1,26 @@
+# Stage 2-1 local config: learned (ResidualDehazeNet) + YOLO (+ ByteTrack)
+seed: 42
+scene_dir: /home/lys/Desktop/robotvision&ai_perception_dataset/scene_10
+out_dir: runs/learned_yolo_scene10
+stride: 1
+save_restored: false
+save_vis: false
+defog:
+  name: learned
+  kwargs:
+    checkpoint: runs/train_learned_local/ckpt_best.pt
+    device: cuda
+detector:
+  weights: yolov8n.pt
+  conf: 0.25
+  device: cuda
+  classes: [0, 56, 63]
+  imgsz: 640
+tracker:
+  name: bytetrack
+  kwargs:
+    high_thresh: 0.45
+    low_thresh: 0.10
+    new_track_thresh: 0.45
+    max_age: 30
+    min_hits: 2

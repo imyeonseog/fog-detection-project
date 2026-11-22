@@ -1,0 +1,24 @@
+# Stage 2-1 Kaggle config: Defog + YOLO (+ ByteTrack extension)
+seed: 42
+scene_dir: /kaggle/input/robotvision-fog-dataset/scene_10
+out_dir: /kaggle/working/runs/dcp_yolo
+stride: 1
+save_restored: false
+save_vis: false
+defog:
+  name: dcp # identity | clahe | dcp | learned
+  kwargs: {}
+detector:
+  weights: yolov8n.pt
+  conf: 0.25
+  device: cuda
+  classes: [0, 56, 63]
+  imgsz: 640
+tracker:
+  name: bytetrack
+  kwargs:
+    high_thresh: 0.45
+    low_thresh: 0.10
+    new_track_thresh: 0.45
+    max_age: 30
+    min_hits: 2

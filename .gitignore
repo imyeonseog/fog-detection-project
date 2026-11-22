@@ -1,0 +1,35 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Large datasets, outputs, weights, and media
+data/
+runs/
+*.mp4
+*.avi
+*.mkv
+*.npy
+*.pt
+*.pth
+*.onnx
+*.zip
+*.tar.gz
+
+# Keep small tracked config/report assets if explicitly added
+!configs/**
+!docs/**
+!notebooks/**
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
