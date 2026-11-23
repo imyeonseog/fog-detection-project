@@ -1,0 +1,64 @@
+# Stage 1-2 Option 1: Subset Manual Labeling Manifest
+# Strictly split by scene (Train vs Test) to prevent adjacent-frame data leakage.
+# Every labeled frame is recorded here and in docs/labeling_manifest.csv.
+
+dataset_root: /home/lys/Desktop/robotvision&ai_perception_dataset
+no_fog_root: /home/lys/Desktop/robotvision&ai_perception_original_rgb_no_fog
+output_dir: data/labeling_subset
+
+classes:
+  - id: 0
+    name: meat
+    korean: 진공포장 고기
+    color: "#ef4444"
+    prompts: ["wrapped food", "plastic bag", "packaged meat", "raw meat"]
+  - id: 1
+    name: icebox
+    korean: 스티로폼 아이스박스
+    color: "#3b82f6"
+    prompts: ["cooler box", "white styrofoam box", "foam box"]
+  - id: 2
+    name: person
+    korean: 사람
+    color: "#22c55e"
+    prompts: ["person"]
+
+subsets:
+  train:
+    - scene: scene_01
+      no_fog_dir: S01_meat_multi_static
+      target_classes: [0]
+      num_frames: 25
+      note: "고기 여러 개 고정 (C키 이전 프레임 복사로 초고속 검수)"
+    - scene: scene_02
+      no_fog_dir: S02_meat_single_static
+      target_classes: [0]
+      num_frames: 25
+      note: "고기 한 개 고정"
+    - scene: scene_04
+      no_fog_dir: S04_meat_multi_moving
+      target_classes: [0]
+      num_frames: 40
+      note: "고기 여러 개 이동"
+    - scene: scene_05
+      no_fog_dir: S05_icebox_static
+      target_classes: [1]
+      num_frames: 30
+      note: "아이스박스 고정"
+
+  test:
+    - scene: scene_03
+      no_fog_dir: S03_meat_single_moving
+      target_classes: [0]
+      num_frames: 40
+      note: "완전 분리 테스트: 고기 한 개 이동 (검출 + 추적)"
+    - scene: scene_06
+      no_fog_dir: S06_icebox_moving
+      target_classes: [1]
+      num_frames: 40
+      note: "완전 분리 테스트: 아이스박스 이동 (검출 + 추적)"
+    - scene: scene_10
+      no_fog_dir: S07_warehouse_entry_30s
+      target_classes: [2]
+      num_frames: 20
+      note: "완전 분리 테스트: 창고 입장 사람"

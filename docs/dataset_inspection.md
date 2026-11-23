@@ -26,8 +26,11 @@
 - [x] **Depth 유효 픽셀 비율 산출 완료** (`47.30%` ~ `58.44%`; 냉동창고 무질감 벽면·금속 선반 반사로 약 절반이 0)
 - [x] **안개 농도 분류 확인**: 주 `rgb/` 입력은 모두 **짙음(`heavy`)** 합성 안개이며, 각 장면의 `previews/rgb_fog_levels.mp4`에 원본/약(`light`)/중(`medium`)/강(`heavy`) 비교 영상 포함
 - [x] **맑은 장면 확인**: `robotvision&ai_perception_original_rgb_no_fog`에 7개 시나리오의 안개 합성 전 원본 MP4 존재 → 맑은 입력 기준선 및 PSNR/SSIM 평가에 활용
-- [x] **정답 라벨 유무 및 전략 결정**: `labels_available: false` (정답 라벨 미포함)
-  - **채택 전략**: (1) `scene_10`(창고 입장 30초, 사람/노트북/의자 등장)의 **맑은 원본 영상(`original_rgb_no_fog.mp4`)**에서 대형 Teacher 모델(`yolov8m.pt`) + ByteTrack으로 생성한 **참조 라벨(Reference / Pseudo-GT)**을 사용해 조건별 상대적 mAP·MOT 변화를 정량 측정하고, (2) 모든 장면(`scene_01~10`) 정성 비교를 병행하며, (3) 추후 공식 수동 라벨(COCO JSON / MOT txt)이 확보되면 동일 평가 파이프라인에 파일 경로만 교체해 즉시 재측정 가능하도록 규격 고정.
+- [x] **정답 라벨 유무 및 전략 확정 (노션 1안 채택)**: `labels_available: false` (정답 라벨 미포함)
+  - **채택 전략 (1안 — 평가용/학습용 부분집합 직접 라벨링)**:
+    - 클래스 체계: `0: meat` (진공포장 고기), `1: icebox` (스티로폼 아이스박스), `2: person` (사람)
+    - 장면 단위 분할을 엄수하여 Train 장면(`scene_01, 02, 04, 05`)과 완전 분리된 Test 장면(`scene_03` 고기 이동, `scene_06` 아이스박스 이동, `scene_10` 창고 입장)에서 **부분집합 프레임(약 200~240프레임)**을 추출하고, 맑은 원본 기반 초안(Pre-annotation)을 사람이 직접 검수·수정해 정식 COCO JSON / MOT GT를 구축함.
+    - 라벨링 대상 프레임 목록(매니페스트)을 저장소 `data/labels/manifest.csv` 및 `configs/labeling_manifest.yaml`에 기록하여 재현성을 보장함.
 - [x] **Depth 홀 처리 정책**: 거리별 분석 시 `depth > 0` 유효 픽셀만 집계하는 방식을 기본으로 하고, 경계 보존이 필요한 시각화/보간에는 `fill_depth_holes(..., method='inpaint')` 적용 (`fogdet/dataset.py`).
 - [x] **장면 단위 분할표 저장소 기록 완료**: `configs/scene_split.yaml` 참조
   - **Train**: `scene_01`, `scene_02`, `scene_04`, `scene_05`
