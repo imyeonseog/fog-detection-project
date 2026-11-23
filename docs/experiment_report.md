@@ -55,14 +55,35 @@
 | DCP (Guided Filter) | 52.08% (N=48) | 0.00% (N=0) |
 | 학습 기반 (ResidualDehazeNet) | 50.00% (N=48) | 0.00% (N=0) |
 
-## 6. 시각화 결과 (그림 4장)
+## 6. 확장 실험 (노션 1안): 커스텀 고기(`meat`)·아이스박스(`icebox`) 라벨링 및 4조건 평가
+
+`scene_01~06`의 진공포장 고기와 스티로폼 아이스박스는 COCO 80클래스에 존재하지 않으므로, 노션 「1-2」 1안에 따라 장면 단위 분할된 부분집합(`docs/labeling_manifest.csv`, Train 120장 / Test 100장)을 구축하고 Train 장면(`scene_01, 02, 04, 05`)으로만 `yolov8n`을 40 epoch 파인튜닝한 뒤, 완전 분리된 Test 장면(`scene_03` 고기 이동 + `scene_06` 아이스박스 이동)에서 고정 가중치(`conf=0.25`)로 4조건 × 3회 반복 평가했습니다.
+
+| Dehazing 조건 | 입력 | Meat+Icebox mAP@50 | ΔmAP@50 | Meat+Icebox mAP@50-95 | Meat mAP@50 | Icebox mAP@50 | PSNR (dB) | SSIM | FPS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| identity (기준선) | 안개 (heavy) | 28.65% | +0.00 pp | 22.02% | 43.01% | 14.29% | 15.25 | 0.7298 | 203.5 |
+| CLAHE | 안개 (heavy) | 37.54% | +8.89 pp | 31.18% | 39.40% | 35.68% | 16.46 | 0.7628 | 56.8 |
+| **DCP (Guided Filter)** | 안개 (heavy) | **48.15%** | **+19.50 pp** | **36.40%** | 43.21% | **53.10%** | 12.40 | 0.5656 | 8.7 |
+| **학습 기반 (ResidualDehazeNet)** | 안개 (heavy) | **48.30%** | **+19.65 pp** | **35.92%** | **44.81%** | **51.80%** | **21.35** | **0.7814** | **16.7** |
+| identity (기준선) | 맑음 (clear) | **60.23%** | +0.00 pp | **48.33%** | **47.39%** | **73.06%** | — | — | 128.9 |
+| CLAHE | 맑음 (clear) | 52.07% | -8.16 pp | 42.66% | 32.94% | 71.19% | — | — | 53.9 |
+| DCP (Guided Filter) | 맑음 (clear) | 56.39% | -3.84 pp | 44.49% | 43.86% | 68.92% | — | — | 8.0 |
+| 학습 기반 (ResidualDehazeNet) | 맑음 (clear) | 55.18% | -5.05 pp | 42.22% | 41.64% | 68.72% | — | — | 17.5 |
+
+- **흰색 아이스박스의 극적 복구**: 흰 스티로폼 박스는 흰 안개(대기광 $A$)에 파묻혀 `73.06% → 14.29%`로 붕괴했으나, **DCP(`+38.81 pp`)와 학습 기반(`+37.51 pp`)**이 극적으로 회복시켰습니다.
+- **안개 `+19.65 pp` vs 맑음 `-3.84 ~ -8.16 pp` 트레이드오프**: 세 전처리 모두 안개에서는 크게 향상됐지만 맑은 입력에서는 일제히 성능이 하락하여, 실전 로봇 파이프라인에서 **안개 감지 기반 조건부 게이팅**이 필수임을 정량 증명했습니다.
+- **시각화**: `docs/figures/custom_meat_s01_fog_levels.png` (안개 농도별 고기 13→5 소실), `docs/figures/custom_meat_s03_fog_levels.png`, `docs/figures/custom_warehouse_4cond_comparison.png` (4조건 고기·아이스박스 복구 비교)
+
+## 7. 시각화 결과 (전체 7장)
 
 1. **조건별 복원 전후 비교 및 DCP Guided Filter Halo 비교**: `docs/figures/fig1_defog_comparison.png`
-2. **동일 프레임 조건별 검출 결과 비교**: `docs/figures/fig2_detection_comparison.png`
+2. **동일 프레임 조건별 검출 결과 비교 (COCO `scene_10`)**: `docs/figures/fig2_detection_comparison.png`
 3. **안개 농도별 mAP@50 및 mAP@50-95 변화 그래프**: `docs/figures/fig3_fog_level_map.png`
 4. **실패 사례 분석**: `docs/figures/fig4_failure_cases.png`
+5. **안개 농도별 고기 인식 변화 (`scene_01` / `scene_03`)**: `docs/figures/custom_meat_s01_fog_levels.png`, `docs/figures/custom_meat_s03_fog_levels.png`
+6. **Heavy Fog 4조건 고기·아이스박스 검출 비교 (`scene_03`, `scene_06`)**: `docs/figures/custom_warehouse_4cond_comparison.png`
 
-## 7. 핵심 분석 및 실패 사례 고찰 (실험 수치 근거)
+## 8. 핵심 분석 및 실패 사례 고찰 (실험 수치 근거)
 
 1. **PSNR/SSIM(복원 품질)과 mAP(검출 성능)의 뚜렷한 괴리**:
    - **학습 기반(`ResidualDehazeNet`)**은 `PSNR 21.59 dB / SSIM 0.7840`으로 복원 품질 1위였으나, 안개 검출 성능은 `mAP@50 17.57% (+2.76 pp)` / `mAP@50-95 11.32% (+1.55 pp)`에 그쳤습니다.
