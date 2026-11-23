@@ -10,9 +10,8 @@
 
 ### 최초 원격 저장소 연결 및 푸시
 ```bash
-# 1. GitHub에서 새 저장소 생성 (예: robotvisionai_ws, Private 권장)
-# 2. 로컬 저장소에 원격 연결 후 push
-git remote add origin https://github.com/<계정>/<저장소>.git
+# 원격 저장소 연결 및 푸시
+git remote add origin git@github.com:imyeonseog/fog-detection-project.git
 git branch -M main
 git push -u origin main
 ```
