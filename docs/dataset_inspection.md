@@ -30,7 +30,7 @@
   - **채택 전략 (1안 — 평가용/학습용 부분집합 직접 라벨링)**:
     - 클래스 체계: `0: meat` (진공포장 고기), `1: icebox` (스티로폼 아이스박스), `2: person` (사람)
     - 장면 단위 분할을 엄수하여 Train 장면(`scene_01, 02, 04, 05`)과 완전 분리된 Test 장면(`scene_03` 고기 이동, `scene_06` 아이스박스 이동, `scene_10` 창고 입장)에서 **부분집합 프레임(약 200~240프레임)**을 추출하고, 맑은 원본 기반 초안(Pre-annotation)을 사람이 직접 검수·수정해 정식 COCO JSON / MOT GT를 구축함.
-    - 라벨링 대상 프레임 목록(매니페스트)을 저장소 `data/labels/manifest.csv` 및 `configs/labeling_manifest.yaml`에 기록하여 재현성을 보장함.
+    - 라벨링 대상 프레임 목록(매니페스트)을 저장소 `docs/labeling_manifest.csv` 및 `configs/labeling_manifest.yaml`에 기록하여 재현성을 보장함.
 - [x] **Depth 홀 처리 정책**: 거리별 분석 시 `depth > 0` 유효 픽셀만 집계하는 방식을 기본으로 하고, 경계 보존이 필요한 시각화/보간에는 `fill_depth_holes(..., method='inpaint')` 적용 (`fogdet/dataset.py`).
 - [x] **장면 단위 분할표 저장소 기록 완료**: `configs/scene_split.yaml` 참조
   - **Train**: `scene_01`, `scene_02`, `scene_04`, `scene_05`
