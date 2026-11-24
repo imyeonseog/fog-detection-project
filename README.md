@@ -1,10 +1,36 @@
 # FogDet — 안개 제거(Defog) 기반 객체 검출·추적 성능 검증 파이프라인
 
-안개 낀 RGB-D 영상에서 **Defog → Detection → Tracking → 정량 평가** 파이프라인을 구축하고, 안개 제거가 검출(`mAP@50`, `mAP@50-95`)과 추적(`MOTA`, `IDF1`, `HOTA`, `IDSW`) 성능을 실제로 향상시키는지 검증하는 실험 프로젝트입니다.
+안개 낀 냉동창고 RGB-D 영상(`scene_01`~`10`, 8,194쌍)에서 **Defog → Detection → Tracking → 정량 평가** 파이프라인을 구축하고, 안개 제거(`identity`, `CLAHE`, `DCP + Guided Filter`, `ResidualDehazeNet`)가 객체 검출(`mAP@50`, `mAP@50-95`)과 다중 객체 추적(`MOTA`, `IDF1`, `HOTA`, `IDSW`) 성능을 실제로 향상시키는지 검증하는 프로젝트입니다.
+
+![FogDet 1-Page Executive Summary](docs/fogdet_summary_onepage.png)
 
 ---
 
-## 1. 프로젝트 구조
+## 1. 핵심 실험 결과 요약
+
+### Track A: COCO 기준선 (`scene_10`, `person` / `chair` / `laptop`)
+| Dehazing 조건 | 입력 | mAP@50 (%) | ΔmAP@50 | mAP@50-95 (%) | PSNR (dB) | FPS |
+|---|---|---:|---:|---:|---:|---:|
+| `identity` (기준선) | 안개 (heavy) | 14.81 | +0.00 pp | 9.77 | 15.59 | 151.6 |
+| `CLAHE` | 안개 (heavy) | 16.98 | +2.17 pp | 12.62 | 17.35 | 30.8 |
+| **`DCP (Guided Filter)`** | 안개 (heavy) | **22.88** | **+8.07 pp** | **18.19** | 12.93 | 6.9 |
+| `Learned (ResidualDehazeNet)` | 안개 (heavy) | 17.57 | +2.76 pp | 11.32 | **21.59** | 10.0 |
+
+- **다중 객체 추적 (`person`, `SORT` → `ByteTrack`)**: `identity + SORT` (`MOTA 36.36% / HOTA 39.51%`) → `identity + ByteTrack` (`47.73% / 48.94%`) → **`DCP + ByteTrack` 최고 `HOTA 55.30%`**
+
+### Track B: 커스텀 고기·아이스박스 (`scene_03` + `scene_06`, `meat` / `icebox`)
+| Dehazing 조건 | 입력 | Meat+Icebox mAP@50 | ΔmAP@50 | Meat mAP@50 | Icebox mAP@50 | PSNR (dB) | FPS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `identity` (기준선) | 안개 (heavy) | 28.65% | +0.00 pp | 43.01% | 14.29% | 15.25 | 203.5 |
+| `CLAHE` | 안개 (heavy) | 37.54% | +8.89 pp | 39.40% | 35.68% | 16.46 | 56.8 |
+| **`DCP (Guided Filter)`** | 안개 (heavy) | **48.15%** | **+19.50 pp** | 43.21% | **53.10%** | 12.40 | 8.7 |
+| **`Learned (ResidualDehazeNet)`** | 안개 (heavy) | **48.30%** | **+19.65 pp** | **44.81%** | **51.80%** | **21.35** | **16.7** |
+
+> 자세한 분석과 그래프는 [docs/experiment_report.md](docs/experiment_report.md), [docs/fogdet_final_report.pdf](docs/fogdet_final_report.pdf), [docs/fogdet_summary_onepage.pdf](docs/fogdet_summary_onepage.pdf)에서 확인할 수 있습니다.
+
+---
+
+## 2. 프로젝트 구조
 
 ```text
 robotvisionai_ws/
@@ -18,31 +44,38 @@ robotvisionai_ws/
 │  ├─ run.py             # Stage 2-1 (+Tracking) 실행 엔트리 포인트
 │  └─ train_defog.py     # LearnedDefog 학습 (장면 분할 쌍 & RESIDE-6K, Kaggle 11h 체크포인트 재개)
 ├─ configs/
-│  ├─ scene_split.yaml               # 장면 단위 Train/Val/Test 분할표
-│  ├─ defog_dcp.yaml                 # 로컬 Stage 1-3 설정
-│  ├─ defog_dcp_kaggle.yaml          # Kaggle Stage 1-3 설정
-│  ├─ dcp_yolo.yaml                  # 로컬 Stage 2-1 (+ByteTrack) 설정
-│  ├─ dcp_yolo_kaggle.yaml           # Kaggle Stage 2-1 설정
-│  ├─ train_learned_local.yaml       # 로컬 장면 분할 학습 설정
-│  └─ train_learned_kaggle_reside.yaml # Kaggle RESIDE-6K 학습 설정
+│  ├─ scene_split.yaml                 # 장면 단위 Train/Val/Test 분할표
+│  ├─ labeling_manifest.yaml           # 노션 1안 부분집합 라벨링 매니페스트
+│  ├─ identity_yolo.yaml / clahe_yolo.yaml / dcp_yolo.yaml / learned_yolo.yaml
+│  ├─ defog_dcp.yaml / defog_dcp_kaggle.yaml / dcp_yolo_kaggle.yaml
+│  └─ train_learned_local.yaml / train_learned_kaggle_reside.yaml
 ├─ scripts/
-│  ├─ inspect_dataset.py # Stage 1-2 데이터셋 전수 점검 -> docs/dataset_inspection.md
-│  └─ run_benchmark.py   # 4조건 x 3반복, 안개/맑음, 안개농도별, 추적, 거리별 분석 + 그림 4장 생성
+│  ├─ inspect_dataset.py               # Stage 1-2 데이터셋 전수 점검 -> docs/dataset_inspection.md
+│  ├─ run_benchmark.py                 # Track A (COCO) 4조건 x 3반복, 추적, 거리별 분석 + 시각화
+│  ├─ prepare_labeling_subset.py       # 노션 1안 Train 120장 / Test 100장 부분집합 및 초안 생성
+│  ├─ label_reviewer.py                # 로컬 웹 라벨 검수기 (COCO + YOLO Export)
+│  ├─ run_custom_warehouse_benchmark.py # Track B 커스텀 고기·아이스박스 학습 및 4조건 평가
+│  ├─ build_report_pdf.py              # 5페이지 최종 PDF 보고서 생성
+│  └─ build_onepage_summary.py         # 1페이지 요약 PNG/PDF 생성
 ├─ notebooks/
-│  └─ kaggle_runner.ipynb # Kaggle GPU T4 x2 실행 노트북
+│  └─ kaggle_runner.ipynb              # Kaggle GPU T4 x2 실행 노트북
 ├─ docs/
-│  ├─ dataset_inspection.md      # Stage 1-2 데이터 점검표
-│  ├─ experiment_report.md       # Stage 2-2 + 추적 확장 실험 보고서
-│  ├─ kaggle_and_github_guide.md # GitHub 협업 & Kaggle GPU 매뉴얼
-│  └─ figures/                   # 보고서 시각화 4장
+│  ├─ dataset_inspection.md            # Stage 1-2 데이터 점검표
+│  ├─ experiment_report.md             # Stage 2-2 + 추적 + Track B 실험 보고서
+│  ├─ labeling_manifest.csv            # 라벨링 부분집합 프레임 목록
+│  ├─ fogdet_final_report.pdf          # 최종 통합 보고서 (5페이지)
+│  ├─ fogdet_summary_onepage.pdf       # 1페이지 요약 PDF
+│  ├─ fogdet_summary_onepage.png       # 1페이지 요약 이미지
+│  ├─ kaggle_and_github_guide.md       # GitHub 협업 & Kaggle GPU 매뉴얼
+│  └─ figures/                         # 보고서 시각화 7장
 ├─ tests/
-│  └─ test_pipeline.py   # 블록 계약 및 평가 지표 단위 테스트
-└─ requirements.txt      # 재현 가능한 패키지 버전 고정
+│  └─ test_pipeline.py                 # 블록 계약 및 평가 지표 단위 테스트 (8/8 PASSED)
+└─ requirements.txt                    # 재현 가능한 패키지 버전 고정
 ```
 
 ---
 
-## 2. 환경 설치 (로컬 Python 3.11 + NVIDIA GPU)
+## 3. 환경 설치 (로컬 Python 3.11 + NVIDIA GPU)
 
 ```bash
 # uv 기준 (또는 python3.11 -m venv .venv)
@@ -56,11 +89,19 @@ uv pip install -r requirements.txt
 
 ---
 
-## 3. 재현 명령
+## 4. 재현 명령
 
-### 전체 벤치마크 및 보고서·그림 1줄 재현
+### 전체 벤치마크 및 보고서·PDF 재현
 ```bash
+# Track A (COCO scene_10) 전체 벤치마크
 .venv/bin/python scripts/run_benchmark.py --learned-ckpt runs/train_learned_local/ckpt_best.pt --stride 4
+
+# Track B (커스텀 고기·아이스박스) 파인튜닝 & 4조건 평가
+.venv/bin/python scripts/run_custom_warehouse_benchmark.py --learned-ckpt runs/train_learned_local/ckpt_best.pt --epochs 40
+
+# 최종 PDF & 1페이지 요약본 생성
+.venv/bin/python scripts/build_report_pdf.py
+.venv/bin/python scripts/build_onepage_summary.py
 ```
 
 ### 단계별 개별 실행
@@ -76,6 +117,9 @@ uv pip install -r requirements.txt
 
 # Stage 2-1: 단일 조건 Defog + YOLO + ByteTrack 실행 (detections.json, tracks.txt 생성)
 .venv/bin/python -m fogdet.run --config configs/dcp_yolo.yaml
+
+# 노션 1안 라벨 검수기 실행
+.venv/bin/python scripts/label_reviewer.py --port 8765
 
 # 단위 테스트
 .venv/bin/pytest -v
