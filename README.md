@@ -26,7 +26,7 @@
 | **`DCP (Guided Filter)`** | 안개 (heavy) | **48.15%** | **+19.50 pp** | 43.21% | **53.10%** | 12.40 | 8.7 |
 | **`Learned (ResidualDehazeNet)`** | 안개 (heavy) | **48.30%** | **+19.65 pp** | **44.81%** | **51.80%** | **21.35** | **16.7** |
 
-> 자세한 분석과 그래프는 [docs/experiment_report.md](docs/experiment_report.md), [docs/fogdet_final_report.pdf](docs/fogdet_final_report.pdf), [docs/fogdet_summary_onepage.pdf](docs/fogdet_summary_onepage.pdf)에서 확인할 수 있습니다.
+> 자세한 분석과 그래프는 국문판([docs/final_report_ko.md](docs/final_report_ko.md), [docs/fogdet_final_report_ko.pdf](docs/fogdet_final_report_ko.pdf)) 및 영문판([docs/final_report_en.md](docs/final_report_en.md), [docs/fogdet_final_report_en.pdf](docs/fogdet_final_report_en.pdf)), 1페이지 요약본([docs/fogdet_summary_onepage.pdf](docs/fogdet_summary_onepage.pdf))에서 확인할 수 있습니다.
 
 ---
 
@@ -61,9 +61,13 @@ robotvisionai_ws/
 │  └─ kaggle_runner.ipynb              # Kaggle GPU T4 x2 실행 노트북
 ├─ docs/
 │  ├─ dataset_inspection.md            # Stage 1-2 데이터 점검표
-│  ├─ experiment_report.md             # Stage 2-2 + 추적 + Track B 실험 보고서
+│  ├─ final_report_ko.md               # 국문 통합 최종 보고서 (Track A + Track B)
+│  ├─ final_report_en.md               # 영문 통합 최종 보고서 (Track A + Track B)
+│  ├─ experiment_report.md             # 국문 통합 실험 보고서 (호환본)
 │  ├─ labeling_manifest.csv            # 라벨링 부분집합 프레임 목록
-│  ├─ fogdet_final_report.pdf          # 최종 통합 보고서 (5페이지)
+│  ├─ fogdet_final_report_ko.pdf       # 국문 최종 통합 보고서 PDF (5페이지)
+│  ├─ fogdet_final_report_en.pdf       # 영문 최종 통합 보고서 PDF (5페이지)
+│  ├─ fogdet_final_report.pdf          # 국문 최종 통합 보고서 PDF (기본 호환본)
 │  ├─ fogdet_summary_onepage.pdf       # 1페이지 요약 PDF
 │  ├─ fogdet_summary_onepage.png       # 1페이지 요약 이미지
 │  ├─ kaggle_and_github_guide.md       # GitHub 협업 & Kaggle GPU 매뉴얼
