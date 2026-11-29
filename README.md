@@ -65,9 +65,10 @@ robotvisionai_ws/
 │  ├─ final_report_en.md               # 영문 통합 최종 보고서 (Track A + Track B)
 │  ├─ experiment_report.md             # 국문 통합 실험 보고서 (호환본)
 │  ├─ labeling_manifest.csv            # 라벨링 부분집합 프레임 목록
-│  ├─ fogdet_final_report_ko.pdf       # 국문 최종 통합 보고서 PDF (5페이지)
-│  ├─ fogdet_final_report_en.pdf       # 영문 최종 통합 보고서 PDF (5페이지)
+│  ├─ fogdet_final_report_ko.pdf       # 국문 최종 통합 보고서 PDF (7페이지)
+│  ├─ fogdet_final_report_en.pdf       # 영문 최종 통합 보고서 PDF (7페이지)
 │  ├─ fogdet_final_report.pdf          # 국문 최종 통합 보고서 PDF (기본 호환본)
+│  ├─ slides/fogdet_slides.pdf         # 연구실 스타일 발표자료 PDF (14장)
 │  ├─ fogdet_summary_onepage.pdf       # 1페이지 요약 PDF
 │  ├─ fogdet_summary_onepage.png       # 1페이지 요약 이미지
 │  ├─ kaggle_and_github_guide.md       # GitHub 협업 & Kaggle GPU 매뉴얼

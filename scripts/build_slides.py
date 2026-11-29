@@ -55,7 +55,8 @@ CSS = """
   --pos: #0F766E;
   --neg: #B91C1C;
   --neg-bg: #FEF2F2;
-  --sans: "NanumSquare_ac", "NanumBarunGothic", "Noto Sans CJK KR", sans-serif;
+  --sans: "NanumBarunGothic", "NanumSquare_ac", "Noto Sans CJK KR", sans-serif;
+  --display: "NanumSquare_ac", "NanumBarunGothic", sans-serif;
   --mono: "DejaVu Sans Mono", "NanumGothicCoding", monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,6 +64,7 @@ html, body { background: #E5E8EE; }
 body {
   font-family: var(--sans);
   color: var(--ink);
+  letter-spacing: -0.012em;
   word-break: keep-all;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -107,40 +109,45 @@ body {
 }
 
 h1 {
+  font-family: var(--display);
   font-size: 46px;
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
 h2 {
-  font-size: 27px;
+  font-family: var(--display);
+  font-size: 26.5px;
   font-weight: 800;
-  line-height: 1.28;
+  line-height: 1.32;
   letter-spacing: -0.02em;
   color: var(--ink);
   margin-bottom: 18px;
 }
 h3 {
+  font-family: var(--display);
   font-size: 16.5px;
   font-weight: 800;
   color: var(--ink);
-  margin-bottom: 8px;
-  letter-spacing: -0.01em;
+  margin-bottom: 9px;
+  letter-spacing: -0.015em;
 }
 p, li {
   font-size: 15px;
-  line-height: 1.58;
+  line-height: 1.66;
   color: var(--body);
 }
 strong, b { font-weight: 800; color: var(--ink); }
 code {
   font-family: var(--mono);
-  font-size: 0.88em;
+  font-size: 0.86em;
+  letter-spacing: 0;
   color: var(--ink);
   background: var(--surface);
-  padding: 1px 5px;
-  border-radius: 2px;
+  padding: 1.5px 5px;
+  margin: 0 1px;
+  border-radius: 2.5px;
 }
 .muted { color: var(--muted); }
 .accent { color: var(--accent); }
@@ -379,7 +386,7 @@ tr.sep td { border-top: 1.5px solid #9AA3B0; }
 """
 
 
-def footer(num: int, total: int = 13) -> str:
+def footer(num: int, total: int = 14) -> str:
     return (
         f'<div class="foot">'
         f'<span>FogDet · 냉동창고 안개 인지 파이프라인 정량 검증</span>'
@@ -423,9 +430,44 @@ def build_html() -> str:
   </div>
 </section>
 
-<!-- 02. Architecture & 2-Track -->
+<!-- 02. Project Background & Objectives -->
 <section class="slide">
-  {head("01 · 문제 정의 및 파이프라인 구조", "ARCHITECTURE")}
+  {head("01 · 프로젝트 배경 및 핵심 목표", "OBJECTIVES & SCOPE")}
+  <h2>냉동창고 안개 환경에서 전처리의 실제 인지 효용과 실전 배포 기준을 정량 검증</h2>
+
+  <div class="note-strip" style="margin-bottom:22px;">
+    <b>문제 배경:</b> 저온 수증기·결로로 발생하는 안개는 물리적 대기 산란으로 <b>영상 대비를 무너뜨리고 객체 경계를 지워</b> 검출 누락(FN)과 추적 단절을 유발합니다. 특히 COCO 80클래스에 없는 창고 물류 객체(포장고기·아이스박스)는 제로샷 검출이 전혀 불가능(0%)합니다.
+  </div>
+
+  <div class="cols-3" style="margin-bottom:24px;">
+    <div class="block accent-top">
+      <h3>목표 1 · 표준 모듈형 파이프라인</h3>
+      <p>새 모델 발명이 아니라, 입출력 계약을 고정한 <code>Defog → Detection → Tracking</code> 테스트베드를 구축해 전처리 4종을 공정 비교.</p>
+    </div>
+    <div class="block accent-top">
+      <h3>목표 2 · 투트랙 통제 정량 검증</h3>
+      <p>검출기 가중치를 고정한 채 <b>Track A(COCO 제로샷 + 추적)</b>와 <b>Track B(자체 라벨링 고기·아이스박스)</b>에서 <code>mAP</code>·<code>HOTA</code> 상승을 증명.</p>
+    </div>
+    <div class="block accent-top">
+      <h3>목표 3 · 실전 로봇 배포 기준 도출</h3>
+      <p>화질(<code>PSNR/SSIM</code>)과 검출(<code>mAP</code>)의 괴리, 맑은 날 역효과, 속도(<code>FPS</code>) 대가를 분석해 <b>적응형 안개 게이팅</b> 아키텍처 제시.</p>
+    </div>
+  </div>
+
+  <div class="block subtle">
+    <h3>핵심 검증 질문 (Research Questions)</h3>
+    <div class="cols-3" style="margin-top:8px;">
+      <p style="font-size:14px;"><b>RQ1 (검출):</b> 안개 제거가 <code>mAP@50</code>과 경계 정밀도(<code>mAP@50-95</code>)를 실제로 얼마나 높이는가?</p>
+      <p style="font-size:14px;"><b>RQ2 (추적·도메인):</b> <code>ByteTrack</code> 결합 효과와 미학습·인도메인 간 전처리기 차이는 어떠한가?</p>
+      <p style="font-size:14px;"><b>RQ3 (화질·대가):</b> 높은 <code>PSNR</code>이 높은 <code>mAP</code>를 보장하는가? 맑음 역효과와 <code>FPS</code> 비용은?</p>
+    </div>
+  </div>
+  {footer(2)}
+</section>
+
+<!-- 03. Architecture & 2-Track -->
+<section class="slide">
+  {head("02 · 파이프라인 구조 및 2-Track 설계", "ARCHITECTURE")}
   <h2>동일한 Defog 앞단 위에서 COCO 기준선(Track A)과 물류 객체(Track B)를 투트랙 검증</h2>
 
   <div class="arch">
@@ -462,24 +504,24 @@ def build_html() -> str:
 
   <div class="cols-3">
     <div class="block">
-      <h3>검증 질문 1 · 검출 향상</h3>
-      <p>안개 제거 전처리가 <code>mAP@50</code>과 박스 경계 정밀도(<code>mAP@50-95</code>)를 실제로 높이는가?</p>
+      <h3>통제 1 · 단일 입출력 규격</h3>
+      <p>전처리 4종 모두 <code>BGR uint8 (H, W, 3)</code> 입출력 계약을 준수해 검출·추적 코드 수정 없이 플러그인 교체.</p>
     </div>
     <div class="block">
-      <h3>검증 질문 2 · 추적 및 도메인</h3>
-      <p>전처리와 <code>ByteTrack</code> 2차 매칭 결합이 <code>HOTA</code>를 높이는가? 미학습 도메인에서도 유효한가?</p>
+      <h3>통제 2 · 고정 검출기 및 3회 반복</h3>
+      <p><code>YOLOv8n (imgsz=640, conf=0.25)</code> 가중치를 완전 고정하고 시드 3회 반복(<code>42, 43, 44</code>)으로 재현성 검증.</p>
     </div>
     <div class="block">
-      <h3>검증 질문 3 · 화질과 대가</h3>
-      <p>복원 화질(<code>PSNR/SSIM</code>)이 높으면 검출도 높은가? 맑은 날 역효과와 속도(<code>FPS</code>) 비용은?</p>
+      <h3>통제 3 · 장면 단위 완전 분리</h3>
+      <p>인접 프레임 누수를 차단하기 위해 학습 장면(<code>01, 02, 04, 05</code>)과 평가 장면(<code>03, 06, 10</code>)을 엄격히 분리.</p>
     </div>
   </div>
-  {footer(2)}
+  {footer(3)}
 </section>
 
 <!-- 03. Dataset & Scene Split -->
 <section class="slide">
-  {head("02 · 데이터셋 점검 및 분할", "STAGE 1-2 · SCENE SPLIT")}
+  {head("03 · 데이터셋 점검 및 분할", "STAGE 1-2 · SCENE SPLIT")}
   <h2>인접 프레임 누수를 차단하기 위해 장면(Scene) 단위로 Train과 Test를 완전 분리</h2>
 
   <div class="stat-strip">
@@ -504,12 +546,12 @@ def build_html() -> str:
     </tbody>
   </table>
   <p class="footnote">※ 주 평가는 전 구간 <b>강한 안개(heavy fog)</b> 입력으로 수행. 맑은 참조 영상은 추론 입력에 섞지 않고 화질 채점(PSNR/SSIM)과 평상시 역효과 대조군 측정에만 분리 사용.</p>
-  {footer(3)}
+  {footer(4)}
 </section>
 
 <!-- 04. Stage 1 Defog Visual Comparison -->
 <section class="slide">
-  {head("03 · 안개 제거 4조건 복원 비교", "STAGE 1-3 · DEFOG")}
+  {head("04 · 안개 제거 4조건 복원 비교", "STAGE 1-3 · DEFOG")}
   <h2>시각적 자연스러움은 Learned가 1위, Guided Filter는 DCP 경계 후광 제거에 필수</h2>
 
   <div class="cols-asym-l">
@@ -532,12 +574,12 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {footer(4)}
+  {footer(5)}
 </section>
 
 <!-- 05. Track A Quantitative Table -->
 <section class="slide">
-  {head("04 · Track A — COCO 제로샷 검출 결과", "SCENE_10 (S07) · 215 FRAMES")}
+  {head("05 · Track A — COCO 제로샷 검출 결과", "SCENE_10 (S07) · 215 FRAMES")}
   <h2>미학습 도메인에서는 PSNR 최하위인 DCP가 mAP@50 +8.07 pp로 검출 1위 달성</h2>
 
   <table>
@@ -568,12 +610,12 @@ def build_html() -> str:
       <b>표 주석:</b> 고정 가중치 결정론적 추론으로 mAP 편차는 <code>±0.00</code>. 어두운 <code>scene_10</code> 맑음 대조군에서는 저조도 보정 효과가 일부 혼재(Track B에선 3종 모두 하락).
     </div>
   </div>
-  {footer(5)}
+  {footer(6)}
 </section>
 
 <!-- 06. Track A Visual & Fog Sweep -->
 <section class="slide">
-  {head("05 · Track A — 검출 복구 사례 및 안개 농도별 추이", "DETECTION RECOVERY & FOG SWEEP")}
+  {head("06 · Track A — 검출 복구 사례 및 안개 농도별 추이", "DETECTION RECOVERY & FOG SWEEP")}
   <h2>안개가 짙어질수록 기준선의 경계 정밀도(mAP@50-95)가 급락하며, 전처리가 이를 방어</h2>
 
   <div class="cols-2">
@@ -586,12 +628,12 @@ def build_html() -> str:
       <div class="fig-cap"><b>농도별 추이 (Clear→Heavy, 80프레임):</b> 기준선 <code>mAP@50-95</code>가 <code>31.2% → 23.1% (-8.1 pp)</code>로 붕괴할 때 Heavy 구간에서 <code>DCP(30.9%)</code> 등 3종 모두 <code>+4.8~+7.8 pp</code> 방어.</div>
     </div>
   </div>
-  {footer(6)}
+  {footer(7)}
 </section>
 
 <!-- 07. Track A Tracking & Depth -->
 <section class="slide">
-  {head("06 · 확장 과제 — 다중 객체 추적(MOT) 및 Depth 분석", "SORT vs BYTETRACK · RGB-D")}
+  {head("07 · 확장 과제 — 다중 객체 추적(MOT) 및 Depth 분석", "SORT vs BYTETRACK · RGB-D")}
   <h2>DCP + ByteTrack이 최고 HOTA(55.30%) 달성 — 단, 저신뢰 FP 누적 시 역효과 주의</h2>
 
   <div class="cols-asym-l">
@@ -636,12 +678,12 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {footer(7)}
+  {footer(8)}
 </section>
 
 <!-- 08. Track B Motivation & Custom Labeling -->
 <section class="slide">
-  {head("07 · Track B — 자체 부분집합 라벨링 설계", "CUSTOM WAREHOUSE · MEAT & ICEBOX")}
+  {head("08 · Track B — 자체 부분집합 라벨링 설계", "CUSTOM WAREHOUSE · MEAT & ICEBOX")}
   <h2>COCO에 없는 포장고기·아이스박스를 장면 분리 220장 라벨링으로 별도 검증</h2>
 
   <div class="cols-asym-r">
@@ -667,12 +709,12 @@ def build_html() -> str:
       <div class="fig-cap"><b>안개 농도 증가에 따른 고기 검출 소실(<code>scene_01</code>):</b> <code>Clear (13/13)</code> → <code>Light (13/13)</code> → <code>Medium (12/13)</code> → <b><code>Heavy (5/13)</code></b>로 하단 8덩어리 소실.</div>
     </div>
   </div>
-  {footer(8)}
+  {footer(9)}
 </section>
 
 <!-- 09. Track B Quantitative Results -->
 <section class="slide">
-  {head("08 · Track B — 고기·아이스박스 4조건 정량 결과", "HELD-OUT TEST · SCENE_03 + SCENE_06")}
+  {head("09 · Track B — 고기·아이스박스 4조건 정량 결과", "HELD-OUT TEST · SCENE_03 + SCENE_06")}
   <h2>흰 아이스박스가 +38.81 pp 극적 복구되며, 동일 도메인에서는 Learned가 1위 (16.7 FPS)</h2>
 
   <div class="cols-asym-l">
@@ -711,12 +753,12 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {footer(9)}
+  {footer(10)}
 </section>
 
 <!-- 10. Track B Visual Comparison -->
 <section class="slide">
-  {head("09 · Track B — 미학습 테스트 장면 4조건 검출 비교", "QUALITATIVE RESULT · SCENE_03 & SCENE_06")}
+  {head("10 · Track B — 미학습 테스트 장면 4조건 검출 비교", "QUALITATIVE RESULT · SCENE_03 & SCENE_06")}
   <h2>무처리에서 사라진 원거리 고기와 흰색 아이스박스를 DCP·Learned가 높은 신뢰도로 복구</h2>
 
   <div class="fig-wrap" style="flex:1;">
@@ -726,12 +768,12 @@ def build_html() -> str:
       <b>하단 (<code>scene_06</code> 이동 아이스박스):</b> <code>IDENTITY</code>가 놓친 우측 흰 아이스박스를 <b><code>DCP</code>·<code>LEARNED</code>가 복구 (<code>LEARNED conf=0.91</code>)</b>.
     </div>
   </div>
-  {footer(10)}
+  {footer(11)}
 </section>
 
 <!-- 11. Failure Modes -->
 <section class="slide">
-  {head("10 · 실패 사례 분석", "FAILURE MODES A–D")}
+  {head("11 · 실패 사례 분석", "FAILURE MODES A–D")}
   <h2>과보정(맑음), 후광(No-GF), 클래스 부재, 추적 오검출 유입의 4가지 한계 규명</h2>
 
   <div class="cols-asym-l">
@@ -754,12 +796,12 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {footer(11)}
+  {footer(12)}
 </section>
 
 <!-- 12. Cross-Track Synthesis -->
 <section class="slide">
-  {head("11 · Track A · Track B 통합 비교", "CROSS-TRACK SYNTHESIS")}
+  {head("12 · Track A · Track B 통합 비교", "CROSS-TRACK SYNTHESIS")}
   <h2>도메인 일치 여부가 학습형 전처리의 성패를 가르고, 맑은 날 역효과가 게이팅을 요구</h2>
 
   <table style="font-size:14.2px; margin-bottom:22px;">
@@ -814,12 +856,12 @@ def build_html() -> str:
   <div class="note-strip">
     <b>핵심 정리:</b> 안개 제거는 <b>짙은 안개와 흰 배경 혼재 객체(아이스박스)에서 최대 +38.81 pp</b> 효과를 내나, 맑음 역효과와 지연 비용 때문에 <b>조건부 게이팅</b>이 필수입니다.
   </div>
-  {footer(12)}
+  {footer(13)}
 </section>
 
 <!-- 13. Conclusion & Deployment -->
 <section class="slide">
-  {head("12 · 결론 및 실전 로봇 적용 제안", "CONCLUSION & DEPLOYMENT")}
+  {head("13 · 결론 및 실전 로봇 적용 제안", "CONCLUSION & DEPLOYMENT")}
   <h2>실전 냉동창고 로봇은 "안개 감지 게이팅 + 하이브리드 전처리" 구조로 설계해야 함</h2>
 
   <div class="cols-3" style="margin-top:8px; margin-bottom:28px;">
@@ -856,7 +898,7 @@ def build_html() -> str:
     </div>
     <div style="font-size:20px; font-weight:800; color:var(--accent);">감사합니다 · Q&amp;A</div>
   </div>
-  {footer(13)}
+  {footer(14)}
 </section>
 """
 
