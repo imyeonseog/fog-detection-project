@@ -298,7 +298,72 @@ class LearnedDefog(DefogBase):
         return cv2.cvtColor(out_np, cv2.COLOR_RGB2BGR)
 
 
-REGISTRY = {c.name: c for c in (IdentityDefog, ClaheDefog, DcpDefog, LearnedDefog)}
+class DcpClaheDefog(DefogBase):
+    """물리적 안개 제거(DCP + Guided Filter) 후 과암부화된 암부 대비를 CLAHE로 복원하는 직렬 조합(DCP -> CLAHE)."""
+
+    name = "dcp_clahe"
+
+    def __init__(
+        self,
+        patch: int = 15,
+        omega: float = 0.95,
+        t0: float = 0.1,
+        guided_radius: int = 60,
+        guided_eps: float = 1e-3,
+        use_guided_filter: bool = True,
+        clip: float = 1.8,
+        grid: int = 8,
+    ):
+        self.dcp = DcpDefog(
+            patch=patch,
+            omega=omega,
+            t0=t0,
+            guided_radius=guided_radius,
+            guided_eps=guided_eps,
+            use_guided_filter=use_guided_filter,
+        )
+        self.clahe = ClaheDefog(clip=clip, grid=grid)
+
+    def __call__(self, frame: np.ndarray) -> np.ndarray:
+        dehazed = self.dcp(frame)
+        return self.clahe(dehazed)
+
+
+class ClaheDcpDefog(DefogBase):
+    """역순 대조군(CLAHE -> DCP): 안개 낀 상태에서 히스토그램 대비를 먼저 늘린 뒤 DCP를 수행합니다."""
+
+    name = "clahe_dcp"
+
+    def __init__(
+        self,
+        clip: float = 1.8,
+        grid: int = 8,
+        patch: int = 15,
+        omega: float = 0.95,
+        t0: float = 0.1,
+        guided_radius: int = 60,
+        guided_eps: float = 1e-3,
+        use_guided_filter: bool = True,
+    ):
+        self.clahe = ClaheDefog(clip=clip, grid=grid)
+        self.dcp = DcpDefog(
+            patch=patch,
+            omega=omega,
+            t0=t0,
+            guided_radius=guided_radius,
+            guided_eps=guided_eps,
+            use_guided_filter=use_guided_filter,
+        )
+
+    def __call__(self, frame: np.ndarray) -> np.ndarray:
+        boosted = self.clahe(frame)
+        return self.dcp(boosted)
+
+
+REGISTRY = {
+    c.name: c
+    for c in (IdentityDefog, ClaheDefog, DcpDefog, DcpClaheDefog, ClaheDcpDefog, LearnedDefog)
+}
 
 
 def build_defog(name: str, **kwargs) -> DefogBase:

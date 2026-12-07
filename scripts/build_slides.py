@@ -383,10 +383,16 @@ tr.sep td { border-top: 1.5px solid #9AA3B0; }
 .bar-fill.win { background: var(--accent); }
 .bar-fill.dcp { background: #0F766E; }
 .footnote { font-size: 11.8px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.live-vid { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.print-poster { display: none; width: 100%; height: 100%; object-fit: contain; }
+@media print {
+  .live-vid { display: none !important; }
+  .print-poster { display: block !important; }
+}
 """
 
 
-def footer(num: int, total: int = 14) -> str:
+def footer(num: int, total: int = 17) -> str:
     return (
         f'<div class="foot">'
         f'<span>FogDet · 냉동창고 안개 인지 파이프라인 정량 검증</span>'
@@ -411,6 +417,10 @@ def build_html() -> str:
     f4 = img_uri("fig4_failure_cases.png")
     f_meat = img_uri("custom_meat_s01_fog_levels.png")
     f_wh = img_uri("custom_warehouse_4cond_comparison.png")
+    f_combo = img_uri("fig_combo_dcp_clahe.png")
+    f_tt = img_uri("fig_labeling_twotrack_comparison.png")
+    p_s07 = img_uri("video_poster_s07.jpg")
+    p_wh = img_uri("video_poster_warehouse.jpg")
 
     slides = f"""
 <!-- 01. Cover -->
@@ -771,9 +781,102 @@ def build_html() -> str:
   {footer(11)}
 </section>
 
-<!-- 11. Failure Modes -->
+<!-- 12. Professor Feedback: DCP + CLAHE Combination & Order Ablation -->
 <section class="slide">
-  {head("11 · 실패 사례 분석", "FAILURE MODES A–D")}
+  {head("11 · 심화 실험 — DCP + CLAHE 직렬 조합 및 순서 비교", "FEEDBACK FOLLOW-UP · DCP + CLAHE")}
+  <h2>DCP→CLAHE는 과암부화를 +55% 밝히며 아이스박스 1위, CLAHE→DCP는 추적 HOTA 57.7% 경신</h2>
+
+  <table style="font-size:13px; margin-bottom:16px;">
+    <thead>
+      <tr>
+        <th>전처리 조건</th><th class="num">Track A @50 / 50-95</th><th class="num">Person @50</th>
+        <th class="num">ByteTrack HOTA</th><th class="num">Track B @50</th><th class="num">Icebox @50</th>
+        <th class="num">평균 밝기 (L)</th><th class="num">PSNR</th><th class="num">FPS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>identity</code> (기준선)</td><td class="num">14.81% / 9.77%</td><td class="num">44.43%</td><td class="num">48.94%</td><td class="num">28.81%</td><td class="num neg">14.56%</td><td class="num">143.1</td><td class="num">15.18 dB</td><td class="num"><b>203.5</b></td></tr>
+      <tr><td><code>CLAHE</code> 단독</td><td class="num">16.98% / 12.62%</td><td class="num">50.93%</td><td class="num">50.87%</td><td class="num">38.22%</td><td class="num">36.11%</td><td class="num">138.8</td><td class="num">16.25 dB</td><td class="num">56.8</td></tr>
+      <tr><td><code>DCP</code> 단독</td><td class="num">22.88% / 18.19%</td><td class="num">53.80%</td><td class="num">55.30%</td><td class="num"><b>49.73%</b></td><td class="num">53.19%</td><td class="num neg">46.4 (과암부)</td><td class="num">12.27 dB</td><td class="num">8.7</td></tr>
+      <tr class="hl"><td><b><code>DCP → CLAHE</code> (정석)</b></td><td class="num">19.04% / 15.05%</td><td class="num">42.27%</td><td class="num">50.67%</td><td class="num">45.05%</td><td class="num accent">54.39% (1위)</td><td class="num pos">71.8 (+55%)</td><td class="num pos">15.63 dB</td><td class="num">9.7</td></tr>
+      <tr class="hl"><td><b><code>CLAHE → DCP</code> (역순)</b></td><td class="num accent">23.10% / 19.25%</td><td class="num accent">54.46% (1위)</td><td class="num accent">57.70% (1위)</td><td class="num">45.10%</td><td class="num">54.33%</td><td class="num">54.5</td><td class="num">13.16 dB</td><td class="num">9.9</td></tr>
+      <tr><td><code>Learned</code> (ResDehaze)</td><td class="num">17.57% / 11.32%</td><td class="num">52.70%</td><td class="num">44.60%</td><td class="num">49.13%</td><td class="num">52.33%</td><td class="num">102.8</td><td class="num pos">21.29 dB</td><td class="num">16.7</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols-2" style="flex:0;">
+    <div class="block accent-top">
+      <h3>순서 1 · <code>DCP → CLAHE</code> (암부 복원 &amp; 백색 물체 특화)</h3>
+      <p>안개 제거 후 어두워진 암부를 CLAHE가 끌어올려 <b>밝기 +55%, PSNR +3.36 dB</b> 개선 및 <b>흰 아이스박스 54.39% (+39.83 pp) 전체 1위</b> 달성.</p>
+    </div>
+    <div class="block accent-top">
+      <h3>순서 2 · <code>CLAHE → DCP</code> (노이즈 억제 &amp; 추적 최고치)</h3>
+      <p>마지막 단의 Guided Filter가 CLAHE 노이즈를 평활화해 <b>Track A 검출(23.10%), ByteTrack HOTA(57.70%, FP=4), Depth Recall(54.17%) 모두 1위</b> 경신.</p>
+    </div>
+  </div>
+  {footer(12)}
+</section>
+
+<!-- 13. 4-Way Comparison Videos -->
+<section class="slide">
+  {head("12 · 실시간 4분할 비교 동영상 데모", "SIDE-BY-SIDE VIDEO VERIFICATION")}
+  <h2>동일 시퀀스 4분할(Identity · CLAHE · DCP · DCP→CLAHE) 실시간 검출·추적 영상 검증</h2>
+
+  <div class="cols-2">
+    <div class="fig-wrap">
+      <div class="fig-frame">
+        <video class="live-vid" controls loop muted playsinline poster="{p_s07}" src="../videos/demo_s07_person_tracking_4way.mp4"></video>
+        <img class="print-poster" src="{p_s07}" alt="S07 4-way tracking video frame" />
+      </div>
+      <div class="fig-cap"><b>영상 1 (<code>demo_s07_person_tracking_4way.mp4</code>):</b> S07 창고 진입 작업자 검출 + ByteTrack ID 궤적 비교. HTML 열람 시 슬라이드 안에서 바로 재생 가능.</div>
+    </div>
+    <div class="fig-wrap">
+      <div class="fig-frame">
+        <video class="live-vid" controls loop muted playsinline poster="{p_wh}" src="../videos/demo_warehouse_meat_icebox_4way.mp4"></video>
+        <img class="print-poster" src="{p_wh}" alt="Warehouse 4-way detection video frame" />
+      </div>
+      <div class="fig-cap"><b>영상 2 (<code>demo_warehouse_meat_icebox_4way.mp4</code>):</b> 미학습 S03(이동 고기)·S06(흰 아이스박스) 4분할 비교. <code>DCP→CLAHE</code>에서 밝은 선반 디테일과 박스 동시 확보.</div>
+    </div>
+  </div>
+  {footer(13)}
+</section>
+
+<!-- 14. Two-Track Labeling Expansion -->
+<section class="slide">
+  {head("13 · 심화 실험 2 — 라벨링 투트랙 확장 검증", "TWO-TRACK LABELING · 40 EPOCHS")}
+  <h2>원본 씬 확장은 DCP 50.3% (최초 50% 돌파), 웹 보강은 Meat 50.3% 역대 1위 달성</h2>
+
+  <div class="cols-asym-l">
+    <div class="fig-wrap">
+      <div class="fig-frame"><img src="{f_tt}" alt="Two-track labeling expansion chart" /></div>
+      <div class="fig-cap"><b>동일 Held-out Test (<code>scene_03, 06</code>) 40 epoch 비교:</b> <code>v1</code>(120장) vs <b><code>v2_orig</code>(원본 +182 → 302장)</b> vs <b><code>v2_orig+web</code>(정제 웹 +39 → 341장)</b>.</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <table style="font-size:12.4px;">
+        <thead><tr><th>Heavy 조건</th><th class="num">v1</th><th class="num">orig+</th><th class="num">orig+web</th></tr></thead>
+        <tbody>
+          <tr><td><code>identity</code></td><td class="num">28.65%</td><td class="num pos">38.48%</td><td class="num">29.10%</td></tr>
+          <tr><td><code>CLAHE</code></td><td class="num">37.54%</td><td class="num pos">47.34%</td><td class="num">43.94%</td></tr>
+          <tr class="hl"><td><code>DCP</code></td><td class="num">48.15%</td><td class="num accent">50.29%</td><td class="num">49.91%</td></tr>
+          <tr class="hl"><td><code>Learned</code></td><td class="num">48.30%</td><td class="num pos">49.29%</td><td class="num">48.35%</td></tr>
+        </tbody>
+      </table>
+      <div class="block accent-top">
+        <h3>방향 1 · 원본 학습 씬 확장 (<code>v2_orig</code>)</h3>
+        <p>전 조건 일제 상승(<code>identity +9.83 pp</code>, <code>DCP 50.29%</code>, <code>Icebox 56.12%</code>). 맑은 날 전처리 역효과도 대폭 완화.</p>
+      </div>
+      <div class="block">
+        <h3>방향 2 · 웹 이미지 보강 (<code>v2_orig+web</code>)</h3>
+        <p>질감 다양성이 중요한 <b><code>meat</code>는 전 조건 상승(<code>Learned Meat 50.26%</code> 1위)</b>. 형태가 다른 <code>icebox</code>는 도메인 시프트로 소폭 하락 → <b>클래스 선별 적용</b>이 최적.</p>
+      </div>
+    </div>
+  </div>
+  {footer(14)}
+</section>
+
+<!-- 15. Failure Modes -->
+<section class="slide">
+  {head("14 · 실패 사례 분석", "FAILURE MODES A–D")}
   <h2>과보정(맑음), 후광(No-GF), 클래스 부재, 추적 오검출 유입의 4가지 한계 규명</h2>
 
   <div class="cols-asym-l">
@@ -796,12 +899,12 @@ def build_html() -> str:
       </div>
     </div>
   </div>
-  {footer(12)}
+  {footer(15)}
 </section>
 
-<!-- 12. Cross-Track Synthesis -->
+<!-- 16. Cross-Track Synthesis -->
 <section class="slide">
-  {head("12 · Track A · Track B 통합 비교", "CROSS-TRACK SYNTHESIS")}
+  {head("15 · Track A · Track B 통합 비교", "CROSS-TRACK SYNTHESIS")}
   <h2>도메인 일치 여부가 학습형 전처리의 성패를 가르고, 맑은 날 역효과가 게이팅을 요구</h2>
 
   <table style="font-size:14.2px; margin-bottom:22px;">
@@ -856,12 +959,12 @@ def build_html() -> str:
   <div class="note-strip">
     <b>핵심 정리:</b> 안개 제거는 <b>짙은 안개와 흰 배경 혼재 객체(아이스박스)에서 최대 +38.81 pp</b> 효과를 내나, 맑음 역효과와 지연 비용 때문에 <b>조건부 게이팅</b>이 필수입니다.
   </div>
-  {footer(13)}
+  {footer(16)}
 </section>
 
-<!-- 13. Conclusion & Deployment -->
+<!-- 17. Conclusion & Deployment -->
 <section class="slide">
-  {head("13 · 결론 및 실전 로봇 적용 제안", "CONCLUSION & DEPLOYMENT")}
+  {head("16 · 결론 및 실전 로봇 적용 제안", "CONCLUSION & DEPLOYMENT")}
   <h2>실전 냉동창고 로봇은 "안개 감지 게이팅 + 하이브리드 전처리" 구조로 설계해야 함</h2>
 
   <div class="cols-3" style="margin-top:8px; margin-bottom:28px;">
@@ -886,7 +989,7 @@ def build_html() -> str:
       <p style="margin-bottom:10px;">안개로 confidence가 흔들릴 때 <code>ByteTrack</code> 2차 매칭으로 트랙 단절 억제.</p>
       <ul class="clean">
         <li><b>전제 조건:</b> 저신뢰 오검출(FP) 억제 필터 병행 필수</li>
-        <li><b>재현성:</b> 코드·설정·보고서·단위테스트(8/8) GitHub 완비</li>
+        <li><b>재현성:</b> 코드·설정·보고서·단위테스트(11/11) GitHub 완비</li>
       </ul>
     </div>
   </div>
@@ -898,7 +1001,7 @@ def build_html() -> str:
     </div>
     <div style="font-size:20px; font-weight:800; color:var(--accent);">감사합니다 · Q&amp;A</div>
   </div>
-  {footer(14)}
+  {footer(17)}
 </section>
 """
 

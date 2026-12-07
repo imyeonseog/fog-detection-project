@@ -452,6 +452,8 @@ def make_tables(res: dict, lang: str) -> dict[str, str]:
 
     t3_rows = []
     for r in tracking:
+        if r["condition"] not in ("identity", "clahe", "dcp", "learned"):
+            continue
         cls = ""
         if r["condition"] == "dcp" and r["tracker"] == "bytetrack":
             cls = ' class="row-highlight"'
@@ -769,17 +771,92 @@ def build_html_ko(res: dict, train: dict, figs: dict[str, str]) -> str:
   <div class="fig-cap"><strong>그림 5 (안개 농도 증가에 따른 고기 검출 소실, <code>scene_01</code>).</strong> <code>Clear (13/13)</code> → <code>Light (13/13)</code> → <code>Medium (12/13)</code> → <strong><code>Heavy (5/13)</code></strong>로 짙은 안개에서 하단 고기 8덩어리가 순차적으로 사라지는 현상을 확인했습니다.</div>
 </div>
 
-<!-- ==================== PAGE 7: Failure Modes, Synthesis & Deployment ==================== -->
+<!-- ==================== PAGE 7: DCP + CLAHE Combination & Video Verification ==================== -->
 <div class="page-break"></div>
 
-<h2 class="top">7. 실패 사례 분석, Track A · B 통합 대조 및 실전 배포 권고안</h2>
+<h2 class="top">7. 심화 실험 (피드백 반영) — <code>DCP + CLAHE</code> 직렬 조합 및 결합 순서 비교</h2>
+
+<p>단일 <code>DCP</code>의 과암부화(금속 문과 선반 배경이 어둡게 죽는 현상)를 해결하기 위해 <code>DCP</code>와 <code>CLAHE</code>(<code>clip=1.8</code>)를 직렬 결합하고, <strong>결합 순서(<code>DCP → CLAHE</code> vs <code>CLAHE → DCP</code>)에 따른 비대칭 효과</strong>를 Track A·B 양쪽에서 검증했습니다. 아울러 동일 프레임 4분할(<code>Identity | CLAHE | DCP | DCP→CLAHE</code>) 실시간 비교 동영상 2종(<code>docs/videos/</code>)을 제작했습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>전처리 조건</th><th class="num">Track A @50 / 50-95</th><th class="num">Person @50</th>
+      <th class="num">ByteTrack HOTA</th><th class="num">Track B @50</th><th class="num">Icebox @50</th>
+      <th class="num">평균 밝기 (L)</th><th class="num">Track B PSNR</th><th class="num">FPS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="nowrap"><code>identity</code> (기준선)</td><td class="num">14.81% / 9.77%</td><td class="num">44.43%</td><td class="num">48.94%</td><td class="num">28.81%</td><td class="num">14.56%</td><td class="num">143.1</td><td class="num">15.18 dB</td><td class="num">203.5</td></tr>
+    <tr><td class="nowrap"><code>CLAHE</code> 단독</td><td class="num">16.98% / 12.62%</td><td class="num">50.93%</td><td class="num">50.87%</td><td class="num">38.22%</td><td class="num">36.11%</td><td class="num">138.8</td><td class="num">16.25 dB</td><td class="num">56.8</td></tr>
+    <tr><td class="nowrap"><code>DCP</code> 단독</td><td class="num">22.88% / 18.19%</td><td class="num">53.80%</td><td class="num">55.30%</td><td class="num"><strong>49.73%</strong></td><td class="num">53.19%</td><td class="num"><span class="delta-neg">46.4</span></td><td class="num">12.27 dB</td><td class="num">8.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>DCP → CLAHE</code> (정석)</strong></td><td class="num">19.04% / 15.05%</td><td class="num">42.27%</td><td class="num">50.67%</td><td class="num">45.05%</td><td class="num"><span class="delta-pos">54.39% (1위)</span></td><td class="num"><strong>71.8 (+55%)</strong></td><td class="num"><strong>15.63 dB</strong></td><td class="num">9.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>CLAHE → DCP</code> (역순)</strong></td><td class="num"><span class="delta-pos">23.10% / 19.25%</span></td><td class="num"><span class="delta-pos">54.46% (1위)</span></td><td class="num"><span class="delta-pos">57.70% (1위)</span></td><td class="num">45.10%</td><td class="num">54.33%</td><td class="num">54.5</td><td class="num">13.16 dB</td><td class="num">9.9</td></tr>
+    <tr><td class="nowrap"><code>Learned</code> (ResDehaze)</td><td class="num">17.57% / 11.32%</td><td class="num">52.70%</td><td class="num">44.60%</td><td class="num">49.13%</td><td class="num">52.33%</td><td class="num">102.8</td><td class="num"><strong>21.29 dB</strong></td><td class="num">16.7</td></tr>
+  </tbody>
+</table>
+
+<div class="callout green">
+  <strong>조합 실험 핵심 발견:</strong>
+  (1) <strong><code>DCP → CLAHE</code></strong>는 <code>DCP</code>의 과암부화를 해소해 평균 밝기를 <strong><code>46.4 → 71.8 (+55%)</code></strong>, PSNR을 <strong><code>+3.36 dB</code></strong> 끌어올렸으며 <strong>흰 아이스박스 검출률 <code>54.39% (+39.83 pp, 전체 1위)</code></strong>를 달성했습니다.
+  (2) <strong><code>CLAHE → DCP</code></strong>는 마지막 단의 Guided Filter가 <code>CLAHE</code>의 노이즈 증폭을 억제해 <strong>Track A 검출(<code>23.10% / 19.25%</code>), ByteTrack 추적(<code>HOTA 57.70%</code>, <code>FP=4</code>), Depth 근거리 Recall(<code>54.17%</code>) 전 부문 역대 최고치</strong>를 경신했습니다.
+  (3) 맑은 대조군에서는 이중 과보정(<code>-10.2 ~ -10.6 pp</code>)이 발생해 적응형 게이팅의 필요성을 재입증했습니다.
+</div>
+
+<div class="fig-box tall">
+  <img src="{figs['combo']}" alt="DCP+CLAHE 조합 및 순서별 시각·검출 비교" />
+  <div class="fig-cap"><strong>그림 6 (DCP+CLAHE 조합 및 순서별 비교).</strong> 3열(<code>DCP Only</code>, <code>Luma 45–57</code>)의 과암부화가 4열(<strong><code>DCP → CLAHE</code></strong>, <code>Luma 70–82</code>)에서 선반·금속 문 디테일과 함께 밝게 복원되며, 비교 동영상 2종은 <code>docs/videos/demo_videos_player.html</code>에서 재생할 수 있습니다.</div>
+</div>
+
+<!-- ==================== PAGE 8: Two-Track Labeling Expansion ==================== -->
+<div class="page-break"></div>
+
+<h2 class="top">8. 심화 실험 2 — Track B 라벨링 투트랙 확장 (원본 추가 vs 웹 이미지)</h2>
+
+<p>기존 Track B(120장)의 데이터 확장 전략을 검증하기 위해 <strong>동일한 Held-out Test 씬(<code>scene_03</code>, <code>scene_06</code>, 100장)을 고정</strong>한 채, 시각 검수·정제(<code>audit_and_curate_v2_labels.py</code>)를 거친 <strong>방향 1(원본 학습 씬 +182장 → 302장)</strong>과 <strong>방향 1+2(Wikimedia 공개 라이선스 정제 웹 이미지 +39장 → 341장)</strong>을 각각 40 epoch 재학습 비교했습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Heavy Fog 전처리</th>
+      <th class="num">v1 기준 (120장)</th>
+      <th class="num">방향 1 · <code>v2_orig</code> (302장)</th>
+      <th class="num">Δ (vs v1)</th>
+      <th class="num">방향 1+2 · <code>v2_orig+web</code> (341장)</th>
+      <th class="num">Meat @50 (v1→orig→web)</th>
+      <th class="num">Icebox @50 (v1→orig→web)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="nowrap"><code>identity</code> (무처리)</td><td class="num">28.65%</td><td class="num"><strong>38.48%</strong></td><td class="num"><span class="delta-pos">+9.83 pp</span></td><td class="num">29.10%</td><td class="num">43.0 → 42.7 → <strong>45.2</strong></td><td class="num">14.3 → <strong>34.3</strong> → 13.0</td></tr>
+    <tr><td class="nowrap"><code>CLAHE</code></td><td class="num">37.54%</td><td class="num"><strong>47.34%</strong></td><td class="num"><span class="delta-pos">+9.80 pp</span></td><td class="num">43.94%</td><td class="num">39.4 → 44.6 → <strong>47.5</strong></td><td class="num">35.7 → <strong>50.1</strong> → 40.4</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>DCP</code> (Guided)</strong></td><td class="num">48.15%</td><td class="num"><span class="delta-pos">50.29% (1위)</span></td><td class="num"><span class="delta-pos">+2.14 pp</span></td><td class="num">49.91%</td><td class="num">43.2 → 44.5 → <strong>45.1</strong></td><td class="num">53.1 → <span class="delta-pos">56.1</span> → 54.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>Learned</code></strong></td><td class="num">48.30%</td><td class="num"><strong>49.29%</strong></td><td class="num"><span class="delta-pos">+0.99 pp</span></td><td class="num">48.35%</td><td class="num">44.8 → 45.5 → <span class="delta-pos">50.3</span></td><td class="num">51.8 → <strong>53.1</strong> → 46.4</td></tr>
+  </tbody>
+</table>
+
+<div class="callout green">
+  <strong>라벨링 투트랙 핵심 발견:</strong>
+  (1) <strong>원본 도메인 확장(<code>v2_orig</code>)</strong>은 4조건 모두 일제히 상승시키며 <strong><code>DCP 50.29%</code> (Track B 최초 50% 돌파, <code>Icebox 56.12%</code>)</strong> 및 무처리 안개 <code>+9.83 pp</code>를 달성했고, 맑은 대조군 전처리 하락폭도 대폭 완화했습니다(<code>Clear Learned 61.49%</code>).
+  (2) <strong>웹 이미지 추가(<code>v2_orig+web</code>)</strong>는 질감 다양성이 핵심인 <strong><code>meat</code>를 전 조건 추가 상승(<code>Learned Meat 50.26%</code>, 역대 1위)</strong>시켰으나, 형태·크기가 다른 <code>icebox</code>는 소폭 하락했습니다. → <strong>원본 확장을 기본으로, 웹 데이터는 <code>meat</code>에 선별 적용</strong>하는 전략이 최적입니다.
+</div>
+
+<div class="fig-box mid">
+  <img src="{figs['twotrack']}" alt="라벨링 투트랙 40-epoch 정량 비교" />
+  <div class="fig-cap"><strong>그림 7 (라벨링 투트랙 40-epoch 정량 비교).</strong> 좌: Heavy Fog 4조건 <code>mAP@50</code> — <code>v2_orig</code>(파랑)가 전 조건 최고. 우: 클래스별 <code>AP@50</code> — 웹 보강(초록)은 <code>meat</code>에서 강점을, 원본 확장(파랑)은 <code>icebox</code>와 전반적 강건성에서 압도적 우위를 보입니다.</div>
+</div>
+
+<!-- ==================== PAGE 9: Failure Modes, Synthesis & Deployment ==================== -->
+<div class="page-break"></div>
+
+<h2 class="top">9. 실패 사례 분석, Track A · B 통합 대조 및 실전 배포 권고안</h2>
 
 <div class="fig-box fail">
   <img src="{figs['fig4']}" alt="실패 사례 4종" />
-  <div class="fig-cap"><strong>그림 6 (대표 실패 사례 4종).</strong> (A) 맑은 입력에 DCP 적용 시 금속 문 과암부화, (B) 맑은 입력에 Learned 적용 시 색감 왜곡, (C) DCP Guided Filter 생략 시 선반 경계 Halo(<code>scene_01</code>), (D) COCO 제로샷 모델의 고기·아이스박스 미검출 한계(→ Track B 커스텀 파인튜닝으로 해결).</div>
+  <div class="fig-cap"><strong>그림 8 (대표 실패 사례 4종).</strong> (A) 맑은 입력에 DCP 적용 시 금속 문 과암부화, (B) 맑은 입력에 Learned 적용 시 색감 왜곡, (C) DCP Guided Filter 생략 시 선반 경계 Halo(<code>scene_01</code>), (D) COCO 제로샷 모델의 고기·아이스박스 미검출 한계(→ Track B 커스텀 파인튜닝으로 해결).</div>
 </div>
 
-<h3>7.1 Track A · Track B 통합 대조 요약</h3>
+<h3>9.1 Track A · Track B 통합 대조 요약</h3>
 <table>
   <thead>
     <tr><th>비교 항목</th><th>Track A: COCO 제로샷 + 추적 (<code>scene_10</code>)</th><th>Track B: 자체 라벨링 (<code>scene_03, 06</code>)</th><th>통합 시사점</th></tr>
@@ -792,7 +869,7 @@ def build_html_ko(res: dict, train: dict, figs: dict[str, str]) -> str:
   </tbody>
 </table>
 
-<h3>7.2 실전 냉동창고 로봇 적용 권고안 및 재현 명령</h3>
+<h3>9.2 실전 냉동창고 로봇 적용 권고안 및 재현 명령</h3>
 <div class="two-col">
   <div class="panel tinted">
     <h4>실전 파이프라인 설계 제언</h4>
@@ -805,7 +882,7 @@ def build_html_ko(res: dict, train: dict, figs: dict[str, str]) -> str:
     <h4>1줄 재현 명령 및 저장소 산출물</h4>
     <p style="margin-bottom:5px;"><strong>Track A:</strong><br/><code>.venv/bin/python scripts/run_benchmark.py --stride 4</code></p>
     <p style="margin-bottom:5px;"><strong>Track B:</strong><br/><code>.venv/bin/python scripts/run_custom_warehouse_benchmark.py --epochs 40</code></p>
-    <p style="margin:0;"><strong>산출물:</strong> <code>fogdet/</code> · <code>configs/scene_split.yaml</code> · <code>docs/final_report_ko.md</code> · <code>docs/final_report_en.md</code> · <code>docs/slides/fogdet_slides.pdf</code> · 단위 테스트 <strong>8/8 PASSED</strong></p>
+    <p style="margin:0;"><strong>산출물:</strong> <code>fogdet/</code> · <code>configs/scene_split.yaml</code> · <code>docs/final_report_ko.md</code> · <code>docs/final_report_en.md</code> · <code>docs/slides/fogdet_slides.pdf</code> · 단위 테스트 <strong>11/11 PASSED</strong></p>
   </div>
 </div>
 
@@ -1105,17 +1182,92 @@ def build_html_en(res: dict, train: dict, figs: dict[str, str]) -> str:
   <div class="fig-cap"><strong>Figure 5 (Progressive Meat Recall Loss Across Fog Levels, <code>scene_01</code>).</strong> Detected meat packages drop steadily from <code>Clear (13/13)</code> → <code>Light (13/13)</code> → <code>Medium (12/13)</code> → <strong><code>Heavy (5/13)</code></strong> as scattering masks lower-shelf boundaries.</div>
 </div>
 
-<!-- ==================== PAGE 7: Failure Modes, Synthesis & Deployment ==================== -->
+<!-- ==================== PAGE 7: DCP + CLAHE Combination & Video Verification ==================== -->
 <div class="page-break"></div>
 
-<h2 class="top">7. Failure Mode Analysis, Cross-Track Synthesis &amp; Deployment Guidelines</h2>
+<h2 class="top">7. Extended Study (Feedback Follow-Up) — <code>DCP + CLAHE</code> Combination &amp; Order Ablation</h2>
+
+<p>To address <code>DCP</code>'s severe over-darkening on metallic doors and shelving, we cascaded <code>DCP</code> and <code>CLAHE</code> (<code>clip=1.8</code>) in both directions (<strong><code>DCP → CLAHE</code> vs. <code>CLAHE → DCP</code></strong>) across Track A and Track B, and produced two 2×2 H.264 side-by-side comparison videos (<code>docs/videos/</code>).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Defog Condition</th><th class="num">Track A @50 / 50-95</th><th class="num">Person @50</th>
+      <th class="num">ByteTrack HOTA</th><th class="num">Track B @50</th><th class="num">Icebox @50</th>
+      <th class="num">Mean Luma (L)</th><th class="num">Track B PSNR</th><th class="num">FPS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="nowrap"><code>identity</code> (Baseline)</td><td class="num">14.81% / 9.77%</td><td class="num">44.43%</td><td class="num">48.94%</td><td class="num">28.81%</td><td class="num">14.56%</td><td class="num">143.1</td><td class="num">15.18 dB</td><td class="num">203.5</td></tr>
+    <tr><td class="nowrap"><code>CLAHE</code> Only</td><td class="num">16.98% / 12.62%</td><td class="num">50.93%</td><td class="num">50.87%</td><td class="num">38.22%</td><td class="num">36.11%</td><td class="num">138.8</td><td class="num">16.25 dB</td><td class="num">56.8</td></tr>
+    <tr><td class="nowrap"><code>DCP</code> Only</td><td class="num">22.88% / 18.19%</td><td class="num">53.80%</td><td class="num">55.30%</td><td class="num"><strong>49.73%</strong></td><td class="num">53.19%</td><td class="num"><span class="delta-neg">46.4</span></td><td class="num">12.27 dB</td><td class="num">8.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>DCP → CLAHE</code></strong></td><td class="num">19.04% / 15.05%</td><td class="num">42.27%</td><td class="num">50.67%</td><td class="num">45.05%</td><td class="num"><span class="delta-pos">54.39% (#1)</span></td><td class="num"><strong>71.8 (+55%)</strong></td><td class="num"><strong>15.63 dB</strong></td><td class="num">9.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>CLAHE → DCP</code></strong></td><td class="num"><span class="delta-pos">23.10% / 19.25%</span></td><td class="num"><span class="delta-pos">54.46% (#1)</span></td><td class="num"><span class="delta-pos">57.70% (#1)</span></td><td class="num">45.10%</td><td class="num">54.33%</td><td class="num">54.5</td><td class="num">13.16 dB</td><td class="num">9.9</td></tr>
+    <tr><td class="nowrap"><code>Learned</code> (ResDehaze)</td><td class="num">17.57% / 11.32%</td><td class="num">52.70%</td><td class="num">44.60%</td><td class="num">49.13%</td><td class="num">52.33%</td><td class="num">102.8</td><td class="num"><strong>21.29 dB</strong></td><td class="num">16.7</td></tr>
+  </tbody>
+</table>
+
+<div class="callout green">
+  <strong>Key Combination Findings:</strong>
+  (1) <strong><code>DCP → CLAHE</code></strong> eliminates <code>DCP</code>'s dark over-correction, lifting mean luminance by <strong><code>+55% (46.4 → 71.8)</code></strong> and PSNR by <strong><code>+3.36 dB</code></strong> while achieving the <strong>highest white-icebox AP across all methods (<code>54.39%, +39.83 pp</code>)</strong>.
+  (2) <strong><code>CLAHE → DCP</code></strong> lets the final Guided Filter suppress high-frequency noise, setting <strong>new all-time Track A records in detection (<code>23.10% / 19.25%</code>), ByteTrack HOTA (<code>57.70%</code>, <code>FP=4</code>), and Near-Range Depth Recall (<code>54.17%</code>)</strong>.
+  (3) Double contrast stretching increases clear-frame drops (<code>-10.2 to -10.6 pp</code>), further confirming the need for adaptive gating.
+</div>
+
+<div class="fig-box tall">
+  <img src="{figs['combo']}" alt="DCP+CLAHE serial combination visual comparison" />
+  <div class="fig-cap"><strong>Figure 6 (DCP+CLAHE Combination &amp; Order Comparison).</strong> Severe darkening in Column 3 (<code>DCP Only</code>, <code>Luma 45–57</code>) is cleanly brightened in Column 4 (<strong><code>DCP → CLAHE</code></strong>, <code>Luma 70–82</code>) while preserving recovered detections. Playable 4-way videos are provided in <code>docs/videos/demo_videos_player.html</code>.</div>
+</div>
+
+<!-- ==================== PAGE 8: Two-Track Labeling Expansion ==================== -->
+<div class="page-break"></div>
+
+<h2 class="top">8. Extended Study 2 — Two-Track Labeling Expansion (In-Domain vs. Web)</h2>
+
+<p>To evaluate dataset-scaling strategies for Track B while holding the 100-frame Test set (<code>scene_03</code>, <code>scene_06</code>) strictly fixed, we trained two 40-epoch <code>YOLOv8n</code> models using visually audited labels (<code>audit_and_curate_v2_labels.py</code>): <strong>Direction 1 (<code>v2_orig</code>, +182 warehouse train frames → 302)</strong> and <strong>Direction 1+2 (<code>v2_orig+web</code>, +39 curated open-license Wikimedia images → 341)</strong>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Heavy Fog Defog</th>
+      <th class="num">v1 Baseline (120)</th>
+      <th class="num">Dir 1 · <code>v2_orig</code> (302)</th>
+      <th class="num">Δ (vs v1)</th>
+      <th class="num">Dir 1+2 · <code>v2_orig+web</code> (341)</th>
+      <th class="num">Meat @50 (v1→orig→web)</th>
+      <th class="num">Icebox @50 (v1→orig→web)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="nowrap"><code>identity</code> (Raw)</td><td class="num">28.65%</td><td class="num"><strong>38.48%</strong></td><td class="num"><span class="delta-pos">+9.83 pp</span></td><td class="num">29.10%</td><td class="num">43.0 → 42.7 → <strong>45.2</strong></td><td class="num">14.3 → <strong>34.3</strong> → 13.0</td></tr>
+    <tr><td class="nowrap"><code>CLAHE</code></td><td class="num">37.54%</td><td class="num"><strong>47.34%</strong></td><td class="num"><span class="delta-pos">+9.80 pp</span></td><td class="num">43.94%</td><td class="num">39.4 → 44.6 → <strong>47.5</strong></td><td class="num">35.7 → <strong>50.1</strong> → 40.4</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>DCP</code> (Guided)</strong></td><td class="num">48.15%</td><td class="num"><span class="delta-pos">50.29% (#1)</span></td><td class="num"><span class="delta-pos">+2.14 pp</span></td><td class="num">49.91%</td><td class="num">43.2 → 44.5 → <strong>45.1</strong></td><td class="num">53.1 → <span class="delta-pos">56.1</span> → 54.7</td></tr>
+    <tr class="row-highlight"><td class="nowrap"><strong><code>Learned</code></strong></td><td class="num">48.30%</td><td class="num"><strong>49.29%</strong></td><td class="num"><span class="delta-pos">+0.99 pp</span></td><td class="num">48.35%</td><td class="num">44.8 → 45.5 → <span class="delta-pos">50.3</span></td><td class="num">51.8 → <strong>53.1</strong> → 46.4</td></tr>
+  </tbody>
+</table>
+
+<div class="callout green">
+  <strong>Two-Track Labeling Findings:</strong>
+  (1) <strong>In-domain expansion (<code>v2_orig</code>)</strong> improves all four conditions, breaking the 50% barrier at <strong><code>DCP 50.29%</code> (<code>Icebox 56.12%</code>)</strong> and lifting raw-fog <code>identity</code> by <code>+9.83 pp</code> while eliminating clear-frame degradation (<code>Clear Learned 61.49%</code>).
+  (2) <strong>Web augmentation (<code>v2_orig+web</code>)</strong> consistently boosts texture-rich <strong><code>meat</code> across all conditions (<code>Learned Meat 50.26%</code>, #1 overall)</strong>, whereas scale/shape shift lowers <code>icebox</code> AP—favoring <strong>in-domain expansion as the primary axis with class-selective web augmentation for <code>meat</code></strong>.
+</div>
+
+<div class="fig-box mid">
+  <img src="{figs['twotrack']}" alt="Two-track labeling expansion comparison" />
+  <div class="fig-cap"><strong>Figure 7 (Two-Track Labeling Expansion — 40-Epoch Comparison).</strong> Left: Heavy Fog <code>mAP@50</code> across 4 conditions (<code>v2_orig</code> leads every condition). Right: Per-class breakdown showing web augmentation boosts <code>meat</code> while in-domain expansion dominates <code>icebox</code> and overall robustness.</div>
+</div>
+
+<!-- ==================== PAGE 9: Failure Modes, Synthesis & Deployment ==================== -->
+<div class="page-break"></div>
+
+<h2 class="top">9. Failure Mode Analysis, Cross-Track Synthesis &amp; Deployment Guidelines</h2>
 
 <div class="fig-box fail">
   <img src="{figs['fig4']}" alt="Four representative failure modes" />
-  <div class="fig-cap"><strong>Figure 6 (Representative Failure Modes A–D).</strong> (A) Dark over-correction of DCP on clear frames, (B) Color shift under Learned on clear frames, (C) Blocky shelf halos when omitting Guided Filter (<code>scene_01</code>), (D) Closed-set COCO failure on meat/icebox (resolved via Track B fine-tuning).</div>
+  <div class="fig-cap"><strong>Figure 8 (Representative Failure Modes A–D).</strong> (A) Dark over-correction of DCP on clear frames, (B) Color shift under Learned on clear frames, (C) Blocky shelf halos when omitting Guided Filter (<code>scene_01</code>), (D) Closed-set COCO failure on meat/icebox (resolved via Track B fine-tuning).</div>
 </div>
 
-<h3>7.1 Side-by-Side Cross-Track Synthesis</h3>
+<h3>9.1 Side-by-Side Cross-Track Synthesis</h3>
 <table>
   <thead>
     <tr><th>Dimension</th><th>Track A: COCO Zero-Shot + MOT (<code>scene_10</code>)</th><th>Track B: Custom Logistics (<code>scene_03, 06</code>)</th><th>Unified Takeaway</th></tr>
@@ -1128,7 +1280,7 @@ def build_html_en(res: dict, train: dict, figs: dict[str, str]) -> str:
   </tbody>
 </table>
 
-<h3>7.2 Practical Deployment Guidelines &amp; Reproducibility</h3>
+<h3>9.2 Practical Deployment Guidelines &amp; Reproducibility</h3>
 <div class="two-col">
   <div class="panel tinted">
     <h4>Warehouse Robotics Deployment Design</h4>
@@ -1141,7 +1293,7 @@ def build_html_en(res: dict, train: dict, figs: dict[str, str]) -> str:
     <h4>Reproducibility &amp; Repository Artifacts</h4>
     <p style="margin-bottom:5px;"><strong>Track A:</strong><br/><code>.venv/bin/python scripts/run_benchmark.py --stride 4</code></p>
     <p style="margin-bottom:5px;"><strong>Track B:</strong><br/><code>.venv/bin/python scripts/run_custom_warehouse_benchmark.py --epochs 40</code></p>
-    <p style="margin:0;"><strong>Deliverables:</strong> <code>fogdet/</code> · <code>configs/scene_split.yaml</code> · <code>docs/final_report_ko.md</code> · <code>docs/final_report_en.md</code> · <code>docs/slides/fogdet_slides.pdf</code> · Unit tests <strong>8/8 PASSED</strong></p>
+    <p style="margin:0;"><strong>Deliverables:</strong> <code>fogdet/</code> · <code>configs/scene_split.yaml</code> · <code>docs/final_report_ko.md</code> · <code>docs/final_report_en.md</code> · <code>docs/slides/fogdet_slides.pdf</code> · Unit tests <strong>11/11 PASSED</strong></p>
   </div>
 </div>
 
@@ -1183,6 +1335,8 @@ def main() -> None:
         "fig4": img_data_uri(FIG_DIR / "fig4_failure_cases.png"),
         "meat_s01": img_data_uri(FIG_DIR / "custom_meat_s01_fog_levels.png"),
         "wh_4cond": img_data_uri(FIG_DIR / "custom_warehouse_4cond_comparison.png"),
+        "combo": img_data_uri(FIG_DIR / "fig_combo_dcp_clahe.png"),
+        "twotrack": img_data_uri(FIG_DIR / "fig_labeling_twotrack_comparison.png"),
     }
 
     render_pdf(build_html_ko(res, train, figs), OUT_PDF_KO)

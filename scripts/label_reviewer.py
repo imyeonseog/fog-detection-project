@@ -332,11 +332,26 @@ init();
 """
 
 
+EXPORT_ROOTS: dict[str, Path] = {}
+
+
+def default_export_roots(subset_dir: Path) -> tuple[Path, Path]:
+    """v1 subset keeps legacy outputs; other subsets export to separate dirs (never overwrite v1)."""
+    if subset_dir.resolve() == Path("data/labeling_subset").resolve():
+        return Path("data/labels"), Path("data/yolo_warehouse")
+    suffix = subset_dir.name.replace("labeling_subset_", "").replace("labeling_subset", "v1")
+    return Path(f"data/labels_{suffix}"), Path(f"data/yolo_{suffix}")
+
+
 def export_coco_and_yolo(subset_dir: Path, data: dict) -> dict:
-    """Export reviewed annotations to COCO JSON (train/test) and Ultralytics YOLO format."""
-    labels_dir = Path("data/labels")
+    """Export reviewed annotations to COCO JSON (train/test) and Ultralytics YOLO format.
+
+    Splits starting with "train" (train, train_web, ...) go to YOLO train; everything else to val.
+    """
+    d_labels, d_yolo = default_export_roots(subset_dir)
+    labels_dir = EXPORT_ROOTS.get("labels", d_labels)
     labels_dir.mkdir(parents=True, exist_ok=True)
-    yolo_root = Path("data/yolo_warehouse")
+    yolo_root = EXPORT_ROOTS.get("yolo", d_yolo)
     for split in ("train", "val"):
         (yolo_root / "images" / split).mkdir(parents=True, exist_ok=True)
         (yolo_root / "labels" / split).mkdir(parents=True, exist_ok=True)
@@ -353,7 +368,7 @@ def export_coco_and_yolo(subset_dir: Path, data: dict) -> dict:
     ann_counters = {"train": 1, "test": 1}
 
     for im in data["images"]:
-        sp = im["split"]
+        sp = "train" if str(im["split"]).startswith("train") else "test"
         y_sp = "train" if sp == "train" else "val"
         split_payloads[sp]["images"].append(
             {
@@ -361,9 +376,10 @@ def export_coco_and_yolo(subset_dir: Path, data: dict) -> dict:
                 "file_name": im["file_name"],
                 "width": int(im["width"]),
                 "height": int(im["height"]),
-                "scene": im["scene"],
-                "frame_id": im["frame_id"],
-                "frame_idx": int(im["frame_idx"]),
+                "scene": im.get("scene", ""),
+                "frame_id": im.get("frame_id", ""),
+                "frame_idx": int(im.get("frame_idx", -1)),
+                "split": im["split"],
             }
         )
         src_img = subset_dir / "images" / im["file_name"]
@@ -509,7 +525,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run local web label reviewer.")
     parser.add_argument("--subset-dir", type=Path, default=Path("data/labeling_subset"))
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--labels-dir", type=Path, default=None, help="COCO export dir (default derived from subset).")
+    parser.add_argument("--yolo-root", type=Path, default=None, help="YOLO export dir (default derived from subset).")
     args = parser.parse_args()
+    d_labels, d_yolo = default_export_roots(args.subset_dir)
+    EXPORT_ROOTS["labels"] = args.labels_dir or d_labels
+    EXPORT_ROOTS["yolo"] = args.yolo_root or d_yolo
+    print(f"Export targets: COCO -> {EXPORT_ROOTS['labels']}, YOLO -> {EXPORT_ROOTS['yolo']}")
 
     if not (args.subset_dir / "annotations.json").is_file():
         raise FileNotFoundError(

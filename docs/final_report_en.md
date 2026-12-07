@@ -3,7 +3,7 @@
 
 - **Project**: Robot Vision & AI Perception — Perception Pipeline Verification in Foggy Cold-Storage Environments
 - **Dataset**: Cold-storage synthetic fog RGB-D sequences (`scene_01`–`08`, `scene_10`: 9 folders / 8,194 RGB-D pairs; corresponding to the 7 core student-release scenarios `S01`–`S07`)
-- **Evaluated Defog Conditions (4)**: `identity` (unprocessed foggy baseline), `clahe`, `dcp` (Dark Channel Prior + Guided Filter), `learned` (`ResidualDehazeNet`)
+- **Evaluated Defog Conditions (6)**: `identity` (baseline), `clahe`, `dcp` (Guided Filter), **`dcp_clahe` (`DCP → CLAHE` serial combo)**, **`clahe_dcp` (`CLAHE → DCP` reverse combo)**, `learned` (`ResidualDehazeNet`)
 - **Detection & Tracking Stack**: `YOLOv8n` (`conf=0.25`, `imgsz=640`, 3-seed repeats `42, 43, 44`) + `SORT` / `ByteTrack`
 - **Compute Environment**: Python 3.11 · PyTorch 2.6 · NVIDIA GeForce RTX 4060
 
@@ -189,7 +189,48 @@ Because vacuum-packed `meat` and styrofoam `icebox` classes do not exist in COCO
 
 ---
 
-## 5. Cross-Track Synthesis & Failure Mode Analysis
+## 5. Extended Study (Feedback Follow-Up): `DCP + CLAHE` Serial Combination, Order Ablation & Video Verification
+
+To mitigate `DCP`'s severe over-darkening on dark metallic doors and shelving, we cascaded `DCP` and `CLAHE` (`clip=1.8`) and evaluated **both ordering directions (`DCP → CLAHE` vs. `CLAHE → DCP`)** across Track A and Track B, accompanied by two 2×2 side-by-side H.264 comparison videos (`docs/videos/`).
+
+| Defog Condition | Track A `mAP@50` / `50-95` | Track A `Person` @50 | `ByteTrack` HOTA / MOTA | Track B `Meat+Icebox` @50 | `Meat` @50 | `Icebox` @50 | Mean Luma (`L`) | Track B PSNR | Track B FPS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `identity` (Baseline) | 14.81% / 9.77% | 44.43% | 48.94% / 47.73% | 28.81% | 43.05% | 14.56% | 143.1 | 15.18 dB | **203.5** |
+| `CLAHE` Only | 16.98% / 12.62% | 50.93% | 50.87% / 36.36% | 38.22% | 40.33% | 36.11% | 138.8 | 16.25 dB | 56.8 |
+| `DCP` Only | 22.88% / 18.19% | 53.80% | 55.30% / 40.91% | **49.73%** | **46.26%** | 53.19% | 46.4 *(dark)* | 12.27 dB | 8.7 |
+| **`DCP → CLAHE`** | 19.04% / 15.05% | 42.27% | 50.67% / 22.73% | 45.05% | 35.96% | **54.39% (#1)** | **71.8 (+55%)** | **15.63 dB** | 9.7 |
+| **`CLAHE → DCP`** | **23.10% / 19.25% (#1)** | **54.46% (#1)** | **57.70% / 47.73% (#1)** | 45.10% | 35.87% | 54.33% | 54.5 | 13.16 dB | 9.9 |
+| `Learned` (`ResDehaze`) | 17.57% / 11.32% | 52.70% | 44.60% / 9.09% | 49.13% | 45.93% | 52.33% | 102.8 | **21.29 dB** | 16.7 |
+
+![DCP+CLAHE Serial Combination and Order Comparison](figures/fig_combo_dcp_clahe.png)
+
+### Three Key Findings from Combination & Order Ablation
+1. **`DCP → CLAHE` Resolves Over-Darkening & Sets Peak White-Icebox AP (`54.39%`)**: Applying `CLAHE` after `DCP` lifted mean scene luminance by **`+54.7%` (`46.4 → 71.8`)** and `PSNR` by **`+3.36 dB` (`12.27 → 15.63 dB`)**, achieving the **highest white-icebox accuracy across all methods (`54.39%`, `+39.83 pp`)**.
+2. **Non-Commutative Ordering — `CLAHE → DCP` Sets New Track A Records Across Detection, MOT & Depth**: When `CLAHE` runs last (`DCP → CLAHE`), local histogram stretching amplifies dark metallic door noise (`ByteTrack FP=14`). Reversing the order (`CLAHE → DCP`) pre-normalizes luminance while letting `DCP + Guided Filter` smooth high-frequency noise at the final stage—achieving **all-time best Track A `mAP@50` (`23.10%`), `mAP@50-95` (`19.25%`), `ByteTrack HOTA` (`57.70%`, `FP=4`), and Near-Range Depth Recall (`54.17%`)**.
+3. **Specular Texture Over-Enhancement on `meat` & Double Penalty on Clear Frames (`-10.6 pp`)**: Cascading both contrast operators over-accentuates plastic wrap reflections on `meat` (`35.96%` vs. `46.26%` single `DCP`) and doubles clear-frame degradation (`-10.2` to `-10.6 pp`), reinforcing the necessity of **fog-aware adaptive gating**.
+- **Video Deliverables**: `docs/videos/demo_s07_person_tracking_4way.mp4`, `docs/videos/demo_warehouse_meat_icebox_4way.mp4`, and `docs/videos/demo_videos_player.html`.
+
+### 5.2 Two-Track Labeling Expansion — Additional Warehouse Frames vs. Open-License Web Images
+
+To evaluate dataset-scaling strategies for Track B (`meat`, `icebox`) while keeping the held-out Test scenes (`scene_03`, `scene_06`, 100 frames) strictly identical, we trained two expanded 40-epoch `YOLOv8n` models using visually audited labels (`scripts/audit_and_curate_v2_labels.py`):
+- **Direction 1 (`v2_orig`, 302 train images):** Added **182 audited frames (1,222 boxes)** sampled strictly from train scenes (`scene_01, 02, 04, 05`), removing 18 empty `scene_04` frames.
+- **Direction 1+2 (`v2_orig+web`, 341 train images):** Collected 160 open-license Wikimedia Commons images (`CC0`/`PD`/`CC-BY`, logged in `attribution.csv`), visually filtered out unrelated matches (insects, buildings, cooked meals), and added **39 cleanly boxed web images (`23 meat`, `16 icebox`, 69 boxes)**.
+
+| Heavy Fog Condition | v1 Baseline (120)<br>`mAP@50 (Meat / Icebox)` | Dir 1: `v2_orig` (302)<br>`mAP@50 (Meat / Icebox)` | Dir 1+2: `v2_orig+web` (341)<br>`mAP@50 (Meat / Icebox)` |
+|---|---:|---:|---:|
+| `identity` (Raw Fog) | 28.65% (`43.01` / `14.29`) | **38.48% (+9.83 pp)** (`42.71` / **`34.25`**) | 29.10% (**`45.19`** / `13.02`) |
+| `CLAHE` | 37.54% (`39.40` / `35.68`) | **47.34% (+9.80 pp)** (`44.60` / **`50.08`**) | 43.94% (**`47.47`** / `40.41`) |
+| **`DCP (Guided)`** | 48.15% (`43.21` / `53.10`) | **50.29% (+2.14 pp, #1)** (`44.46` / **`56.12`**) | 49.91% (**`45.13`** / `54.69`) |
+| **`Learned (ResDehaze)`** | 48.30% (`44.81` / `51.80`) | **49.29% (+0.99 pp)** (`45.46` / **`53.12`**) | 48.35% (**`50.26` #1** / `46.44`) |
+
+![Two-Track Labeling Expansion Comparison](figures/fig_labeling_twotrack_comparison.png)
+
+1. **In-Domain Warehouse Expansion (`v2_orig`) Wins Overall**: Improves every single condition, pushing **`DCP` to `50.29%`** (first Track B model above 50%, `icebox 56.12%`) and lifting raw-fog `identity` by **`+9.83 pp`**, while dramatically reducing clear-frame preprocessing drops (`Clear Learned 61.49%`).
+2. **Class-Specific Domain Shift from Web Images (`v2_orig+web`)**: Web imagery consistently boosts texture-rich **`meat` across all 4 conditions (peaking at `50.26%` under `Learned`, #1 overall)**, whereas shape/scale mismatch between web takeout containers and large warehouse coolers reduces `icebox` AP—demonstrating that **in-domain expansion should be the primary axis, with class-selective web augmentation for texture-diverse classes (`meat`)**.
+
+---
+
+## 6. Cross-Track Synthesis & Failure Mode Analysis
 
 ### 5.1 Side-by-Side Synthesis of Track A and Track B
 

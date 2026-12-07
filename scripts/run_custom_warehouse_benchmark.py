@@ -39,7 +39,17 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, default=None, help="Skip training if custom weights already exist.")
     parser.add_argument("--out-dir", type=Path, default=Path("runs/benchmark_warehouse_manual"))
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--dataset", choices=["v1", "v2"], default="v1",
+                        help="v2 = train on data/yolo_warehouse_v2 (v1 train + v2 frames + web); same held-out test.")
+    parser.add_argument("--run-name", default=None)
+    parser.add_argument("--train-only", action="store_true", help="Train and stop (smoke test).")
     args = parser.parse_args()
+    if args.dataset == "v2":
+        if args.yolo_yaml == Path("data/yolo_warehouse/dataset.yaml"):
+            args.yolo_yaml = Path("data/yolo_warehouse_v2/dataset.yaml")
+        if args.out_dir == Path("runs/benchmark_warehouse_manual"):
+            args.out_dir = Path("runs/benchmark_warehouse_v2")
+    run_name = args.run_name or f"warehouse_{args.dataset}"
 
     if not args.test_coco.is_file() or not args.yolo_yaml.is_file():
         raise FileNotFoundError(
@@ -63,12 +73,14 @@ def main() -> None:
             seed=42,
             device=0 if args.device == "cuda" else "cpu",
             project=str(args.out_dir / "yolo_train"),
-            name="warehouse_v1",
+            name=run_name,
             exist_ok=True,
             verbose=True,
         )
         best_weights = Path(train_res.save_dir) / "weights" / "best.pt"
         print(f"Trained custom weights: {best_weights}")
+        if args.train_only:
+            return
 
     # 2. Load held-out Test images (both Heavy Fog from dataset_root and Clear from labeling_subset)
     gt_data = json.loads(args.test_coco.read_text(encoding="utf-8"))

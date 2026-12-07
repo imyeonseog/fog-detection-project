@@ -31,13 +31,21 @@ def test_depth_helpers():
     assert (filled_inp > 0).all()
 
 
-@pytest.mark.parametrize("name", ["identity", "clahe", "dcp"])
+@pytest.mark.parametrize("name", ["identity", "clahe", "dcp", "dcp_clahe", "clahe_dcp"])
 def test_defog_contract(name: str):
     frame = _dummy_frame()
     blk = build_defog(name)
     out = blk(frame)
     assert out.shape == frame.shape
     assert out.dtype == np.uint8
+
+
+def test_dcp_clahe_order_non_commutative():
+    frame = _dummy_frame()
+    out_dc = build_defog("dcp_clahe")(frame)
+    out_cd = build_defog("clahe_dcp")(frame)
+    assert out_dc.shape == frame.shape == out_cd.shape
+    assert not np.array_equal(out_dc, out_cd)
 
 
 def test_dcp_guided_filter_toggle():

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>FogDet 발표용 4분할 비교 동영상 플레이어 (DCP + CLAHE 조합 검증)</title>
+<style>
+  body {
+    font-family: "NanumBarunGothic", "NanumSquare_ac", "Noto Sans CJK KR", sans-serif;
+    background: #F4F6F9; color: #111827; margin: 0; padding: 32px 24px 60px;
+    line-height: 1.66; letter-spacing: -0.012em; word-break: keep-all;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .head {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #1B4FD8;
+    border-radius: 10px; padding: 22px 28px; margin-bottom: 24px;
+  }
+  h1 { font-size: 24px; margin: 0 0 6px 0; }
+  h2 { font-size: 18px; margin: 0 0 8px 0; color: #0F172A; }
+  p { margin: 0 0 10px 0; color: #334155; font-size: 14.5px; }
+  .vid-card {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;
+    padding: 20px 24px; margin-bottom: 24px;
+  }
+  video { width: 100%; border-radius: 6px; background: #000; display: block; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  th { text-align: left; padding: 9px 10px; border-top: 2px solid #0F172A; border-bottom: 1px solid #0F172A; background: #F8FAFC; }
+  td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #EEF3FE; font-weight: 700; color: #0F172A; }
+  code { font-family: "DejaVu Sans Mono", monospace; background: #F1F5F9; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>FogDet 발표용 4분할 비교 동영상 &amp; DCP+CLAHE 조합 정량 결과</h1>
+    <p>교수님 피드백 반영: <code>Identity</code> · <code>CLAHE</code> · <code>DCP</code> · <strong><code>DCP → CLAHE</code> (직렬 조합)</strong> 실시간 검출·추적 비교 영상 2종 및 결합 순서(<code>DCP→CLAHE</code> vs <code>CLAHE→DCP</code>) 정량 검증표입니다.</p>
+  </div>
+
+  <div class="vid-card">
+    <h2>영상 1 · S07 창고 진입 작업자 검출 + ByteTrack 실시간 추적 비교 (4분할)</h2>
+    <p>파일 경로: <code>/home/lys/robotvisionai_ws/docs/videos/demo_s07_person_tracking_4way.mp4</code></p>
+    <video controls autoplay loop muted playsinline src="demo_s07_person_tracking_4way.mp4"></video>
+  </div>
+
+  <div class="vid-card">
+    <h2>영상 2 · 미학습 S03(이동 포장고기) &amp; S06(이동 흰 아이스박스) 검출 비교 (4분할)</h2>
+    <p>파일 경로: <code>/home/lys/robotvisionai_ws/docs/videos/demo_warehouse_meat_icebox_4way.mp4</code></p>
+    <video controls autoplay loop muted playsinline src="demo_warehouse_meat_icebox_4way.mp4"></video>
+  </div>
+
+  <div class="vid-card">
+    <h2>단일 전처리 vs 직렬 조합(DCP → CLAHE / CLAHE → DCP) 정량 비교표 (Heavy Fog)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>전처리 조건</th>
+          <th class="num">Track A (3클래스 @50)</th>
+          <th class="num">Track A (Person @50)</th>
+          <th class="num">Track B (고기+박스 @50)</th>
+          <th class="num">Meat @50</th>
+          <th class="num">Icebox @50</th>
+          <th class="num">평균 밝기 (L)</th>
+          <th class="num">PSNR</th>
+          <th class="num">FPS</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>1. Identity (안개 원본 기준선)</strong></td><td class='num'>14.81%</td><td class='num'>44.43%</td><td class='num'><strong>28.81%</strong></td><td class='num'>43.05%</td><td class='num'><strong>14.56%</strong></td><td class='num'>143.1</td><td class='num'>15.18 dB</td><td class='num'>203.5</td></tr><tr><td><strong>2. CLAHE 단독</strong></td><td class='num'>16.98%</td><td class='num'>50.93%</td><td class='num'><strong>38.22%</strong></td><td class='num'>40.33%</td><td class='num'><strong>36.11%</strong></td><td class='num'>138.8</td><td class='num'>16.25 dB</td><td class='num'>56.8</td></tr><tr><td><strong>3. DCP 단독 (Guided Filter)</strong></td><td class='num'>22.88%</td><td class='num'>53.80%</td><td class='num'><strong>49.73%</strong></td><td class='num'>46.26%</td><td class='num'><strong>53.19%</strong></td><td class='num'>46.4</td><td class='num'>12.27 dB</td><td class='num'>8.7</td></tr><tr class="hl"><td><strong>4. DCP → CLAHE (정석 조합 ★)</strong></td><td class='num'>19.04%</td><td class='num'>42.27%</td><td class='num'><strong>45.05%</strong></td><td class='num'>35.96%</td><td class='num'><strong>54.39%</strong></td><td class='num'>71.8</td><td class='num'>15.63 dB</td><td class='num'>9.7</td></tr><tr><td><strong>5. CLAHE → DCP (역순 대조군)</strong></td><td class='num'>23.10%</td><td class='num'>54.46%</td><td class='num'><strong>45.10%</strong></td><td class='num'>35.87%</td><td class='num'><strong>54.33%</strong></td><td class='num'>54.5</td><td class='num'>13.16 dB</td><td class='num'>9.9</td></tr><tr><td><strong>6. Learned (ResidualDehazeNet)</strong></td><td class='num'>17.57%</td><td class='num'>52.70%</td><td class='num'><strong>49.13%</strong></td><td class='num'>45.93%</td><td class='num'><strong>52.33%</strong></td><td class='num'>102.8</td><td class='num'>21.29 dB</td><td class='num'>16.7</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
