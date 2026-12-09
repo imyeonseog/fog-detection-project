@@ -1,0 +1,81 @@
+{
+  "heavy": {
+    "identity": {
+      "mAP@50_mean": 19.1,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 14.68,
+      "mAP@50-95_std": 0.0,
+      "psnr": 15.25,
+      "ssim": 0.7298,
+      "fps_mean": 203.5
+    },
+    "clahe": {
+      "mAP@50_mean": 25.03,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 20.79,
+      "mAP@50-95_std": 0.0,
+      "psnr": 16.46,
+      "ssim": 0.7628,
+      "fps_mean": 56.8
+    },
+    "dcp": {
+      "mAP@50_mean": 32.1,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 24.26,
+      "mAP@50-95_std": 0.0,
+      "psnr": 12.4,
+      "ssim": 0.5656,
+      "fps_mean": 8.7
+    },
+    "learned": {
+      "mAP@50_mean": 32.2,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 23.95,
+      "mAP@50-95_std": 0.0,
+      "psnr": 21.35,
+      "ssim": 0.7814,
+      "fps_mean": 16.7
+    }
+  },
+  "clear": {
+    "identity": {
+      "mAP@50_mean": 40.15,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 32.22,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "fps_mean": 128.9
+    },
+    "clahe": {
+      "mAP@50_mean": 34.71,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 28.44,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "fps_mean": 53.9
+    },
+    "dcp": {
+      "mAP@50_mean": 37.59,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 29.66,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "fps_mean": 8.0
+    },
+    "learned": {
+      "mAP@50_mean": 36.79,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 28.15,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "fps_mean": 17.5
+    }
+  },
+  "weights": "/home/lys/robotvisionai_ws/runs/detect/runs/benchmark_warehouse_manual/yolo_train/warehouse_v1/weights/best.pt",
+  "conf": 0.25,
+  "num_test_frames": 100
+}

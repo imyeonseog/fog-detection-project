@@ -1,0 +1,1225 @@
+{
+  "eval_scene": "scene_10",
+  "num_eval_frames": 215,
+  "stride": 4,
+  "representative_frame": 37,
+  "detector": {
+    "weights": "yolov8n.pt",
+    "conf": 0.25,
+    "classes": [
+      0,
+      56,
+      63
+    ]
+  },
+  "heavy": {
+    "identity": {
+      "condition": "identity",
+      "mAP@50_mean": 14.81,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 9.77,
+      "mAP@50-95_std": 0.0,
+      "psnr": 15.59,
+      "ssim": 0.742,
+      "defog_ms": 0.0,
+      "det_ms": 11.03,
+      "fps_mean": 151.6,
+      "fps_std": 98.9,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 14.809947814003365,
+          "mAP@50-95": 9.770080292196257,
+          "num_detections": 27,
+          "defog_ms": 0.0024253162675534463,
+          "det_ms": 8.033821437201432,
+          "total_ms": 8.036246753468985,
+          "fps": 124.43619897165709,
+          "psnr": 15.591242378894568,
+          "ssim": 0.74200452083216
+        },
+        {
+          "seed": 43,
+          "mAP@50": 14.809947814003365,
+          "mAP@50-95": 9.770080292196257,
+          "num_detections": 27,
+          "defog_ms": 0.0005608279004031088,
+          "det_ms": 3.5211591023124678,
+          "total_ms": 3.5217199302128708,
+          "fps": 283.9521653669816,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 14.809947814003365,
+          "mAP@50-95": 9.770080292196257,
+          "num_detections": 27,
+          "defog_ms": 0.0033689860555209316,
+          "det_ms": 21.54335833954255,
+          "total_ms": 21.54672732559807,
+          "fps": 46.41076043190903,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "clahe": {
+      "condition": "clahe",
+      "mAP@50_mean": 16.98,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 12.62,
+      "mAP@50-95_std": 0.0,
+      "psnr": 17.35,
+      "ssim": 0.7734,
+      "defog_ms": 32.84,
+      "det_ms": 11.18,
+      "fps_mean": 30.8,
+      "fps_std": 17.9,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 16.97690999712735,
+          "mAP@50-95": 12.618404606063297,
+          "num_detections": 32,
+          "defog_ms": 33.45978220932223,
+          "det_ms": 11.646051576740001,
+          "total_ms": 45.10583378606223,
+          "fps": 22.170081252527506,
+          "psnr": 17.347735393533775,
+          "ssim": 0.773443557221538
+        },
+        {
+          "seed": 43,
+          "mAP@50": 16.97690999712735,
+          "mAP@50-95": 12.618404606063297,
+          "num_detections": 32,
+          "defog_ms": 12.765461972105905,
+          "det_ms": 5.2022416697476475,
+          "total_ms": 17.967703641853554,
+          "fps": 55.655414845034684,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 16.97690999712735,
+          "mAP@50-95": 12.618404606063297,
+          "num_detections": 32,
+          "defog_ms": 52.301740669780735,
+          "det_ms": 16.680908148845088,
+          "total_ms": 68.98264881862582,
+          "fps": 14.496398980405528,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "dcp": {
+      "condition": "dcp",
+      "mAP@50_mean": 22.88,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 18.19,
+      "mAP@50-95_std": 0.0,
+      "psnr": 12.93,
+      "ssim": 0.5858,
+      "defog_ms": 152.23,
+      "det_ms": 9.49,
+      "fps_mean": 6.9,
+      "fps_std": 2.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 22.883463501629663,
+          "mAP@50-95": 18.185123843647304,
+          "num_detections": 51,
+          "defog_ms": 232.9593217674343,
+          "det_ms": 10.769529334904588,
+          "total_ms": 243.72885110233887,
+          "fps": 4.102920091229215,
+          "psnr": 12.927837463875335,
+          "ssim": 0.5857557650237877
+        },
+        {
+          "seed": 43,
+          "mAP@50": 22.883463501629663,
+          "mAP@50-95": 18.185123843647304,
+          "num_detections": 51,
+          "defog_ms": 111.75741219999614,
+          "det_ms": 8.749957562788548,
+          "total_ms": 120.50736976278469,
+          "fps": 8.298247667080208,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 22.883463501629663,
+          "mAP@50-95": 18.185123843647304,
+          "num_detections": 51,
+          "defog_ms": 111.95919734884313,
+          "det_ms": 8.957610237159189,
+          "total_ms": 120.91680758600232,
+          "fps": 8.270148873131207,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "learned": {
+      "condition": "learned",
+      "mAP@50_mean": 17.57,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 11.32,
+      "mAP@50-95_std": 0.0,
+      "psnr": 21.59,
+      "ssim": 0.784,
+      "defog_ms": 78.45,
+      "det_ms": 23.54,
+      "fps_mean": 10.0,
+      "fps_std": 1.5,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 17.56791063721757,
+          "mAP@50-95": 11.32494594614606,
+          "num_detections": 46,
+          "defog_ms": 77.17377465114411,
+          "det_ms": 5.67549869770859,
+          "total_ms": 82.8492733488527,
+          "fps": 12.0701118981371,
+          "psnr": 21.593121088831733,
+          "ssim": 0.7839635948184137
+        },
+        {
+          "seed": 43,
+          "mAP@50": 17.56791063721757,
+          "mAP@50-95": 11.32494594614606,
+          "num_detections": 46,
+          "defog_ms": 77.14846146974556,
+          "det_ms": 29.360723269767963,
+          "total_ms": 106.50918473951351,
+          "fps": 9.38886165024802,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 17.56791063721757,
+          "mAP@50-95": 11.32494594614606,
+          "num_detections": 46,
+          "defog_ms": 81.03393318137404,
+          "det_ms": 35.5928650558696,
+          "total_ms": 116.62679823724363,
+          "fps": 8.574358681833896,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "dcp_clahe": {
+      "condition": "dcp_clahe",
+      "mAP@50_mean": 19.04,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 15.05,
+      "mAP@50-95_std": 0.0,
+      "psnr": 15.82,
+      "ssim": 0.6172,
+      "defog_ms": 112.91,
+      "det_ms": 7.46,
+      "fps_mean": 8.3,
+      "fps_std": 0.1,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 19.04,
+          "mAP@50-95": 15.05,
+          "num_detections": 50,
+          "defog_ms": 112.91,
+          "det_ms": 8.04,
+          "fps": 8.3
+        },
+        {
+          "seed": 43,
+          "mAP@50": 19.04,
+          "mAP@50-95": 15.05,
+          "num_detections": 50,
+          "defog_ms": 112.91,
+          "det_ms": 8.4,
+          "fps": 8.2
+        },
+        {
+          "seed": 44,
+          "mAP@50": 19.04,
+          "mAP@50-95": 15.05,
+          "num_detections": 50,
+          "defog_ms": 112.91,
+          "det_ms": 5.94,
+          "fps": 8.4
+        }
+      ]
+    },
+    "clahe_dcp": {
+      "condition": "clahe_dcp",
+      "mAP@50_mean": 23.1,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 19.25,
+      "mAP@50-95_std": 0.0,
+      "psnr": 13.31,
+      "ssim": 0.571,
+      "defog_ms": 109.61,
+      "det_ms": 7.39,
+      "fps_mean": 8.6,
+      "fps_std": 0.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 23.1,
+          "mAP@50-95": 19.25,
+          "num_detections": 46,
+          "defog_ms": 109.61,
+          "det_ms": 7.87,
+          "fps": 8.5
+        },
+        {
+          "seed": 43,
+          "mAP@50": 23.1,
+          "mAP@50-95": 19.25,
+          "num_detections": 46,
+          "defog_ms": 109.61,
+          "det_ms": 7.29,
+          "fps": 8.6
+        },
+        {
+          "seed": 44,
+          "mAP@50": 23.1,
+          "mAP@50-95": 19.25,
+          "num_detections": 46,
+          "defog_ms": 109.61,
+          "det_ms": 7.02,
+          "fps": 8.6
+        }
+      ]
+    }
+  },
+  "clear": {
+    "identity": {
+      "condition": "identity",
+      "mAP@50_mean": 17.34,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 13.92,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 0.0,
+      "det_ms": 13.86,
+      "fps_mean": 151.8,
+      "fps_std": 86.4,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 17.337612882167335,
+          "mAP@50-95": 13.918290960655044,
+          "num_detections": 37,
+          "defog_ms": 0.004688488382292467,
+          "det_ms": 32.10249661395125,
+          "total_ms": 32.107185102333546,
+          "fps": 31.145676483713924,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 43,
+          "mAP@50": 17.337612882167335,
+          "mAP@50-95": 13.918290960655044,
+          "num_detections": 37,
+          "defog_ms": 0.0006879953426230418,
+          "det_ms": 4.359838865127321,
+          "total_ms": 4.360526860469943,
+          "fps": 229.33008601906144,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 17.337612882167335,
+          "mAP@50-95": 13.918290960655044,
+          "num_detections": 37,
+          "defog_ms": 0.0011589860129555915,
+          "det_ms": 5.131970827923672,
+          "total_ms": 5.133129813936628,
+          "fps": 194.81291848200777,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "clahe": {
+      "condition": "clahe",
+      "mAP@50_mean": 15.37,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 12.55,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 48.06,
+      "det_ms": 15.75,
+      "fps_mean": 19.9,
+      "fps_std": 10.8,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 15.365974688542364,
+          "mAP@50-95": 12.546336938136832,
+          "num_detections": 44,
+          "defog_ms": 20.750700069740645,
+          "det_ms": 7.747669060473675,
+          "total_ms": 28.49836913021432,
+          "fps": 35.089727255297134,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 43,
+          "mAP@50": 15.365974688542364,
+          "mAP@50-95": 12.546336938136832,
+          "num_detections": 44,
+          "defog_ms": 61.74743074882848,
+          "det_ms": 19.98856560931017,
+          "total_ms": 81.73599635813865,
+          "fps": 12.234511654061798,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 15.365974688542364,
+          "mAP@50-95": 12.546336938136832,
+          "num_detections": 44,
+          "defog_ms": 61.689303800021875,
+          "det_ms": 19.52606797208847,
+          "total_ms": 81.21537177211034,
+          "fps": 12.312940003599216,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "dcp": {
+      "condition": "dcp",
+      "mAP@50_mean": 18.24,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 15.08,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 114.86,
+      "det_ms": 9.14,
+      "fps_mean": 8.1,
+      "fps_std": 0.1,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 18.240619570796067,
+          "mAP@50-95": 15.076082619410213,
+          "num_detections": 44,
+          "defog_ms": 114.85392603718473,
+          "det_ms": 8.933456776744713,
+          "total_ms": 123.78738281392944,
+          "fps": 8.078367740459838,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 43,
+          "mAP@50": 18.240619570796067,
+          "mAP@50-95": 15.076082619410213,
+          "num_detections": 44,
+          "defog_ms": 116.1544430372466,
+          "det_ms": 8.93192783251982,
+          "total_ms": 125.08637086976641,
+          "fps": 7.994476081180333,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 18.240619570796067,
+          "mAP@50-95": 15.076082619410213,
+          "num_detections": 44,
+          "defog_ms": 113.57734461394843,
+          "det_ms": 9.568296451123938,
+          "total_ms": 123.14564106507237,
+          "fps": 8.120466070509,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "learned": {
+      "condition": "learned",
+      "mAP@50_mean": 26.25,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 20.62,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 81.17,
+      "det_ms": 35.61,
+      "fps_mean": 8.6,
+      "fps_std": 0.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 26.247553326761253,
+          "mAP@50-95": 20.619822240882907,
+          "num_detections": 51,
+          "defog_ms": 81.39108804186202,
+          "det_ms": 34.70924175349061,
+          "total_ms": 116.10032979535262,
+          "fps": 8.613239960322911,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 43,
+          "mAP@50": 26.247553326761253,
+          "mAP@50-95": 20.619822240882907,
+          "num_detections": 51,
+          "defog_ms": 80.87088680468844,
+          "det_ms": 36.1261902046334,
+          "total_ms": 116.99707700932184,
+          "fps": 8.547222080773215,
+          "psnr": null,
+          "ssim": null
+        },
+        {
+          "seed": 44,
+          "mAP@50": 26.247553326761253,
+          "mAP@50-95": 20.619822240882907,
+          "num_detections": 51,
+          "defog_ms": 81.24580524185741,
+          "det_ms": 36.00336993953702,
+          "total_ms": 117.24917518139443,
+          "fps": 8.528844646053289,
+          "psnr": null,
+          "ssim": null
+        }
+      ]
+    },
+    "dcp_clahe": {
+      "condition": "dcp_clahe",
+      "mAP@50_mean": 17.13,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 14.58,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 117.19,
+      "det_ms": 6.87,
+      "fps_mean": 8.0,
+      "fps_std": 0.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 17.13,
+          "mAP@50-95": 14.58,
+          "num_detections": 43,
+          "defog_ms": 117.19,
+          "det_ms": 7.11,
+          "fps": 8.0
+        },
+        {
+          "seed": 43,
+          "mAP@50": 17.13,
+          "mAP@50-95": 14.58,
+          "num_detections": 43,
+          "defog_ms": 117.19,
+          "det_ms": 7.05,
+          "fps": 8.0
+        },
+        {
+          "seed": 44,
+          "mAP@50": 17.13,
+          "mAP@50-95": 14.58,
+          "num_detections": 43,
+          "defog_ms": 117.19,
+          "det_ms": 6.44,
+          "fps": 8.1
+        }
+      ]
+    },
+    "clahe_dcp": {
+      "condition": "clahe_dcp",
+      "mAP@50_mean": 16.02,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 12.87,
+      "mAP@50-95_std": 0.0,
+      "psnr": null,
+      "ssim": null,
+      "defog_ms": 106.76,
+      "det_ms": 6.78,
+      "fps_mean": 8.8,
+      "fps_std": 0.1,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 16.02,
+          "mAP@50-95": 12.87,
+          "num_detections": 42,
+          "defog_ms": 106.76,
+          "det_ms": 8.17,
+          "fps": 8.7
+        },
+        {
+          "seed": 43,
+          "mAP@50": 16.02,
+          "mAP@50-95": 12.87,
+          "num_detections": 42,
+          "defog_ms": 106.76,
+          "det_ms": 6.83,
+          "fps": 8.8
+        },
+        {
+          "seed": 44,
+          "mAP@50": 16.02,
+          "mAP@50-95": 12.87,
+          "num_detections": 42,
+          "defog_ms": 106.76,
+          "det_ms": 5.35,
+          "fps": 8.9
+        }
+      ]
+    }
+  },
+  "fog_sweep": {
+    "clear": {
+      "identity": {
+        "condition": "identity",
+        "mAP@50_mean": 36.9,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 31.24,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 0.0,
+        "det_ms": 9.22,
+        "fps_mean": 108.4,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 36.90022848438691,
+            "mAP@50-95": 31.243728768481244,
+            "num_detections": 23,
+            "defog_ms": 0.0015334375348174945,
+            "det_ms": 9.223832112468244,
+            "total_ms": 9.225365550003062,
+            "fps": 108.39678867789343,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "clahe": {
+        "condition": "clahe",
+        "mAP@50_mean": 36.27,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 29.58,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 17.87,
+        "det_ms": 6.97,
+        "fps_mean": 40.3,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 36.27374049622157,
+            "mAP@50-95": 29.580495945522163,
+            "num_detections": 36,
+            "defog_ms": 17.866161387507873,
+            "det_ms": 6.97300310001765,
+            "total_ms": 24.839164487525522,
+            "fps": 40.259003095784884,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "dcp": {
+        "condition": "dcp",
+        "mAP@50_mean": 40.59,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 34.42,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 99.98,
+        "det_ms": 9.06,
+        "fps_mean": 9.2,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 40.5940594059406,
+            "mAP@50-95": 34.42372973561093,
+            "num_detections": 25,
+            "defog_ms": 99.98129141248455,
+            "det_ms": 9.057374187545975,
+            "total_ms": 109.03866560003053,
+            "fps": 9.171058674435209,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "learned": {
+        "condition": "learned",
+        "mAP@50_mean": 37.88,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 29.52,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 66.91,
+        "det_ms": 13.41,
+        "fps_mean": 12.5,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 37.88160770964314,
+            "mAP@50-95": 29.523588449070466,
+            "num_detections": 23,
+            "defog_ms": 66.90837937497918,
+            "det_ms": 13.40648542496865,
+            "total_ms": 80.31486479994783,
+            "fps": 12.450995248399517,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      }
+    },
+    "light": {
+      "identity": {
+        "condition": "identity",
+        "mAP@50_mean": 39.77,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 30.18,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 0.0,
+        "det_ms": 20.61,
+        "fps_mean": 48.5,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 39.77056359482102,
+            "mAP@50-95": 30.184574089277056,
+            "num_detections": 17,
+            "defog_ms": 0.0033912500157384784,
+            "det_ms": 20.609409337453144,
+            "total_ms": 20.612800587468882,
+            "fps": 48.513543599113305,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "clahe": {
+        "condition": "clahe",
+        "mAP@50_mean": 37.94,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 30.04,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 41.5,
+        "det_ms": 13.91,
+        "fps_mean": 18.0,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 37.943294329432945,
+            "mAP@50-95": 30.03540354035404,
+            "num_detections": 28,
+            "defog_ms": 41.504823637546906,
+            "det_ms": 13.910093412437163,
+            "total_ms": 55.41491704998407,
+            "fps": 18.04568252079135,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "dcp": {
+        "condition": "dcp",
+        "mAP@50_mean": 37.62,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 28.68,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 101.77,
+        "det_ms": 8.06,
+        "fps_mean": 9.1,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 37.62376237623762,
+            "mAP@50-95": 28.68036803680368,
+            "num_detections": 20,
+            "defog_ms": 101.77270391242246,
+            "det_ms": 8.063761200060071,
+            "total_ms": 109.83646511248253,
+            "fps": 9.104444493692592,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "learned": {
+        "condition": "learned",
+        "mAP@50_mean": 40.59,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 32.71,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 72.24,
+        "det_ms": 20.78,
+        "fps_mean": 10.7,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 40.5940594059406,
+            "mAP@50-95": 32.708628005657715,
+            "num_detections": 20,
+            "defog_ms": 72.24345632505447,
+            "det_ms": 20.784113899958356,
+            "total_ms": 93.02757022501282,
+            "fps": 10.749501438995175,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      }
+    },
+    "medium": {
+      "identity": {
+        "condition": "identity",
+        "mAP@50_mean": 33.91,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 25.32,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 0.0,
+        "det_ms": 18.42,
+        "fps_mean": 54.3,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 33.910891089108915,
+            "mAP@50-95": 25.32307873644507,
+            "num_detections": 12,
+            "defog_ms": 0.0026593875418257085,
+            "det_ms": 18.419494412478343,
+            "total_ms": 18.42215380002017,
+            "fps": 54.28246940370811,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "clahe": {
+        "condition": "clahe",
+        "mAP@50_mean": 40.13,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 32.56,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 40.53,
+        "det_ms": 13.57,
+        "fps_mean": 18.5,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 40.134370579915135,
+            "mAP@50-95": 32.56437621784156,
+            "num_detections": 21,
+            "defog_ms": 40.53057439994063,
+            "det_ms": 13.568486199937979,
+            "total_ms": 54.09906059987861,
+            "fps": 18.484609324292848,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "dcp": {
+        "condition": "dcp",
+        "mAP@50_mean": 37.62,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 29.76,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 107.35,
+        "det_ms": 9.03,
+        "fps_mean": 8.6,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 37.62376237623762,
+            "mAP@50-95": 29.763276327632767,
+            "num_detections": 22,
+            "defog_ms": 107.3514860999353,
+            "det_ms": 9.029923112518645,
+            "total_ms": 116.38140921245395,
+            "fps": 8.592437630433764,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "learned": {
+        "condition": "learned",
+        "mAP@50_mean": 39.55,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 30.16,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 65.21,
+        "det_ms": 11.1,
+        "fps_mean": 13.1,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 39.554455445544555,
+            "mAP@50-95": 30.15778720729216,
+            "num_detections": 21,
+            "defog_ms": 65.20653499993614,
+            "det_ms": 11.09819477497922,
+            "total_ms": 76.30472977491536,
+            "fps": 13.105347505322573,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      }
+    },
+    "heavy": {
+      "identity": {
+        "condition": "identity",
+        "mAP@50_mean": 34.16,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 23.1,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 0.0,
+        "det_ms": 18.11,
+        "fps_mean": 55.2,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 34.15841584158416,
+            "mAP@50-95": 23.0990741931336,
+            "num_detections": 11,
+            "defog_ms": 0.002850750092875387,
+            "det_ms": 18.10823223747775,
+            "total_ms": 18.111082987570626,
+            "fps": 55.214809665787826,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "clahe": {
+        "condition": "clahe",
+        "mAP@50_mean": 37.62,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 27.9,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 31.22,
+        "det_ms": 10.54,
+        "fps_mean": 23.9,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 37.62376237623762,
+            "mAP@50-95": 27.9005400540054,
+            "num_detections": 16,
+            "defog_ms": 31.22250371247901,
+            "det_ms": 10.544433824998123,
+            "total_ms": 41.76693753747713,
+            "fps": 23.9423826346547,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "dcp": {
+        "condition": "dcp",
+        "mAP@50_mean": 40.04,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 30.9,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 106.83,
+        "det_ms": 9.41,
+        "fps_mean": 8.6,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 40.03712871287129,
+            "mAP@50-95": 30.90360286028603,
+            "num_detections": 23,
+            "defog_ms": 106.83109702501952,
+            "det_ms": 9.4076342749986,
+            "total_ms": 116.23873130001812,
+            "fps": 8.602984468395038,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      },
+      "learned": {
+        "condition": "learned",
+        "mAP@50_mean": 36.93,
+        "mAP@50_std": 0.0,
+        "mAP@50-95_mean": 28.43,
+        "mAP@50-95_std": 0.0,
+        "psnr": null,
+        "ssim": null,
+        "defog_ms": 79.97,
+        "det_ms": 13.36,
+        "fps_mean": 10.7,
+        "fps_std": 0.0,
+        "repeats": [
+          {
+            "seed": 42,
+            "mAP@50": 36.93069306930693,
+            "mAP@50-95": 28.425442544254427,
+            "num_detections": 23,
+            "defog_ms": 79.9716079374889,
+            "det_ms": 13.362955224943107,
+            "total_ms": 93.334563162432,
+            "fps": 10.714144536785156,
+            "psnr": null,
+            "ssim": null
+          }
+        ]
+      }
+    }
+  },
+  "tracking": [
+    {
+      "condition": "identity",
+      "tracker": "sort",
+      "MOTA": 36.36,
+      "IDF1": 56.25,
+      "HOTA": 39.51,
+      "IDSW": 0,
+      "FP": 2,
+      "FN": 26,
+      "GT": 44
+    },
+    {
+      "condition": "identity",
+      "tracker": "bytetrack",
+      "MOTA": 47.73,
+      "IDF1": 69.33,
+      "HOTA": 48.94,
+      "IDSW": 0,
+      "FP": 5,
+      "FN": 18,
+      "GT": 44
+    },
+    {
+      "condition": "clahe",
+      "tracker": "sort",
+      "MOTA": 40.91,
+      "IDF1": 61.76,
+      "HOTA": 47.24,
+      "IDSW": 0,
+      "FP": 3,
+      "FN": 23,
+      "GT": 44
+    },
+    {
+      "condition": "clahe",
+      "tracker": "bytetrack",
+      "MOTA": 36.36,
+      "IDF1": 63.16,
+      "HOTA": 50.87,
+      "IDSW": 0,
+      "FP": 8,
+      "FN": 20,
+      "GT": 44
+    },
+    {
+      "condition": "dcp",
+      "tracker": "sort",
+      "MOTA": 45.45,
+      "IDF1": 63.64,
+      "HOTA": 53.03,
+      "IDSW": 0,
+      "FP": 1,
+      "FN": 23,
+      "GT": 44
+    },
+    {
+      "condition": "dcp",
+      "tracker": "bytetrack",
+      "MOTA": 40.91,
+      "IDF1": 64.86,
+      "HOTA": 55.3,
+      "IDSW": 0,
+      "FP": 6,
+      "FN": 20,
+      "GT": 44
+    },
+    {
+      "condition": "learned",
+      "tracker": "sort",
+      "MOTA": 38.64,
+      "IDF1": 60.87,
+      "HOTA": 46.28,
+      "IDSW": 0,
+      "FP": 4,
+      "FN": 23,
+      "GT": 44
+    },
+    {
+      "condition": "learned",
+      "tracker": "bytetrack",
+      "MOTA": 9.09,
+      "IDF1": 55.56,
+      "HOTA": 44.6,
+      "IDSW": 0,
+      "FP": 21,
+      "FN": 19,
+      "GT": 44
+    },
+    {
+      "condition": "dcp_clahe",
+      "tracker": "sort",
+      "MOTA": 34.09,
+      "IDF1": 55.38,
+      "HOTA": 46.22,
+      "IDSW": 0,
+      "FP": 3,
+      "FN": 26,
+      "GT": 44
+    },
+    {
+      "condition": "dcp_clahe",
+      "tracker": "bytetrack",
+      "MOTA": 22.73,
+      "IDF1": 58.54,
+      "HOTA": 50.67,
+      "IDSW": 0,
+      "FP": 14,
+      "FN": 20,
+      "GT": 44
+    },
+    {
+      "condition": "clahe_dcp",
+      "tracker": "sort",
+      "MOTA": 47.73,
+      "IDF1": 65.67,
+      "HOTA": 52.87,
+      "IDSW": 0,
+      "FP": 1,
+      "FN": 22,
+      "GT": 44
+    },
+    {
+      "condition": "clahe_dcp",
+      "tracker": "bytetrack",
+      "MOTA": 47.73,
+      "IDF1": 68.49,
+      "HOTA": 57.7,
+      "IDSW": 0,
+      "FP": 4,
+      "FN": 19,
+      "GT": 44
+    }
+  ],
+  "depth_analysis": {
+    "split_distance_m": 2.5,
+    "mean_valid_depth_ratio_pct": 55.06,
+    "identity": {
+      "near_gt": 48,
+      "near_recall_pct": 41.67,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    },
+    "clahe": {
+      "near_gt": 48,
+      "near_recall_pct": 47.92,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    },
+    "dcp": {
+      "near_gt": 48,
+      "near_recall_pct": 52.08,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    },
+    "learned": {
+      "near_gt": 48,
+      "near_recall_pct": 50.0,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    },
+    "dcp_clahe": {
+      "near_gt": 48,
+      "near_recall_pct": 47.92,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    },
+    "clahe_dcp": {
+      "near_gt": 48,
+      "near_recall_pct": 54.17,
+      "far_gt": 0,
+      "far_recall_pct": 0.0
+    }
+  },
+  "figures": [
+    "docs/figures/fig1_defog_comparison.png",
+    "docs/figures/fig2_detection_comparison.png",
+    "docs/figures/fig3_fog_level_map.png",
+    "docs/figures/fig4_failure_cases.png"
+  ],
+  "person_only_ap50_heavy": {
+    "dcp_clahe": 42.27,
+    "clahe_dcp": 54.46,
+    "identity": 44.43,
+    "clahe": 50.93,
+    "dcp": 53.8,
+    "learned": 52.7
+  }
+}

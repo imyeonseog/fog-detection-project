@@ -1,0 +1,1541 @@
+{
+  "note": "Raw 3-repeat (seeds 42, 43, 44) verification manifest exported from local runs/.",
+  "tracks": {
+    "track_a_coco_scene10": {
+      "heavy": {
+        "identity": {
+          "mAP@50_mean": 14.81,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 9.77,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 151.6,
+          "fps_std": 98.9,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 14.809947814003365,
+              "mAP@50-95": 9.770080292196257,
+              "num_detections": 27,
+              "defog_ms": 0.0024253162675534463,
+              "det_ms": 8.033821437201432,
+              "total_ms": 8.036246753468985,
+              "fps": 124.43619897165709,
+              "psnr": 15.591242378894568,
+              "ssim": 0.74200452083216
+            },
+            {
+              "seed": 43,
+              "mAP@50": 14.809947814003365,
+              "mAP@50-95": 9.770080292196257,
+              "num_detections": 27,
+              "defog_ms": 0.0005608279004031088,
+              "det_ms": 3.5211591023124678,
+              "total_ms": 3.5217199302128708,
+              "fps": 283.9521653669816,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 14.809947814003365,
+              "mAP@50-95": 9.770080292196257,
+              "num_detections": 27,
+              "defog_ms": 0.0033689860555209316,
+              "det_ms": 21.54335833954255,
+              "total_ms": 21.54672732559807,
+              "fps": 46.41076043190903,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/identity/detections_seed42.json",
+              "num_detections": 27,
+              "bytes": 4003,
+              "sha256_prefix": "0489793de777be9b",
+              "mtime_utc": "2026-11-22T06:02:06Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/identity/detections_seed43.json",
+              "num_detections": 27,
+              "bytes": 4003,
+              "sha256_prefix": "0489793de777be9b",
+              "mtime_utc": "2026-11-22T06:02:07Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/identity/detections_seed44.json",
+              "num_detections": 27,
+              "bytes": 4003,
+              "sha256_prefix": "0489793de777be9b",
+              "mtime_utc": "2026-11-22T06:02:12Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 16.98,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 12.62,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 30.8,
+          "fps_std": 17.9,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 16.97690999712735,
+              "mAP@50-95": 12.618404606063297,
+              "num_detections": 32,
+              "defog_ms": 33.45978220932223,
+              "det_ms": 11.646051576740001,
+              "total_ms": 45.10583378606223,
+              "fps": 22.170081252527506,
+              "psnr": 17.347735393533775,
+              "ssim": 0.773443557221538
+            },
+            {
+              "seed": 43,
+              "mAP@50": 16.97690999712735,
+              "mAP@50-95": 12.618404606063297,
+              "num_detections": 32,
+              "defog_ms": 12.765461972105905,
+              "det_ms": 5.2022416697476475,
+              "total_ms": 17.967703641853554,
+              "fps": 55.655414845034684,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 16.97690999712735,
+              "mAP@50-95": 12.618404606063297,
+              "num_detections": 32,
+              "defog_ms": 52.301740669780735,
+              "det_ms": 16.680908148845088,
+              "total_ms": 68.98264881862582,
+              "fps": 14.496398980405528,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/clahe/detections_seed42.json",
+              "num_detections": 32,
+              "bytes": 4739,
+              "sha256_prefix": "b5631af3f9547000",
+              "mtime_utc": "2026-11-22T06:04:35Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/clahe/detections_seed43.json",
+              "num_detections": 32,
+              "bytes": 4739,
+              "sha256_prefix": "b5631af3f9547000",
+              "mtime_utc": "2026-11-22T06:04:39Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/clahe/detections_seed44.json",
+              "num_detections": 32,
+              "bytes": 4739,
+              "sha256_prefix": "b5631af3f9547000",
+              "mtime_utc": "2026-11-22T06:04:54Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 22.88,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 18.19,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 6.9,
+          "fps_std": 2.0,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 22.883463501629663,
+              "mAP@50-95": 18.185123843647304,
+              "num_detections": 51,
+              "defog_ms": 232.9593217674343,
+              "det_ms": 10.769529334904588,
+              "total_ms": 243.72885110233887,
+              "fps": 4.102920091229215,
+              "psnr": 12.927837463875335,
+              "ssim": 0.5857557650237877
+            },
+            {
+              "seed": 43,
+              "mAP@50": 22.883463501629663,
+              "mAP@50-95": 18.185123843647304,
+              "num_detections": 51,
+              "defog_ms": 111.75741219999614,
+              "det_ms": 8.749957562788548,
+              "total_ms": 120.50736976278469,
+              "fps": 8.298247667080208,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 22.883463501629663,
+              "mAP@50-95": 18.185123843647304,
+              "num_detections": 51,
+              "defog_ms": 111.95919734884313,
+              "det_ms": 8.957610237159189,
+              "total_ms": 120.91680758600232,
+              "fps": 8.270148873131207,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/dcp/detections_seed42.json",
+              "num_detections": 51,
+              "bytes": 7579,
+              "sha256_prefix": "652d551df7e2a0de",
+              "mtime_utc": "2026-11-22T06:08:18Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/dcp/detections_seed43.json",
+              "num_detections": 51,
+              "bytes": 7579,
+              "sha256_prefix": "652d551df7e2a0de",
+              "mtime_utc": "2026-11-22T06:08:44Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/dcp/detections_seed44.json",
+              "num_detections": 51,
+              "bytes": 7579,
+              "sha256_prefix": "652d551df7e2a0de",
+              "mtime_utc": "2026-11-22T06:09:10Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 17.57,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 11.32,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 10.0,
+          "fps_std": 1.5,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 17.56791063721757,
+              "mAP@50-95": 11.32494594614606,
+              "num_detections": 46,
+              "defog_ms": 77.17377465114411,
+              "det_ms": 5.67549869770859,
+              "total_ms": 82.8492733488527,
+              "fps": 12.0701118981371,
+              "psnr": 21.593121088831733,
+              "ssim": 0.7839635948184137
+            },
+            {
+              "seed": 43,
+              "mAP@50": 17.56791063721757,
+              "mAP@50-95": 11.32494594614606,
+              "num_detections": 46,
+              "defog_ms": 77.14846146974556,
+              "det_ms": 29.360723269767963,
+              "total_ms": 106.50918473951351,
+              "fps": 9.38886165024802,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 17.56791063721757,
+              "mAP@50-95": 11.32494594614606,
+              "num_detections": 46,
+              "defog_ms": 81.03393318137404,
+              "det_ms": 35.5928650558696,
+              "total_ms": 116.62679823724363,
+              "fps": 8.574358681833896,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/learned/detections_seed42.json",
+              "num_detections": 46,
+              "bytes": 6823,
+              "sha256_prefix": "bf2dc44972fbaeda",
+              "mtime_utc": "2026-11-22T06:11:52Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/learned/detections_seed43.json",
+              "num_detections": 46,
+              "bytes": 6823,
+              "sha256_prefix": "bf2dc44972fbaeda",
+              "mtime_utc": "2026-11-22T06:12:15Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/learned/detections_seed44.json",
+              "num_detections": 46,
+              "bytes": 6823,
+              "sha256_prefix": "bf2dc44972fbaeda",
+              "mtime_utc": "2026-11-22T06:12:40Z"
+            }
+          }
+        },
+        "dcp_clahe": {
+          "mAP@50_mean": 19.04,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 15.05,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.3,
+          "fps_std": 0.1,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 19.04,
+              "mAP@50-95": 15.05,
+              "num_detections": 50,
+              "defog_ms": 112.91,
+              "det_ms": 8.04,
+              "fps": 8.3
+            },
+            {
+              "seed": 43,
+              "mAP@50": 19.04,
+              "mAP@50-95": 15.05,
+              "num_detections": 50,
+              "defog_ms": 112.91,
+              "det_ms": 8.4,
+              "fps": 8.2
+            },
+            {
+              "seed": 44,
+              "mAP@50": 19.04,
+              "mAP@50-95": 15.05,
+              "num_detections": 50,
+              "defog_ms": 112.91,
+              "det_ms": 5.94,
+              "fps": 8.4
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/dcp_clahe/detections_seed42.json",
+              "num_detections": 50,
+              "bytes": 7410,
+              "sha256_prefix": "192cd66f6b64ae1c",
+              "mtime_utc": "2026-12-07T07:10:45Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/dcp_clahe/detections_seed43.json",
+              "num_detections": 50,
+              "bytes": 7410,
+              "sha256_prefix": "192cd66f6b64ae1c",
+              "mtime_utc": "2026-12-07T07:10:47Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/dcp_clahe/detections_seed44.json",
+              "num_detections": 50,
+              "bytes": 7410,
+              "sha256_prefix": "192cd66f6b64ae1c",
+              "mtime_utc": "2026-12-07T07:10:48Z"
+            }
+          }
+        },
+        "clahe_dcp": {
+          "mAP@50_mean": 23.1,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 19.25,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.6,
+          "fps_std": 0.0,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 23.1,
+              "mAP@50-95": 19.25,
+              "num_detections": 46,
+              "defog_ms": 109.61,
+              "det_ms": 7.87,
+              "fps": 8.5
+            },
+            {
+              "seed": 43,
+              "mAP@50": 23.1,
+              "mAP@50-95": 19.25,
+              "num_detections": 46,
+              "defog_ms": 109.61,
+              "det_ms": 7.29,
+              "fps": 8.6
+            },
+            {
+              "seed": 44,
+              "mAP@50": 23.1,
+              "mAP@50-95": 19.25,
+              "num_detections": 46,
+              "defog_ms": 109.61,
+              "det_ms": 7.02,
+              "fps": 8.6
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/heavy/clahe_dcp/detections_seed42.json",
+              "num_detections": 46,
+              "bytes": 6832,
+              "sha256_prefix": "02fd3e9248ebc188",
+              "mtime_utc": "2026-12-07T07:11:25Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/heavy/clahe_dcp/detections_seed43.json",
+              "num_detections": 46,
+              "bytes": 6832,
+              "sha256_prefix": "02fd3e9248ebc188",
+              "mtime_utc": "2026-12-07T07:11:27Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/heavy/clahe_dcp/detections_seed44.json",
+              "num_detections": 46,
+              "bytes": 6832,
+              "sha256_prefix": "02fd3e9248ebc188",
+              "mtime_utc": "2026-12-07T07:11:28Z"
+            }
+          }
+        }
+      },
+      "clear": {
+        "identity": {
+          "mAP@50_mean": 17.34,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 13.92,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 151.8,
+          "fps_std": 86.4,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 17.337612882167335,
+              "mAP@50-95": 13.918290960655044,
+              "num_detections": 37,
+              "defog_ms": 0.004688488382292467,
+              "det_ms": 32.10249661395125,
+              "total_ms": 32.107185102333546,
+              "fps": 31.145676483713924,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 43,
+              "mAP@50": 17.337612882167335,
+              "mAP@50-95": 13.918290960655044,
+              "num_detections": 37,
+              "defog_ms": 0.0006879953426230418,
+              "det_ms": 4.359838865127321,
+              "total_ms": 4.360526860469943,
+              "fps": 229.33008601906144,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 17.337612882167335,
+              "mAP@50-95": 13.918290960655044,
+              "num_detections": 37,
+              "defog_ms": 0.0011589860129555915,
+              "det_ms": 5.131970827923672,
+              "total_ms": 5.133129813936628,
+              "fps": 194.81291848200777,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/identity/detections_seed42.json",
+              "num_detections": 37,
+              "bytes": 5501,
+              "sha256_prefix": "07eb27aa63552a37",
+              "mtime_utc": "2026-11-22T06:02:19Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/identity/detections_seed43.json",
+              "num_detections": 37,
+              "bytes": 5501,
+              "sha256_prefix": "07eb27aa63552a37",
+              "mtime_utc": "2026-11-22T06:02:20Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/identity/detections_seed44.json",
+              "num_detections": 37,
+              "bytes": 5501,
+              "sha256_prefix": "07eb27aa63552a37",
+              "mtime_utc": "2026-11-22T06:02:21Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 15.37,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 12.55,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 19.9,
+          "fps_std": 10.8,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 15.365974688542364,
+              "mAP@50-95": 12.546336938136832,
+              "num_detections": 44,
+              "defog_ms": 20.750700069740645,
+              "det_ms": 7.747669060473675,
+              "total_ms": 28.49836913021432,
+              "fps": 35.089727255297134,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 43,
+              "mAP@50": 15.365974688542364,
+              "mAP@50-95": 12.546336938136832,
+              "num_detections": 44,
+              "defog_ms": 61.74743074882848,
+              "det_ms": 19.98856560931017,
+              "total_ms": 81.73599635813865,
+              "fps": 12.234511654061798,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 15.365974688542364,
+              "mAP@50-95": 12.546336938136832,
+              "num_detections": 44,
+              "defog_ms": 61.689303800021875,
+              "det_ms": 19.52606797208847,
+              "total_ms": 81.21537177211034,
+              "fps": 12.312940003599216,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/clahe/detections_seed42.json",
+              "num_detections": 44,
+              "bytes": 6513,
+              "sha256_prefix": "4565adedbc88b67c",
+              "mtime_utc": "2026-11-22T06:05:00Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/clahe/detections_seed43.json",
+              "num_detections": 44,
+              "bytes": 6513,
+              "sha256_prefix": "4565adedbc88b67c",
+              "mtime_utc": "2026-11-22T06:05:18Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/clahe/detections_seed44.json",
+              "num_detections": 44,
+              "bytes": 6513,
+              "sha256_prefix": "4565adedbc88b67c",
+              "mtime_utc": "2026-11-22T06:05:36Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 18.24,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 15.08,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.1,
+          "fps_std": 0.1,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 18.240619570796067,
+              "mAP@50-95": 15.076082619410213,
+              "num_detections": 44,
+              "defog_ms": 114.85392603718473,
+              "det_ms": 8.933456776744713,
+              "total_ms": 123.78738281392944,
+              "fps": 8.078367740459838,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 43,
+              "mAP@50": 18.240619570796067,
+              "mAP@50-95": 15.076082619410213,
+              "num_detections": 44,
+              "defog_ms": 116.1544430372466,
+              "det_ms": 8.93192783251982,
+              "total_ms": 125.08637086976641,
+              "fps": 7.994476081180333,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 18.240619570796067,
+              "mAP@50-95": 15.076082619410213,
+              "num_detections": 44,
+              "defog_ms": 113.57734461394843,
+              "det_ms": 9.568296451123938,
+              "total_ms": 123.14564106507237,
+              "fps": 8.120466070509,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/dcp/detections_seed42.json",
+              "num_detections": 44,
+              "bytes": 6525,
+              "sha256_prefix": "32a925e541bc8773",
+              "mtime_utc": "2026-11-22T06:09:37Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/dcp/detections_seed43.json",
+              "num_detections": 44,
+              "bytes": 6525,
+              "sha256_prefix": "32a925e541bc8773",
+              "mtime_utc": "2026-11-22T06:10:04Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/dcp/detections_seed44.json",
+              "num_detections": 44,
+              "bytes": 6525,
+              "sha256_prefix": "32a925e541bc8773",
+              "mtime_utc": "2026-11-22T06:10:30Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 26.25,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 20.62,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.6,
+          "fps_std": 0.0,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 26.247553326761253,
+              "mAP@50-95": 20.619822240882907,
+              "num_detections": 51,
+              "defog_ms": 81.39108804186202,
+              "det_ms": 34.70924175349061,
+              "total_ms": 116.10032979535262,
+              "fps": 8.613239960322911,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 43,
+              "mAP@50": 26.247553326761253,
+              "mAP@50-95": 20.619822240882907,
+              "num_detections": 51,
+              "defog_ms": 80.87088680468844,
+              "det_ms": 36.1261902046334,
+              "total_ms": 116.99707700932184,
+              "fps": 8.547222080773215,
+              "psnr": null,
+              "ssim": null
+            },
+            {
+              "seed": 44,
+              "mAP@50": 26.247553326761253,
+              "mAP@50-95": 20.619822240882907,
+              "num_detections": 51,
+              "defog_ms": 81.24580524185741,
+              "det_ms": 36.00336993953702,
+              "total_ms": 117.24917518139443,
+              "fps": 8.528844646053289,
+              "psnr": null,
+              "ssim": null
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/learned/detections_seed42.json",
+              "num_detections": 51,
+              "bytes": 7573,
+              "sha256_prefix": "b4075737b39b6ddf",
+              "mtime_utc": "2026-11-22T06:13:06Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/learned/detections_seed43.json",
+              "num_detections": 51,
+              "bytes": 7573,
+              "sha256_prefix": "b4075737b39b6ddf",
+              "mtime_utc": "2026-11-22T06:13:32Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/learned/detections_seed44.json",
+              "num_detections": 51,
+              "bytes": 7573,
+              "sha256_prefix": "b4075737b39b6ddf",
+              "mtime_utc": "2026-11-22T06:13:57Z"
+            }
+          }
+        },
+        "dcp_clahe": {
+          "mAP@50_mean": 17.13,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 14.58,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.0,
+          "fps_std": 0.0,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 17.13,
+              "mAP@50-95": 14.58,
+              "num_detections": 43,
+              "defog_ms": 117.19,
+              "det_ms": 7.11,
+              "fps": 8.0
+            },
+            {
+              "seed": 43,
+              "mAP@50": 17.13,
+              "mAP@50-95": 14.58,
+              "num_detections": 43,
+              "defog_ms": 117.19,
+              "det_ms": 7.05,
+              "fps": 8.0
+            },
+            {
+              "seed": 44,
+              "mAP@50": 17.13,
+              "mAP@50-95": 14.58,
+              "num_detections": 43,
+              "defog_ms": 117.19,
+              "det_ms": 6.44,
+              "fps": 8.1
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/dcp_clahe/detections_seed42.json",
+              "num_detections": 43,
+              "bytes": 6369,
+              "sha256_prefix": "bf4d72f9b5ee0910",
+              "mtime_utc": "2026-12-07T07:10:59Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/dcp_clahe/detections_seed43.json",
+              "num_detections": 43,
+              "bytes": 6369,
+              "sha256_prefix": "bf4d72f9b5ee0910",
+              "mtime_utc": "2026-12-07T07:11:00Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/dcp_clahe/detections_seed44.json",
+              "num_detections": 43,
+              "bytes": 6369,
+              "sha256_prefix": "bf4d72f9b5ee0910",
+              "mtime_utc": "2026-12-07T07:11:02Z"
+            }
+          }
+        },
+        "clahe_dcp": {
+          "mAP@50_mean": 16.02,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 12.87,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.8,
+          "fps_std": 0.1,
+          "repeats": [
+            {
+              "seed": 42,
+              "mAP@50": 16.02,
+              "mAP@50-95": 12.87,
+              "num_detections": 42,
+              "defog_ms": 106.76,
+              "det_ms": 8.17,
+              "fps": 8.7
+            },
+            {
+              "seed": 43,
+              "mAP@50": 16.02,
+              "mAP@50-95": 12.87,
+              "num_detections": 42,
+              "defog_ms": 106.76,
+              "det_ms": 6.83,
+              "fps": 8.8
+            },
+            {
+              "seed": 44,
+              "mAP@50": 16.02,
+              "mAP@50-95": 12.87,
+              "num_detections": 42,
+              "defog_ms": 106.76,
+              "det_ms": 5.35,
+              "fps": 8.9
+            }
+          ],
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark/clear/clahe_dcp/detections_seed42.json",
+              "num_detections": 42,
+              "bytes": 6222,
+              "sha256_prefix": "5d3a9dec03c608b7",
+              "mtime_utc": "2026-12-07T07:11:39Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark/clear/clahe_dcp/detections_seed43.json",
+              "num_detections": 42,
+              "bytes": 6222,
+              "sha256_prefix": "5d3a9dec03c608b7",
+              "mtime_utc": "2026-12-07T07:11:40Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark/clear/clahe_dcp/detections_seed44.json",
+              "num_detections": 42,
+              "bytes": 6222,
+              "sha256_prefix": "5d3a9dec03c608b7",
+              "mtime_utc": "2026-12-07T07:11:41Z"
+            }
+          }
+        }
+      }
+    },
+    "track_b_warehouse_v1": {
+      "heavy": {
+        "identity": {
+          "mAP@50_mean": 19.1,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 14.68,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 203.5,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/heavy/identity/detections_seed42.json",
+              "num_detections": 86,
+              "bytes": 12858,
+              "sha256_prefix": "5a37f4f79927b5bc",
+              "mtime_utc": "2026-11-23T15:07:11Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/heavy/identity/detections_seed43.json",
+              "num_detections": 86,
+              "bytes": 12858,
+              "sha256_prefix": "5a37f4f79927b5bc",
+              "mtime_utc": "2026-11-23T15:07:12Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/heavy/identity/detections_seed44.json",
+              "num_detections": 86,
+              "bytes": 12858,
+              "sha256_prefix": "5a37f4f79927b5bc",
+              "mtime_utc": "2026-11-23T15:07:12Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 25.03,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 20.79,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 56.8,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/heavy/clahe/detections_seed42.json",
+              "num_detections": 167,
+              "bytes": 24904,
+              "sha256_prefix": "f90ee26600e38129",
+              "mtime_utc": "2026-11-23T15:07:40Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/heavy/clahe/detections_seed43.json",
+              "num_detections": 167,
+              "bytes": 24904,
+              "sha256_prefix": "f90ee26600e38129",
+              "mtime_utc": "2026-11-23T15:07:42Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/heavy/clahe/detections_seed44.json",
+              "num_detections": 167,
+              "bytes": 24904,
+              "sha256_prefix": "f90ee26600e38129",
+              "mtime_utc": "2026-11-23T15:07:44Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 32.1,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 24.26,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.7,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/heavy/dcp/detections_seed42.json",
+              "num_detections": 227,
+              "bytes": 33685,
+              "sha256_prefix": "fd49e2db59e48271",
+              "mtime_utc": "2026-11-23T15:08:21Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/heavy/dcp/detections_seed43.json",
+              "num_detections": 227,
+              "bytes": 33685,
+              "sha256_prefix": "fd49e2db59e48271",
+              "mtime_utc": "2026-11-23T15:08:33Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/heavy/dcp/detections_seed44.json",
+              "num_detections": 227,
+              "bytes": 33685,
+              "sha256_prefix": "fd49e2db59e48271",
+              "mtime_utc": "2026-11-23T15:08:45Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 32.2,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 23.95,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 16.7,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/heavy/learned/detections_seed42.json",
+              "num_detections": 246,
+              "bytes": 36546,
+              "sha256_prefix": "d8d22dcc03760dd4",
+              "mtime_utc": "2026-11-23T15:09:19Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/heavy/learned/detections_seed43.json",
+              "num_detections": 246,
+              "bytes": 36546,
+              "sha256_prefix": "d8d22dcc03760dd4",
+              "mtime_utc": "2026-11-23T15:09:25Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/heavy/learned/detections_seed44.json",
+              "num_detections": 246,
+              "bytes": 36546,
+              "sha256_prefix": "d8d22dcc03760dd4",
+              "mtime_utc": "2026-11-23T15:09:30Z"
+            }
+          }
+        }
+      },
+      "clear": {
+        "identity": {
+          "mAP@50_mean": 40.15,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 32.22,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 128.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/clear/identity/detections_seed42.json",
+              "num_detections": 356,
+              "bytes": 52754,
+              "sha256_prefix": "a1125a4b952ae6d3",
+              "mtime_utc": "2026-11-23T15:09:31Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/clear/identity/detections_seed43.json",
+              "num_detections": 356,
+              "bytes": 52754,
+              "sha256_prefix": "a1125a4b952ae6d3",
+              "mtime_utc": "2026-11-23T15:09:32Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/clear/identity/detections_seed44.json",
+              "num_detections": 356,
+              "bytes": 52754,
+              "sha256_prefix": "a1125a4b952ae6d3",
+              "mtime_utc": "2026-11-23T15:09:33Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 34.71,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 28.44,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 53.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/clear/clahe/detections_seed42.json",
+              "num_detections": 318,
+              "bytes": 47114,
+              "sha256_prefix": "1261e5fa3b4a583d",
+              "mtime_utc": "2026-11-23T15:09:35Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/clear/clahe/detections_seed43.json",
+              "num_detections": 318,
+              "bytes": 47114,
+              "sha256_prefix": "1261e5fa3b4a583d",
+              "mtime_utc": "2026-11-23T15:09:37Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/clear/clahe/detections_seed44.json",
+              "num_detections": 318,
+              "bytes": 47114,
+              "sha256_prefix": "1261e5fa3b4a583d",
+              "mtime_utc": "2026-11-23T15:09:39Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 37.59,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 29.66,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 8.0,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/clear/dcp/detections_seed42.json",
+              "num_detections": 312,
+              "bytes": 46250,
+              "sha256_prefix": "22b62a8466755f1a",
+              "mtime_utc": "2026-11-23T15:09:51Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/clear/dcp/detections_seed43.json",
+              "num_detections": 312,
+              "bytes": 46250,
+              "sha256_prefix": "22b62a8466755f1a",
+              "mtime_utc": "2026-11-23T15:10:03Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/clear/dcp/detections_seed44.json",
+              "num_detections": 312,
+              "bytes": 46250,
+              "sha256_prefix": "22b62a8466755f1a",
+              "mtime_utc": "2026-11-23T15:10:16Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 36.79,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 28.15,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 17.5,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_manual/clear/learned/detections_seed42.json",
+              "num_detections": 345,
+              "bytes": 51126,
+              "sha256_prefix": "33a63c50a2f928fb",
+              "mtime_utc": "2026-11-23T15:10:22Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_manual/clear/learned/detections_seed43.json",
+              "num_detections": 345,
+              "bytes": 51126,
+              "sha256_prefix": "33a63c50a2f928fb",
+              "mtime_utc": "2026-11-23T15:10:28Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_manual/clear/learned/detections_seed44.json",
+              "num_detections": 345,
+              "bytes": 51126,
+              "sha256_prefix": "33a63c50a2f928fb",
+              "mtime_utc": "2026-11-23T15:10:34Z"
+            }
+          }
+        }
+      }
+    },
+    "track_b_warehouse_v2_orig": {
+      "heavy": {
+        "identity": {
+          "mAP@50_mean": 25.65,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 21.06,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 144.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/identity/detections_seed42.json",
+              "num_detections": 190,
+              "bytes": 28375,
+              "sha256_prefix": "919f2473b96c34cb",
+              "mtime_utc": "2026-12-07T11:28:04Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/identity/detections_seed43.json",
+              "num_detections": 190,
+              "bytes": 28375,
+              "sha256_prefix": "919f2473b96c34cb",
+              "mtime_utc": "2026-12-07T11:28:05Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/identity/detections_seed44.json",
+              "num_detections": 190,
+              "bytes": 28375,
+              "sha256_prefix": "919f2473b96c34cb",
+              "mtime_utc": "2026-12-07T11:28:06Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 31.56,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 25.76,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 63.2,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/clahe/detections_seed42.json",
+              "num_detections": 258,
+              "bytes": 38396,
+              "sha256_prefix": "ce8dfee0c54fe0c7",
+              "mtime_utc": "2026-12-07T11:28:31Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/clahe/detections_seed43.json",
+              "num_detections": 258,
+              "bytes": 38396,
+              "sha256_prefix": "ce8dfee0c54fe0c7",
+              "mtime_utc": "2026-12-07T11:28:32Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/clahe/detections_seed44.json",
+              "num_detections": 258,
+              "bytes": 38396,
+              "sha256_prefix": "ce8dfee0c54fe0c7",
+              "mtime_utc": "2026-12-07T11:28:34Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 33.53,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 27.07,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 9.2,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/dcp/detections_seed42.json",
+              "num_detections": 281,
+              "bytes": 41779,
+              "sha256_prefix": "0a4c876c9d3adb8a",
+              "mtime_utc": "2026-12-07T11:29:09Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/dcp/detections_seed43.json",
+              "num_detections": 281,
+              "bytes": 41779,
+              "sha256_prefix": "0a4c876c9d3adb8a",
+              "mtime_utc": "2026-12-07T11:29:19Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/dcp/detections_seed44.json",
+              "num_detections": 281,
+              "bytes": 41779,
+              "sha256_prefix": "0a4c876c9d3adb8a",
+              "mtime_utc": "2026-12-07T11:29:31Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 32.86,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 26.45,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 12.4,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/learned/detections_seed42.json",
+              "num_detections": 290,
+              "bytes": 43143,
+              "sha256_prefix": "1f036b7c0c7b662b",
+              "mtime_utc": "2026-12-07T11:30:04Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/learned/detections_seed43.json",
+              "num_detections": 290,
+              "bytes": 43143,
+              "sha256_prefix": "1f036b7c0c7b662b",
+              "mtime_utc": "2026-12-07T11:30:12Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/heavy/learned/detections_seed44.json",
+              "num_detections": 290,
+              "bytes": 43143,
+              "sha256_prefix": "1f036b7c0c7b662b",
+              "mtime_utc": "2026-12-07T11:30:23Z"
+            }
+          }
+        }
+      },
+      "clear": {
+        "identity": {
+          "mAP@50_mean": 39.66,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 32.51,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 59.6,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/identity/detections_seed42.json",
+              "num_detections": 391,
+              "bytes": 57978,
+              "sha256_prefix": "dc81e0834fb139bf",
+              "mtime_utc": "2026-12-07T11:30:25Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/identity/detections_seed43.json",
+              "num_detections": 391,
+              "bytes": 57978,
+              "sha256_prefix": "dc81e0834fb139bf",
+              "mtime_utc": "2026-12-07T11:30:27Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/identity/detections_seed44.json",
+              "num_detections": 391,
+              "bytes": 57978,
+              "sha256_prefix": "dc81e0834fb139bf",
+              "mtime_utc": "2026-12-07T11:30:29Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 39.93,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 32.21,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 54.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/clahe/detections_seed42.json",
+              "num_detections": 375,
+              "bytes": 55581,
+              "sha256_prefix": "33d06921f3994687",
+              "mtime_utc": "2026-12-07T11:30:31Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/clahe/detections_seed43.json",
+              "num_detections": 375,
+              "bytes": 55581,
+              "sha256_prefix": "33d06921f3994687",
+              "mtime_utc": "2026-12-07T11:30:33Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/clahe/detections_seed44.json",
+              "num_detections": 375,
+              "bytes": 55581,
+              "sha256_prefix": "33d06921f3994687",
+              "mtime_utc": "2026-12-07T11:30:35Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 39.37,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 31.37,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 9.4,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/dcp/detections_seed42.json",
+              "num_detections": 368,
+              "bytes": 54569,
+              "sha256_prefix": "e59b1da1220251cd",
+              "mtime_utc": "2026-12-07T11:30:45Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/dcp/detections_seed43.json",
+              "num_detections": 368,
+              "bytes": 54569,
+              "sha256_prefix": "e59b1da1220251cd",
+              "mtime_utc": "2026-12-07T11:30:56Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/dcp/detections_seed44.json",
+              "num_detections": 368,
+              "bytes": 54569,
+              "sha256_prefix": "e59b1da1220251cd",
+              "mtime_utc": "2026-12-07T11:31:07Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 41.0,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 31.99,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 10.4,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/learned/detections_seed42.json",
+              "num_detections": 383,
+              "bytes": 56725,
+              "sha256_prefix": "b1f6d6b4d21e1cdd",
+              "mtime_utc": "2026-12-07T11:31:15Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/learned/detections_seed43.json",
+              "num_detections": 383,
+              "bytes": 56725,
+              "sha256_prefix": "b1f6d6b4d21e1cdd",
+              "mtime_utc": "2026-12-07T11:31:26Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2_orig/clear/learned/detections_seed44.json",
+              "num_detections": 383,
+              "bytes": 56725,
+              "sha256_prefix": "b1f6d6b4d21e1cdd",
+              "mtime_utc": "2026-12-07T11:31:37Z"
+            }
+          }
+        }
+      }
+    },
+    "track_b_warehouse_v2_orig_web": {
+      "heavy": {
+        "identity": {
+          "mAP@50_mean": 19.4,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 15.71,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 150.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/heavy/identity/detections_seed42.json",
+              "num_detections": 123,
+              "bytes": 18324,
+              "sha256_prefix": "c59bcaba04849796",
+              "mtime_utc": "2026-12-07T11:35:52Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/heavy/identity/detections_seed43.json",
+              "num_detections": 123,
+              "bytes": 18324,
+              "sha256_prefix": "c59bcaba04849796",
+              "mtime_utc": "2026-12-07T11:35:52Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/heavy/identity/detections_seed44.json",
+              "num_detections": 123,
+              "bytes": 18324,
+              "sha256_prefix": "c59bcaba04849796",
+              "mtime_utc": "2026-12-07T11:35:54Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 29.29,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 23.69,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 65.3,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/heavy/clahe/detections_seed42.json",
+              "num_detections": 197,
+              "bytes": 29347,
+              "sha256_prefix": "b54742b1b3f382c5",
+              "mtime_utc": "2026-12-07T11:36:17Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/heavy/clahe/detections_seed43.json",
+              "num_detections": 197,
+              "bytes": 29347,
+              "sha256_prefix": "b54742b1b3f382c5",
+              "mtime_utc": "2026-12-07T11:36:19Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/heavy/clahe/detections_seed44.json",
+              "num_detections": 197,
+              "bytes": 29347,
+              "sha256_prefix": "b54742b1b3f382c5",
+              "mtime_utc": "2026-12-07T11:36:20Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 33.27,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 26.74,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 10.4,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/heavy/dcp/detections_seed42.json",
+              "num_detections": 237,
+              "bytes": 35239,
+              "sha256_prefix": "f6597e685c9cbfaf",
+              "mtime_utc": "2026-12-07T11:36:52Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/heavy/dcp/detections_seed43.json",
+              "num_detections": 237,
+              "bytes": 35239,
+              "sha256_prefix": "f6597e685c9cbfaf",
+              "mtime_utc": "2026-12-07T11:37:02Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/heavy/dcp/detections_seed44.json",
+              "num_detections": 237,
+              "bytes": 35239,
+              "sha256_prefix": "f6597e685c9cbfaf",
+              "mtime_utc": "2026-12-07T11:37:11Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 32.23,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 25.87,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 12.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/heavy/learned/detections_seed42.json",
+              "num_detections": 219,
+              "bytes": 32602,
+              "sha256_prefix": "617261f5bd06945a",
+              "mtime_utc": "2026-12-07T11:37:40Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/heavy/learned/detections_seed43.json",
+              "num_detections": 219,
+              "bytes": 32602,
+              "sha256_prefix": "617261f5bd06945a",
+              "mtime_utc": "2026-12-07T11:37:47Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/heavy/learned/detections_seed44.json",
+              "num_detections": 219,
+              "bytes": 32602,
+              "sha256_prefix": "617261f5bd06945a",
+              "mtime_utc": "2026-12-07T11:37:58Z"
+            }
+          }
+        }
+      },
+      "clear": {
+        "identity": {
+          "mAP@50_mean": 39.68,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 32.68,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 58.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/clear/identity/detections_seed42.json",
+              "num_detections": 364,
+              "bytes": 53979,
+              "sha256_prefix": "65e41203caeea923",
+              "mtime_utc": "2026-12-07T11:38:01Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/clear/identity/detections_seed43.json",
+              "num_detections": 364,
+              "bytes": 53979,
+              "sha256_prefix": "65e41203caeea923",
+              "mtime_utc": "2026-12-07T11:38:03Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/clear/identity/detections_seed44.json",
+              "num_detections": 364,
+              "bytes": 53979,
+              "sha256_prefix": "65e41203caeea923",
+              "mtime_utc": "2026-12-07T11:38:05Z"
+            }
+          }
+        },
+        "clahe": {
+          "mAP@50_mean": 36.98,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 30.3,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 57.1,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/clear/clahe/detections_seed42.json",
+              "num_detections": 351,
+              "bytes": 52080,
+              "sha256_prefix": "a65d41fba7802e02",
+              "mtime_utc": "2026-12-07T11:38:07Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/clear/clahe/detections_seed43.json",
+              "num_detections": 351,
+              "bytes": 52080,
+              "sha256_prefix": "a65d41fba7802e02",
+              "mtime_utc": "2026-12-07T11:38:09Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/clear/clahe/detections_seed44.json",
+              "num_detections": 351,
+              "bytes": 52080,
+              "sha256_prefix": "a65d41fba7802e02",
+              "mtime_utc": "2026-12-07T11:38:10Z"
+            }
+          }
+        },
+        "dcp": {
+          "mAP@50_mean": 38.33,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 30.48,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 9.9,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/clear/dcp/detections_seed42.json",
+              "num_detections": 342,
+              "bytes": 50753,
+              "sha256_prefix": "64291a7db00989a5",
+              "mtime_utc": "2026-12-07T11:38:21Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/clear/dcp/detections_seed43.json",
+              "num_detections": 342,
+              "bytes": 50753,
+              "sha256_prefix": "64291a7db00989a5",
+              "mtime_utc": "2026-12-07T11:38:31Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/clear/dcp/detections_seed44.json",
+              "num_detections": 342,
+              "bytes": 50753,
+              "sha256_prefix": "64291a7db00989a5",
+              "mtime_utc": "2026-12-07T11:38:41Z"
+            }
+          }
+        },
+        "learned": {
+          "mAP@50_mean": 39.99,
+          "mAP@50_std": 0.0,
+          "mAP@50-95_mean": 31.6,
+          "mAP@50-95_std": 0.0,
+          "fps_mean": 10.2,
+          "raw_seed_files": {
+            "seed_42": {
+              "file": "runs/benchmark_warehouse_v2/clear/learned/detections_seed42.json",
+              "num_detections": 373,
+              "bytes": 55314,
+              "sha256_prefix": "4b9f3ab797cce2b9",
+              "mtime_utc": "2026-12-07T11:38:49Z"
+            },
+            "seed_43": {
+              "file": "runs/benchmark_warehouse_v2/clear/learned/detections_seed43.json",
+              "num_detections": 373,
+              "bytes": 55314,
+              "sha256_prefix": "4b9f3ab797cce2b9",
+              "mtime_utc": "2026-12-07T11:39:00Z"
+            },
+            "seed_44": {
+              "file": "runs/benchmark_warehouse_v2/clear/learned/detections_seed44.json",
+              "num_detections": 373,
+              "bytes": 55314,
+              "sha256_prefix": "4b9f3ab797cce2b9",
+              "mtime_utc": "2026-12-07T11:39:12Z"
+            }
+          }
+        }
+      }
+    }
+  }
+}
