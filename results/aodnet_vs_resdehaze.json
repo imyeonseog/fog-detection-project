@@ -1,0 +1,128 @@
+{
+  "training": {
+    "aodnet": {
+      "params": 1761,
+      "best_val_psnr": 20.11,
+      "epochs": 20
+    },
+    "resdehaze": {
+      "params": 85000,
+      "best_val_psnr": 21.46,
+      "epochs": 20
+    }
+  },
+  "aodnet_track_a_heavy": {
+    "mAP@50_mean": 17.28,
+    "mAP@50_std": 0.0,
+    "mAP@50-95_mean": 12.1,
+    "person@50": 51.83,
+    "psnr": 21.17,
+    "ssim": 0.7879,
+    "mean_luma": 111.9,
+    "fps_mean": 14.6,
+    "fps_std": 7.7,
+    "bytetrack_mot": {},
+    "repeats": [
+      {
+        "seed": 42,
+        "mAP@50": 17.28,
+        "mAP@50-95": 12.1,
+        "person@50": 51.83,
+        "num_detections": 39,
+        "defog_ms": 26.37,
+        "fps": 3.9
+      },
+      {
+        "seed": 43,
+        "mAP@50": 17.28,
+        "mAP@50-95": 12.1,
+        "person@50": 51.83,
+        "num_detections": 39,
+        "defog_ms": 25.13,
+        "fps": 22.0
+      },
+      {
+        "seed": 44,
+        "mAP@50": 17.28,
+        "mAP@50-95": 12.1,
+        "person@50": 51.83,
+        "num_detections": 39,
+        "defog_ms": 22.11,
+        "fps": 17.9
+      }
+    ]
+  },
+  "aodnet_track_b_heavy": {
+    "psnr": 20.25,
+    "ssim": 0.7744,
+    "mean_luma": 115.3,
+    "v1_120": {
+      "mAP@50_mean": 41.7,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 31.31,
+      "meat@50": 38.31,
+      "icebox@50": 45.09,
+      "fps_mean": 4.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 41.7,
+          "mAP@50-95": 31.31,
+          "meat@50": 38.31,
+          "icebox@50": 45.09,
+          "fps": 4.0
+        },
+        {
+          "seed": 43,
+          "mAP@50": 41.7,
+          "mAP@50-95": 31.31,
+          "meat@50": 38.31,
+          "icebox@50": 45.09,
+          "fps": 4.0
+        },
+        {
+          "seed": 44,
+          "mAP@50": 41.7,
+          "mAP@50-95": 31.31,
+          "meat@50": 38.31,
+          "icebox@50": 45.09,
+          "fps": 4.0
+        }
+      ]
+    },
+    "v2_orig_302": {
+      "mAP@50_mean": 46.88,
+      "mAP@50_std": 0.0,
+      "mAP@50-95_mean": 38.56,
+      "meat@50": 41.66,
+      "icebox@50": 52.11,
+      "fps_mean": 4.0,
+      "repeats": [
+        {
+          "seed": 42,
+          "mAP@50": 46.88,
+          "mAP@50-95": 38.56,
+          "meat@50": 41.66,
+          "icebox@50": 52.11,
+          "fps": 4.0
+        },
+        {
+          "seed": 43,
+          "mAP@50": 46.88,
+          "mAP@50-95": 38.56,
+          "meat@50": 41.66,
+          "icebox@50": 52.11,
+          "fps": 4.0
+        },
+        {
+          "seed": 44,
+          "mAP@50": 46.88,
+          "mAP@50-95": 38.56,
+          "meat@50": 41.66,
+          "icebox@50": 52.11,
+          "fps": 4.0
+        }
+      ]
+    }
+  }
+}

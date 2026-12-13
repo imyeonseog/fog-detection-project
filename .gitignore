@@ -34,3 +34,4 @@ runs/
 Thumbs.db
 .ipynb_checkpoints/
 deliverables/
+docs/figures/_slide_*.png

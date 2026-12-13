@@ -214,7 +214,7 @@ def build_docx():
     sub = doc.add_paragraph()
     sub.paragraph_format.space_after = Pt(10)
     sr = sub.add_run(
-        "연구 분야: Perception (냉동창고 안개 환경 객체 검출·추적 파이프라인)\n"
+        "연구 분야 / 팀: Perception Team 1 (이연석, 채병헌, 김서연, Manel, Thomas, Maxence)\n"
         "GitHub 저장소: https://github.com/imyeonseog/fog-detection-project (main 브랜치)\n"
         "목적: 처음 보는 평가자도 이 문서만 보고 환경 설치 → 데이터 배치 → 1줄 실행 → 3회 반복 지표 확인까지 100% 재현할 수 있도록 작성"
     )
