@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Build the English final presentation (.pptx): Cover + 8 content slides following the course rubric.
+"""Build a concise, high-impact academic/engineering Final Presentation (.pptx)
+for Perception Team 1 (FogDet — Robot Vision & AI Perception).
 
-  1. Introduction (1)  2. Problem Formulation (1)  3. Methodology (3)  4. Verification (3, embedded videos)
+Clean seminar-talk design:
+  - White canvas, ink + muted grey + one deep blue accent (#1E40AF).
+  - Concise, presenter-friendly phrases (no dense prose walls); 100% real data & failure analysis.
+  - Distinct purpose-built layout on every slide; LaTeX booktabs tables; zero decorative cards.
 
-Design rules (editorial, "made by a person" look):
-  - White canvas, one accent colour, ink + grey for everything else.
-  - One message per slide: a short sentence-case title and a single highlighted number or row.
-  - Figures and videos as large as the slide allows; no stacks of boxed cards.
-  - Arial everywhere so the deck renders the same on Windows/macOS PowerPoint
-    (Linux renders it with metric-compatible Liberation Sans).
-
-Output: deliverables/final_submission/01_발표자료.pptx
+Output:
+  deliverables/final_submission/01_발표자료.pptx
 """
 
 from __future__ import annotations
@@ -30,71 +28,70 @@ FIG_DIR = ROOT / "docs" / "figures"
 VID_DIR = ROOT / "docs" / "videos"
 OUT_PPTX = ROOT / "deliverables" / "final_submission" / "01_발표자료.pptx"
 
-INK = RGBColor(0x11, 0x18, 0x27)
-GREY = RGBColor(0x6B, 0x72, 0x80)
-LINE = RGBColor(0xE5, 0xE7, 0xEB)
-ACCENT = RGBColor(0x25, 0x52, 0xE0)
-ACCENT_TINT = RGBColor(0xEE, 0xF2, 0xFE)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-NIGHT = RGBColor(0x0B, 0x12, 0x20)
-SLATE = RGBColor(0x94, 0xA3, 0xB8)
+INK = RGBColor(0x11, 0x18, 0x27)
+BODY = RGBColor(0x37, 0x41, 0x51)
+GREY = RGBColor(0x6B, 0x72, 0x80)
+RULE = RGBColor(0xD1, 0xD5, 0xDB)
+SUBTLE = RGBColor(0xF8, 0xFA, 0xFC)
+ACCENT = RGBColor(0x1E, 0x40, 0xAF)
+ACCENT_BG = RGBColor(0xEF, 0xF4, 0xFF)
 
+FONT_SCALE = 1.12
 FONT = "Arial"
 TOTAL = 9
-LEFT = 0.75
+LEFT = 0.70
 WIDTH = 13.333 - 2 * LEFT
 
 
-# ----------------------------------------------------------------------------- helpers
-def _plain(shape):
-    """Remove theme shadow so shapes stay flat."""
+def _flat(shape):
     spPr = shape._element.spPr
     if spPr.find(qn("a:effectLst")) is None:
         etree.SubElement(spPr, qn("a:effectLst"))
     return shape
 
 
-def rect(slide, x, y, w, h, color):
+def rect(slide, x, y, w, h, fill, border=None, border_pt=0.75):
     s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-    s.fill.solid(); s.fill.fore_color.rgb = color; s.line.fill.background()
-    return _plain(s)
+    if fill is None:
+        s.fill.background()
+    else:
+        s.fill.solid()
+        s.fill.fore_color.rgb = fill
+    if border is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = border
+        s.line.width = Pt(border_pt)
+    return _flat(s)
 
 
-def text(slide, x, y, w, h, paragraphs, size=14, color=INK, bold=False, align=PP_ALIGN.LEFT,
-         spacing=1.15, after=0, anchor=MSO_ANCHOR.TOP):
-    """paragraphs: str | list of (str | list of runs). A run is str or (text, {bold, color, size})."""
+def text(
+    slide, x, y, w, h, paragraphs, size=13.5, color=BODY, bold=False,
+    align=PP_ALIGN.LEFT, spacing=1.24, after=5, anchor=MSO_ANCHOR.TOP,
+):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = anchor
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = anchor
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     if isinstance(paragraphs, str):
         paragraphs = [paragraphs]
     for i, para in enumerate(paragraphs):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.alignment = align; p.line_spacing = spacing; p.space_after = Pt(after)
+        p.alignment = align
+        p.line_spacing = spacing
+        p.space_after = Pt(after)
         runs = para if isinstance(para, list) else [para]
         for run in runs:
             t, opt = (run, {}) if isinstance(run, str) else run
-            r = p.add_run(); r.text = t
+            r = p.add_run()
+            r.text = t
             r.font.name = FONT
-            r.font.size = Pt(opt.get("size", size))
+            r.font.size = Pt(round(opt.get("size", size) * FONT_SCALE * 2) / 2)
             r.font.bold = opt.get("bold", bold)
             r.font.color.rgb = opt.get("color", color)
     return tb
-
-
-SECTION_NO = {"Introduction": 1, "Problem formulation": 2, "Methodology": 3, "Verification": 4}
-
-
-def page(prs, number: int, section: str, title: str, part: str = ""):
-    s = prs.slides.add_slide(prs.slide_layouts[6])
-    s.background.fill.solid(); s.background.fill.fore_color.rgb = WHITE
-    text(s, LEFT, 0.42, 8.0, 0.3, [[(f"{SECTION_NO[section]:02d}   ", {"color": ACCENT, "bold": True}), section.upper(),
-                                 (f"   {part}" if part else "", {"color": GREY, "bold": False})]],
-         size=11, color=GREY, bold=True)
-    text(s, LEFT, 0.78, WIDTH, 0.6, title, size=28, bold=True)
-    text(s, LEFT, 7.02, 6.0, 0.25, "FogDet · Perception Team 1 · Robot Vision & AI", size=9, color=GREY)
-    text(s, 13.333 - LEFT - 1.0, 7.02, 1.0, 0.25, f"{number} / {TOTAL}", size=9, color=GREY, align=PP_ALIGN.RIGHT)
-    return s
 
 
 def picture(slide, path: Path, x, y, max_w, max_h, align="left"):
@@ -103,13 +100,12 @@ def picture(slide, path: Path, x, y, max_w, max_h, align="left"):
         iw, ih = im.size
     ratio = min(max_w / iw, max_h / ih)
     w, h = iw * ratio, ih * ratio
-    px = x if align == "left" else x + (max_w - w) / 2
+    px = x if align == "left" else x + (max_w - w) / 2.0
     pic = slide.shapes.add_picture(str(path), Inches(px), Inches(y), width=Inches(w), height=Inches(h))
     return pic, w, h
 
 
 def compact_figure(img_path: Path, max_gap: int = 24) -> Path:
-    """Remove tall blank bands between figure rows so panels render larger."""
     import numpy as np
     from PIL import Image
     arr = np.asarray(Image.open(img_path).convert("RGB"))
@@ -124,11 +120,34 @@ def compact_figure(img_path: Path, max_gap: int = 24) -> Path:
     return out
 
 
-def table(slide, x, y, col_widths, row_h, headers, rows, size=12, bold_cells=frozenset(),
-          accent_rows=frozenset(), left_cols=frozenset({0})):
-    """Editorial table: no grid, grey header, hairlines between rows, emphasis via weight/colour only."""
+SECTION_NO = {"Introduction": 1, "Problem Formulation": 2, "Methodology": 3, "Verification": 4}
+
+
+def page(prs, number: int, section: str, title: str, part: str = ""):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = WHITE
+
+    sec_label = f"{SECTION_NO[section]}. {section.upper()}" + (f"  ({part})" if part else "")
+    text(s, LEFT, 0.34, 8.0, 0.25, sec_label, size=12, color=ACCENT, bold=True, after=0)
+    text(s, 13.333 - LEFT - 4.0, 0.34, 4.0, 0.25, "FogDet · Perception Team 1", size=11.5, color=GREY, align=PP_ALIGN.RIGHT, after=0)
+    rect(s, LEFT, 0.62, WIDTH, 0.015, RULE)
+
+    text(s, LEFT, 0.72, WIDTH, 0.56, title, size=26, color=INK, bold=True, after=0)
+
+    rect(s, LEFT, 7.00, WIDTH, 0.01, RULE)
+    text(s, LEFT, 7.06, 9.0, 0.24, "Robot Vision & AI Perception · Final Presentation (December 14, 2026)", size=11, color=GREY, after=0)
+    text(s, 13.333 - LEFT - 1.2, 7.06, 1.2, 0.24, f"{number} / {TOTAL}", size=11.5, color=INK, bold=True, align=PP_ALIGN.RIGHT, after=0)
+    return s
+
+
+def booktabs_table(
+    slide, x, y, col_widths, row_h, headers, rows, size=12,
+    bold_cells=frozenset(), accent_rows=frozenset(), left_cols=frozenset({0}),
+):
     n_rows = len(rows) + 1
-    shape = slide.shapes.add_table(n_rows, len(headers), Inches(x), Inches(y), Inches(sum(col_widths)), Inches(row_h * n_rows))
+    total_w = sum(col_widths)
+    shape = slide.shapes.add_table(n_rows, len(headers), Inches(x), Inches(y), Inches(total_w), Inches(row_h * n_rows))
     tbl = shape.table
     tblPr = tbl._tbl.tblPr
     for flag in ("firstRow", "bandRow"):
@@ -136,252 +155,330 @@ def table(slide, x, y, col_widths, row_h, headers, rows, size=12, bold_cells=fro
     style = tblPr.find(qn("a:tableStyleId"))
     if style is None:
         style = etree.SubElement(tblPr, qn("a:tableStyleId"))
-    style.text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"  # No Style, No Grid
+    style.text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"
+
     for j, cw in enumerate(col_widths):
         tbl.columns[j].width = Inches(cw)
     for i in range(n_rows):
         tbl.rows[i].height = Inches(row_h)
 
-    def fill(i, j, val, bold, color, bg=None):
+    def set_cell(i, j, val, is_bold, col, bg=None):
         cell = tbl.cell(i, j)
         if bg is None:
             cell.fill.background()
         else:
-            cell.fill.solid(); cell.fill.fore_color.rgb = bg
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = bg
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-        cell.margin_left = cell.margin_right = Inches(0.10)
+        cell.margin_left = cell.margin_right = Inches(0.08)
         cell.margin_top = cell.margin_bottom = 0
         p = cell.text_frame.paragraphs[0]
         p.alignment = PP_ALIGN.LEFT if j in left_cols else PP_ALIGN.RIGHT
-        r = p.add_run(); r.text = val
-        r.font.name = FONT; r.font.size = Pt(size if i else size - 1.5); r.font.bold = bold; r.font.color.rgb = color
+        r = p.add_run()
+        r.text = val
+        r.font.name = FONT
+        r.font.size = Pt(round((size if i > 0 else size - 2) * FONT_SCALE * 2) / 2)
+        r.font.bold = is_bold
+        r.font.color.rgb = col
 
     for j, h in enumerate(headers):
-        fill(0, j, h, True, GREY)
+        set_cell(0, j, h, True, INK)
     for i, row in enumerate(rows, start=1):
-        acc = (i - 1) in accent_rows
+        is_acc = (i - 1) in accent_rows
         for j, val in enumerate(row):
-            fill(i, j, val, acc or (i - 1, j) in bold_cells or j == 0, ACCENT if acc else INK, ACCENT_TINT if acc else None)
+            is_b = is_acc or (i - 1, j) in bold_cells or j == 0
+            col = ACCENT if (is_acc or (i - 1, j) in bold_cells) else (INK if j == 0 else BODY)
+            set_cell(i, j, val, is_b, col, ACCENT_BG if is_acc else None)
 
-    total_w = sum(col_widths)
-    rect(slide, x, y + row_h - 0.01, total_w, 0.02, INK)
+    rect(slide, x, y, total_w, 0.025, INK)
+    rect(slide, x, y + row_h - 0.008, total_w, 0.018, INK)
     for i in range(2, n_rows):
-        rect(slide, x, y + row_h * i - 0.005, total_w, 0.01, LINE)
-    rect(slide, x, y + row_h * n_rows - 0.01, total_w, 0.015, LINE)
+        rect(slide, x, y + row_h * i - 0.004, total_w, 0.008, RULE)
+    rect(slide, x, y + row_h * n_rows - 0.012, total_w, 0.025, INK)
     return shape
 
 
-def stat(slide, x, y, w, number, label, color=INK, size=48):
-    rect(slide, x, y, w, 0.02, LINE)
-    text(slide, x, y + 0.2, w, 0.9, number, size=size, bold=True, color=color)
-    text(slide, x, y + 0.2 + size / 72 + 0.15, w, 1.2, label, size=13, color=GREY, spacing=1.25)
-
-
-# ----------------------------------------------------------------------------- deck
 def build():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
-    half = WIDTH / 2
 
-    # 1 · Cover ------------------------------------------------------------------
+    # =========================================================================
+    # SLIDE 1 · COVER
+    # =========================================================================
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    s.background.fill.solid(); s.background.fill.fore_color.rgb = NIGHT
-    _, hw, hh = picture(s, FIG_DIR / "cover_hero_fog_vs_dcp.png", 6.75, 1.05, 5.83, 4.0)
-    text(s, 6.75, 1.05 + hh + 0.14, hw / 2, 0.3, "Heavy fog", size=11, color=SLATE)
-    text(s, 6.75 + hw / 2 + 0.1, 1.05 + hh + 0.14, hw / 2, 0.3, "DCP + guided filter", size=11, color=RGBColor(0x93, 0xC5, 0xFD))
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = WHITE
 
-    text(s, LEFT, 1.05, 5.6, 0.3, "PERCEPTION TEAM 1  ·  ROBOT VISION & AI  ·  FINAL PRESENTATION", size=10.5,
-         color=SLATE, bold=True)
-    text(s, LEFT, 1.55, 5.8, 1.2, "FogDet", size=72, bold=True, color=WHITE)
-    text(s, LEFT, 2.85, 5.6, 1.0, "Does dehazing help a warehouse robot see through cold-storage fog?",
-         size=24, color=RGBColor(0xCB, 0xD5, 0xE1), spacing=1.15)
-    rect(s, LEFT, 5.62, WIDTH, 0.01, RGBColor(0x33, 0x41, 0x55))
-    mx = LEFT
-    for (k, v), w in zip(
-        [("Team", "Perception Team 1"),
-         ("Members", "Yeonseok Lee · Byeongheon Chae · Seoyeon Kim\nManel · Thomas · Maxence"),
-         ("Date", "December 14, 2026"),
-         ("Code", "github.com/imyeonseog/fog-detection-project")],
-        [2.0, 4.4, 2.0, 3.43],
-    ):
-        text(s, mx, 5.82, w - 0.1, 1.2, [[(k, {"color": SLATE, "size": 10, "bold": True})], v],
-             size=12, color=WHITE, spacing=1.3, after=3)
-        mx += w
+    rect(s, 0.0, 0.0, 13.333, 0.14, ACCENT)
+    text(s, LEFT, 0.72, 11.9, 0.30,
+         "ROBOT VISION & AI PERCEPTION  ·  FINAL PRESENTATION",
+         size=11, color=ACCENT, bold=True, after=0)
 
-    # 2 · Introduction --------------------------------------------------------
-    s = page(prs, 2, "Introduction", "Does dehazing actually help a warehouse robot see?")
-    text(s, LEFT, 1.65, 9.6, 1.2,
-         "Fog in a cold-storage warehouse wipes out contrast. We keep one detector fixed (YOLOv8n), swap only "
-         "the dehazing front-end, and measure what changes in detection, tracking and speed.",
-         size=18, color=GREY, spacing=1.3)
-    cols = [("8,194", "RGB-D frame pairs recorded in a real\ncold-storage warehouse"),
-            ("6", "dehazing front-ends, from raw input\nto a learned CNN"),
-            ("2 tracks", "worker tracking (COCO, S07) and\ncargo detection (meat, icebox)")]
-    for i, (num, lab) in enumerate(cols):
-        stat(s, LEFT + i * 4.0, 3.55, 3.6, num, lab, color=ACCENT if i == 1 else INK)
-    text(s, LEFT, 6.35, WIDTH, 0.3,
-         "Ubuntu 24.04 · Python 3.11 · PyTorch 2.6 + CUDA 12.4 · RTX 4060 8 GB · seeds 42 / 43 / 44 · 11 of 11 unit tests pass",
-         size=11, color=GREY)
+    text(s, LEFT, 1.35, 6.2, 1.95,
+         "FogDet: Controlled Evaluation\nof Front-End Dehazing for\nCold-Storage Robot Perception",
+         size=25, color=INK, bold=True, spacing=1.20, after=0)
+    rect(s, LEFT, 3.52, 2.0, 0.03, ACCENT)
+    text(s, LEFT, 3.76, 6.0, 0.85,
+         "Fixed YOLOv8n · 6 Dehazing Front-Ends · 8,194 RGB-D Warehouse Frames",
+         size=17, color=BODY, spacing=1.30, after=0)
 
-    # 3 · Problem formulation -------------------------------------------------
-    s = page(prs, 3, "Problem formulation", "Fog erases exactly what the robot needs to see")
-    _, iw, ih = picture(s, FIG_DIR / "custom_meat_s01_fog_levels.png", LEFT, 1.6, 7.2, 4.6)
-    text(s, LEFT, 1.6 + ih + 0.12, iw, 0.5,
-         "Our fine-tuned meat detector on the same S01 shelf: 13 of 13 boxes in clear air, 5 of 13 in heavy fog.",
-         size=11, color=GREY)
-    rx = 8.55
+    rect(s, LEFT, 5.05, 6.0, 0.015, RULE)
+    text(s, LEFT, 5.15, 6.2, 1.8, [
+        [("Team:  ", {"bold": True, "color": INK}), "Perception Team 1"],
+        [("Members:  ", {"bold": True, "color": INK}), "Yeonseok Lee, Byeongheon Chae, Seoyeon Kim, Manel, Thomas, Maxence"],
+        [("Date:  ", {"bold": True, "color": INK}), "December 14, 2026"],
+        [("GitHub:  ", {"bold": True, "color": INK}), "github.com/imyeonseog/fog-detection-project"],
+    ], size=14, color=BODY, spacing=1.25, after=4)
+
+    _, hw, hh = picture(s, FIG_DIR / "cover_hero_fog_vs_dcp.png", 7.15, 1.42, 5.48, 4.10)
+    rect(s, 7.15, 1.42 + hh + 0.12, hw, 0.012, RULE)
+    text(s, 7.15, 1.42 + hh + 0.20, hw, 0.55,
+         "S07 cold-storage sequence: Raw heavy fog (left) vs. DCP + Guided Filter (right).",
+         size=13, color=GREY, after=0)
+
+    # =========================================================================
+    # SLIDE 2 · 1. INTRODUCTION
+    # =========================================================================
+    s = page(prs, 2, "Introduction", "Motivation and Controlled Evaluation Scope")
+
+    text(s, LEFT, 1.58, 5.60, 4.90, [
+        [("Goal", {"bold": True, "size": 18, "color": INK})],
+        "Fix YOLOv8n, swap only the dehazer\n(6 methods), measure mAP, HOTA and FPS.",
+        [("Dataset & Two Tracks", {"bold": True, "size": 18, "color": INK})],
+        [("• Base Data: ", {"bold": True, "color": INK}), "8,194 RGB-D pairs (S01–S07)."],
+        [("• Track A (Safety): ", {"bold": True, "color": INK}), "Worker MOT & depth (S07)."],
+        [("• Track B (Cargo): ", {"bold": True, "color": INK}), "Meat & white icebox (S03, S06)."],
+        [("Setup", {"bold": True, "size": 18, "color": INK})],
+        "RTX 4060 · PyTorch 2.6 · 3 seeds · 11/11 tests",
+    ], size=16, color=BODY, spacing=1.2, after=7)
+
+    _, iw, ih = picture(s, FIG_DIR / "fig2_detection_comparison.png", 6.60, 1.55, 6.03, 4.2)
+    rect(s, 6.60, 1.55 + ih + 0.10, iw, 0.012, RULE)
+    text(s, 6.60, 1.55 + ih + 0.18, iw, 0.65,
+         "Figure 1. Same S07 heavy-fog frame: raw fog misses the worker (0 dets); dehazing recovers him.",
+         size=13, color=GREY, spacing=1.25, after=0)
+
+    # =========================================================================
+    # SLIDE 3 · 2. PROBLEM FORMULATION
+    # =========================================================================
+    s = page(prs, 3, "Problem Formulation", "Fog Physics, White-Object Collapse, and Research Questions")
+
+    _, iw, ih = picture(s, FIG_DIR / "custom_meat_s01_fog_levels.png", LEFT, 1.52, 6.6, 4.4)
+    rect(s, LEFT, 1.52 + ih + 0.10, iw, 0.012, RULE)
+    text(s, LEFT, 1.52 + ih + 0.18, iw, 0.55,
+         "Figure 2. Fine-tuned meat detector on S01: 13/13 (clear) → 5/13 (heavy fog).",
+         size=13, color=GREY, after=0)
+
+    rx = 7.65
     rw = 13.333 - LEFT - rx
-    text(s, rx, 1.55, rw, 0.9, "73% → 14%", size=44, bold=True, color=ACCENT)
-    text(s, rx, 2.4, rw, 0.6, "AP@50 of the white icebox, clear air vs. heavy fog", size=13, color=GREY)
-    rect(s, rx, 3.15, rw, 0.015, LINE)
-    text(s, rx, 3.3, rw, 1.3, [
-        [("I(x) = J(x) t(x) + A (1 − t(x))", {"bold": True, "size": 16, "color": INK})],
-        "Fog lowers transmission t and adds white airlight A, so white boxes dissolve into the background. "
-        "COCO also has no meat or icebox class (0% zero-shot).",
-    ], size=12.5, color=GREY, spacing=1.25, after=6)
-    rect(s, rx, 4.85, rw, 0.015, LINE)
-    text(s, rx, 5.0, rw, 1.8, [
-        [("Research questions", {"bold": True, "color": INK})],
-        "1   How much does dehazing raise mAP?",
-        "2   Do tracking and a learned model hold up in an unseen zone?",
-        "3   Does a higher PSNR mean better detection?",
-    ], size=12.5, color=GREY, spacing=1.2, after=5)
+    text(s, rx, 1.52, rw, 5.30, [
+        [("Scattering Model", {"bold": True, "size": 18, "color": INK})],
+        [("I(x) = J(x)·t(x) + A·(1 − t(x))", {"bold": True, "size": 18, "color": ACCENT})],
+        [("Why Perception Fails", {"bold": True, "size": 18, "color": INK})],
+        [("• White icebox: ", {"bold": True, "color": INK}), "AP@50 73.1% → 14.3%"],
+        [("• COCO gap: ", {"bold": True, "color": INK}), "0% on meat / icebox"],
+        [("• Depth holes: ", {"bold": True, "color": INK}), "41–53% missing"],
+        [("Research Questions", {"bold": True, "size": 18, "color": INK})],
+        "RQ1. Does dehazing raise mAP?",
+        "RQ2. Does tracking survive domain shift?",
+        "RQ3. PSNR vs. mAP? Clear-air cost?",
+    ], size=16, color=BODY, spacing=1.2, after=7)
 
-    # 4 · Methodology 1/3 -----------------------------------------------------
-    s = page(prs, 4, "Methodology", "One fixed detector, swappable dehazers, zero leakage", "1 / 3")
-    steps = [("RGB-D input", "1280×720 at ~30 fps,\nheavy fog + depth"),
-             ("Dehaze", "6 front-ends behind\none BGR interface"),
-             ("Detect & track", "YOLOv8n (conf 0.25)\nSORT / ByteTrack"),
-             ("Evaluate ×3", "mAP · HOTA · FPS\nseeds 42, 43, 44")]
-    sw = WIDTH / 4
-    for i, (t, d) in enumerate(steps):
-        x = LEFT + i * sw
-        rect(s, x, 1.65, sw - 0.3, 0.03, ACCENT if i == 1 else INK)
-        text(s, x, 1.8, sw - 0.3, 1.2, [[(f"{i + 1:02d}  ", {"color": ACCENT}), t],
-                                       [(d, {"bold": False, "size": 12, "color": GREY})]],
-             size=15, bold=True, spacing=1.2, after=4)
-    headers = ["Scene", "Content", "Frames", "Valid depth", "Role"]
-    rows = [["S01, S02", "Static meat (2 scenes)", "2,123", "52.2%", "Train"],
-            ["S04, S05", "Moving meat / static icebox", "2,119", "47.9%", "Train"],
-            ["S03", "Single moving meat", "934", "58.4%", "Held-out test · Track B"],
-            ["S06", "Moving white icebox", "992", "49.2%", "Held-out test · Track B"],
-            ["S07", "Warehouse entry, worker (30 s)", "860", "55.1%", "Held-out test · Track A"]]
-    table(s, LEFT, 3.35, [1.6, 4.1, 1.3, 1.6, 3.23], 0.46, headers, rows, size=12.5, left_cols={0, 1, 4})
-    text(s, LEFT, 6.3, WIDTH, 0.5,
-         "Scenes never cross the train/test line. Every per-seed COCO JSON, mean ± std summary and SHA-256 hash is in results/ on GitHub.",
-         size=11, color=GREY)
+    # =========================================================================
+    # SLIDE 4 · 3. METHODOLOGY (1/3)
+    # =========================================================================
+    s = page(prs, 4, "Methodology", "Modular Pipeline Architecture and Scene-Disjoint Data Split", "1 / 3")
 
-    # 5 · Methodology 2/3 -----------------------------------------------------
-    s = page(prs, 5, "Methodology", "Six ways to clear the fog", "2 / 3")
-    _, iw, ih = picture(s, compact_figure(FIG_DIR / "fig1_defog_comparison.png"), LEFT, 1.65, 7.6, 4.4)
-    text(s, LEFT, 1.65 + ih + 0.12, iw, 0.6,
-         "Same S07 frame. Without the guided filter (top right) DCP leaves blocky halos; the learned model "
-         "gets the highest PSNR on this frame (21.6 dB).", size=11, color=GREY, spacing=1.2)
-    rx = 8.85
+    stages = [
+        ("1. RGB-D Input", "1280×720 (~30 fps)\nHeavy fog + depth"),
+        ("2. Defog (6)", "Unified BGR uint8 I/O\nSingle + DCP/CLAHE"),
+        ("3. Fixed YOLOv8n", "conf = 0.25 fixed\nSORT / ByteTrack MOT"),
+        ("4. 3-Repeat Eval", "Seeds 42, 43, 44\nmAP · HOTA · FPS"),
+    ]
+    bw, gap = 2.74, 0.32
+    for i, (st_h, st_b) in enumerate(stages):
+        sx = LEFT + i * (bw + gap)
+        rect(s, sx, 1.45, bw, 1.25, SUBTLE if i != 1 else ACCENT_BG, border=ACCENT if i == 1 else RULE, border_pt=1.0)
+        text(s, sx + 0.16, 1.55, bw - 0.32, 1.1, [
+            [(st_h, {"bold": True, "size": 15.5, "color": ACCENT if i == 1 else INK})],
+            st_b,
+        ], size=13.5, color=BODY, spacing=1.15, after=4)
+        if i < 3:
+            text(s, sx + bw, 1.90, gap, 0.35, "→", size=16, color=INK, bold=True, align=PP_ALIGN.CENTER, after=0)
+
+    headers_s4 = ["Scene", "Code", "Scenario", "Frames", "Valid Depth", "Split & Role"]
+    rows_s4 = [
+        ["scene_01", "S01", "Multi-meat, static", "1,054", "47.9%", "Train only (Defog + Track B)"],
+        ["scene_02", "S02", "Single-meat, static", "1,069", "56.5%", "Train only (Defog + Track B)"],
+        ["scene_04", "S04", "Multi-meat, moving", "1,062", "48.6%", "Train only (Defog + Track B)"],
+        ["scene_05", "S05", "White icebox, static", "1,057", "47.3%", "Train only (Defog + Track B)"],
+        ["scene_03", "S03", "Single-meat, moving", "934", "58.4%", "Held-out Test (Track B, 0% leak)"],
+        ["scene_06", "S06", "White icebox, moving", "992", "49.2%", "Held-out Test (Track B, 0% leak)"],
+        ["scene_10", "S07", "Warehouse entry (30s)", "860", "55.1%", "Held-out Test (Track A MOT)"],
+    ]
+    booktabs_table(
+        s, LEFT, 2.92, [1.3, 0.8, 2.85, 1.05, 1.5, 4.43], 0.44,
+        headers_s4, rows_s4, size=14, accent_rows={4, 5, 6}, left_cols={0, 1, 2, 5},
+    )
+
+    text(s, LEFT, 6.56, WIDTH, 0.38,
+         "Strict scene-level split (0% leakage). Per-seed COCO JSONs & SHA-256 hashes in results/.",
+         size=13, color=GREY, after=0)
+
+    # =========================================================================
+    # SLIDE 5 · 3. METHODOLOGY (2/3)
+    # =========================================================================
+    s = page(prs, 5, "Methodology", "Dehazing Front-Ends and Serial DCP + CLAHE Order Design", "2 / 3")
+
+    _, iw, ih = picture(s, compact_figure(FIG_DIR / "fig1_defog_comparison.png"), LEFT, 1.50, 6.45, 4.65)
+    rect(s, LEFT, 1.50 + ih + 0.10, iw, 0.012, RULE)
+    text(s, LEFT, 1.50 + ih + 0.18, iw, 0.55,
+         "Figure 3. No Guided Filter → halos (top-right). Learned has the best PSNR (21.6 dB).",
+         size=13, color=GREY, after=0)
+
+    rx = 7.45
     rw = 13.333 - LEFT - rx
-    methods = [("identity", "raw frames, 150–203 FPS"),
-               ("CLAHE", "local contrast on the L channel, 30–57 FPS"),
-               ("DCP + guided filter", "dark channel prior, halo-free, ~9 FPS"),
-               ("ResidualDehazeNet", "85K-param CNN, +6.6 pp over AOD-Net"),
-               (None, "Added after midterm feedback"),
-               ("DCP → CLAHE", "dehaze, then lift the dark shadows"),
-               ("CLAHE → DCP", "contrast first, guided filter cleans noise")]
-    y = 1.6
-    for name, desc in methods:
-        if name is None:
-            rect(s, rx, y + 0.08, rw, 0.015, LINE)
-            text(s, rx, y + 0.2, rw, 0.3, desc.upper(), size=9.5, bold=True, color=ACCENT)
-            y += 0.55
-            continue
-        text(s, rx, y, rw, 0.7, [[(name, {"bold": True, "color": INK, "size": 14})], desc],
-             size=12, color=GREY, spacing=1.15, after=1)
-        y += 0.72
+    text(s, rx, 1.52, rw, 5.30, [
+        [("Baseline Methods (4)", {"bold": True, "size": 18, "color": INK})],
+        [("• identity: ", {"bold": True, "color": INK}), "raw fog, 150–203 FPS"],
+        [("• CLAHE: ", {"bold": True, "color": INK}), "local contrast, 30–57 FPS"],
+        [("• DCP + Guided Filter: ", {"bold": True, "color": INK}), "physics prior, ~9 FPS"],
+        [("• ResidualDehazeNet: ", {"bold": True, "color": INK}), "85K CNN, +6.6 pp vs AOD-Net"],
+        [("Midterm Feedback: Serial Combos", {"bold": True, "size": 18, "color": ACCENT})],
+        [("• DCP → CLAHE: ", {"bold": True, "color": INK}), "lift dark shadows (+55% luma)"],
+        [("• CLAHE → DCP: ", {"bold": True, "color": INK}), "filter last, less noise"],
+    ], size=16, color=BODY, spacing=1.2, after=9)
 
-    # 6 · Methodology 3/3 -----------------------------------------------------
-    s = page(prs, 6, "Methodology", "More labels: our own frames vs. web images", "3 / 3")
-    cols = [("120", "Baseline v1", "Train scenes S01, S02, S04, S05.\nClasses: meat, icebox, person.", INK),
-            ("302", "+ our own frames (v2_orig)", "+200 frames from train scenes. A visual audit dropped 18 empty "
-             "scene_04 frames, leaving +182 frames and 1,222 boxes.", ACCENT),
-            ("341", "+ web images (v2_orig + web)", "160 Wikimedia images (CC0 / PD / CC-BY, attribution logged). "
-             "121 off-topic ones were discarded, leaving +39 (23 meat, 16 icebox).", INK)]
-    for i, (num, head, desc, col) in enumerate(cols):
-        x = LEFT + i * 4.0
-        rect(s, x, 1.75, 3.6, 0.02, LINE)
-        text(s, x, 1.95, 3.6, 1.1, num, size=60, bold=True, color=col)
-        text(s, x, 3.1, 3.6, 0.4, head, size=15, bold=True)
-        text(s, x, 3.55, 3.5, 2.0, desc, size=13, color=GREY, spacing=1.3)
-    rect(s, LEFT, 5.75, WIDTH, 0.015, LINE)
-    text(s, LEFT, 5.9, WIDTH, 0.8, [[("Same recipe for all three: ", {"bold": True, "color": INK}),
-                                      "40 epochs, imgsz 640, seed 42, tested on the same 100 held-out frames (S03, S06, S07) "
-                                      "under heavy fog and clear air, 4 dehazers, 3 repeats."]],
-         size=13, color=GREY, spacing=1.25)
+    # =========================================================================
+    # SLIDE 6 · 3. METHODOLOGY (3/3)
+    # =========================================================================
+    s = page(prs, 6, "Methodology", "Track B Dataset Expansion: In-Domain vs. Web Images", "3 / 3")
 
-    # 7 · Verification 1/3 ----------------------------------------------------
-    s = page(prs, 7, "Verification", "Order matters: CLAHE → DCP tracks best", "1 / 3")
-    lw = 3.55
-    text(s, LEFT, 1.6, lw, 1.0, "57.7%", size=60, bold=True, color=ACCENT)
-    text(s, LEFT, 2.7, lw, 0.8, "ByteTrack HOTA with CLAHE → DCP, the best of six (raw input: 48.9%)",
-         size=13, color=GREY, spacing=1.25)
-    notes = [("54.4%", "icebox AP@50 with the opposite order, DCP → CLAHE (raw: 14.6%)"),
-             ("21.3 dB", "best PSNR goes to the learned model, yet it is not the best detector"),
-             ("−10.6 pp", "lost in clear air when dehazing always runs (61.3% → 50.7%)")]
-    y = 3.55
-    for num, lab in notes:
-        rect(s, LEFT, y, lw, 0.015, LINE)
-        text(s, LEFT, y + 0.12, lw, 0.9, [[(num + "  ", {"bold": True, "color": INK, "size": 16}), lab]],
-             size=12, color=GREY, spacing=1.2)
-        y += 0.98
-    headers = ["Condition", "Track A", "Person", "HOTA", "Icebox", "Luma", "PSNR*", "FPS"]
-    rows = [["identity (raw)", "14.8", "44.4", "48.9", "14.6", "143.1", "15.2", "203.5"],
-            ["CLAHE", "17.0", "50.9", "50.9", "36.1", "138.8", "16.3", "56.8"],
-            ["DCP", "22.9", "53.8", "55.3", "53.2", "46.4", "12.3", "8.7"],
-            ["DCP → CLAHE", "19.0", "42.3", "50.7", "54.4", "71.8", "15.6", "9.7"],
-            ["CLAHE → DCP", "23.1", "54.5", "57.7", "54.3", "54.5", "13.2", "9.9"],
-            ["Learned", "17.6", "52.7", "44.6", "52.3", "102.8", "21.3", "16.7"]]
-    tx = LEFT + lw + 0.55
-    tw = 13.333 - LEFT - tx
-    cw = [2.05] + [(tw - 2.05) / 7] * 7
-    table(s, tx, 1.65, cw, 0.62, headers, rows, size=13.5, accent_rows={4},
-          bold_cells={(3, 4), (5, 6), (0, 7)})
-    text(s, tx, 1.65 + 0.62 * 7 + 0.15, tw, 0.6,
-         "Heavy fog, mean of 3 seeds. Track A = S07 COCO mAP@50 (%), Person and Icebox = AP@50 (%), HOTA = ByteTrack (%). "
-         "*PSNR in dB on Track B held-out frames. Bold = best in column.", size=10, color=GREY, spacing=1.2)
+    headers_s6 = ["Training Set", "Images", "Added Source", "Boxes"]
+    rows_s6 = [
+        ["Baseline", "120", "Train scenes S01, S02, S04, S05", "697"],
+        ["+ Our frames", "302", "+182 extra Train-scene frames", "+1,222"],
+        ["+ Web images", "341", "+39 Wikimedia (CC0/PD/CC-BY)", "+69"],
+    ]
+    booktabs_table(
+        s, LEFT, 1.55, [2.0, 0.85, 3.6, 1.15], 0.62,
+        headers_s6, rows_s6, size=14, accent_rows={1}, left_cols={0, 2},
+    )
 
-    # 8 · Verification 2/3 ----------------------------------------------------
-    s = page(prs, 8, "Verification", "In-domain labels beat web images", "2 / 3")
-    _, iw, ih = picture(s, FIG_DIR / "fig_labeling_twotrack_comparison.png", LEFT, 1.55, WIDTH, 4.3, align="center")
-    y = 1.55 + ih + 0.25
-    rect(s, LEFT, y, WIDTH, 0.015, LINE)
-    text(s, LEFT, y + 0.15, half - 0.4, 0.9, [[("Our own frames win everywhere. ", {"bold": True, "color": ACCENT}),
-                                               "DCP crosses 50% (50.3%) and icebox reaches 56.1%."]],
-         size=13.5, color=GREY, spacing=1.25)
-    text(s, LEFT + half, y + 0.15, half, 0.9, [[("Web images help meat only. ", {"bold": True, "color": INK}),
-                                                "Meat rises in all four settings, icebox drops, so we add them for meat."]],
-         size=13.5, color=GREY, spacing=1.25)
+    text(s, LEFT, 4.25, 7.45, 2.5, [
+        [("Controlled 40-Epoch Protocol", {"bold": True, "size": 18, "color": INK})],
+        "• Same training: 40 epochs, imgsz 640, seed 42.",
+        "• Same test: 100 held-out frames (S03, S06, S07).",
+        "• Web licenses logged in attribution.csv.",
+        "• Why web? 120 images lack variety; test if open photos help.",
+    ], size=16, color=BODY, spacing=1.25, after=8)
 
-    # 9 · Verification 3/3 ----------------------------------------------------
-    s = page(prs, 9, "Verification", "Dehaze only when it is foggy", "3 / 3")
-    vw = 5.75
+    rect(s, 8.45, 1.55, 4.18, 4.95, SUBTLE, border=RULE, border_pt=0.8)
+    text(s, 8.70, 1.76, 3.68, 4.55, [
+        [("Visual Contact-Sheet Audit", {"bold": True, "size": 18, "color": ACCENT})],
+        [("1. Empty Rack Frames", {"bold": True, "size": 16, "color": INK})],
+        "Removed 18 empty scene_04 frames (200 → 182).",
+        [("2. Off-Topic Web Photos", {"bold": True, "size": 16, "color": INK})],
+        "Purged 121 off-topic photos: 160 → 39 kept (23 meat, 16 icebox).",
+    ], size=15, color=BODY, spacing=1.25, after=10)
+
+    # =========================================================================
+    # SLIDE 7 · 4. VERIFICATION (1/3)
+    # =========================================================================
+    s = page(prs, 7, "Verification", "Six-Condition Results: Order Effects and Failure Modes", "1 / 3")
+
+    headers_s7 = ["Condition", "Track A\n@50", "Track A\n50-95", "Person\n@50", "Byte\nHOTA", "Icebox\n@50", "Luma\n(L)", "PSNR\n(dB)*", "FPS"]
+    rows_s7 = [
+        ["identity (raw)", "14.8", "9.8", "44.4", "48.9", "14.6", "143.1", "15.2", "203.5"],
+        ["CLAHE", "17.0", "12.6", "50.9", "50.9", "36.1", "138.8", "16.3", "56.8"],
+        ["DCP (Guided)", "22.9", "18.2", "53.8", "55.3", "53.2", "46.4", "12.3", "8.7"],
+        ["DCP → CLAHE", "19.0", "15.1", "42.3", "50.7", "54.4", "71.8", "15.6", "9.7"],
+        ["CLAHE → DCP", "23.1", "19.3", "54.5", "57.7", "54.3", "54.5", "13.2", "9.9"],
+        ["Learned (ResD.)", "17.6", "11.3", "52.7", "44.6", "52.3", "102.8", "21.3", "16.7"],
+    ]
+    booktabs_table(
+        s, LEFT, 1.45, [2.33, 1.2, 1.25, 1.2, 1.2, 1.2, 1.1, 1.2, 1.05], 0.47,
+        headers_s7, rows_s7, size=15,
+        bold_cells={(4, 1), (4, 2), (4, 3), (4, 4), (3, 5), (5, 7), (0, 8)}, left_cols={0},
+    )
+
+    text(s, LEFT, 4.78, WIDTH, 0.3,
+         "Heavy fog, mean of 3 seeds (%). *PSNR & Luma on Track B. Blue bold = best in column.",
+         size=12.5, color=GREY, after=0)
+
+    rect(s, LEFT, 5.15, WIDTH, 0.015, RULE)
+
+    col_w = (WIDTH - 0.55) / 2.0
+    text(s, LEFT, 5.27, col_w, 1.70, [
+        [("Order Effects", {"bold": True, "size": 17, "color": INK})],
+        "• DCP → CLAHE: #1 icebox (54.4%), noisier (FP 14)",
+        "• CLAHE → DCP: #1 tracking (HOTA 57.7%, FP 4)",
+    ], size=15, color=BODY, spacing=1.15, after=5)
+
+    text(s, LEFT + col_w + 0.55, 5.27, col_w, 1.70, [
+        [("Limitations", {"bold": True, "size": 17, "color": INK})],
+        "• PSNR ≠ mAP: Learned best PSNR, MOTA 9.1%",
+        "• Clear air: always-on cascade −10.6 pp",
+        "• Track A truth: YOLOv8m output, not human labels",
+    ], size=15, color=BODY, spacing=1.15, after=5)
+
+    # =========================================================================
+    # SLIDE 8 · 4. VERIFICATION (2/3)
+    # =========================================================================
+    s = page(prs, 8, "Verification", "Track B Scaling: In-Domain Frames vs. Web Images", "2 / 3")
+
+    _, iw, ih = picture(s, FIG_DIR / "fig_labeling_twotrack_comparison_named.png", LEFT, 1.40, WIDTH, 3.55, align="center")
+    rect(s, LEFT, 1.44 + ih + 0.14, WIDTH, 0.015, RULE)
+
+    y_txt = 1.44 + ih + 0.26
+    text(s, LEFT, y_txt, col_w, 1.45, [
+        [("+ Our Frames (302) Wins Overall", {"bold": True, "size": 17, "color": ACCENT})],
+        "• All 4 conditions up: DCP 50.3%, Icebox 56.1%.",
+        "• Clear Learned 55.2% → 61.5%.",
+    ], size=15, color=BODY, spacing=1.15, after=5)
+
+    text(s, LEFT + col_w + 0.55, y_txt, col_w, 1.45, [
+        [("+ Web Images (341): Meat Only", {"bold": True, "size": 17, "color": INK})],
+        "• Meat up in all 4 (Learned Meat 50.3%).",
+        "• Icebox drops → use web data for meat only.",
+    ], size=15, color=BODY, spacing=1.15, after=5)
+
+    # =========================================================================
+    # SLIDE 9 · 4. VERIFICATION (3/3)
+    # =========================================================================
+    s = page(prs, 9, "Verification", "4-Way Video Verification and Deployment Strategy", "3 / 3")
+
+    gap = 0.33
+    vw = (WIDTH - gap) / 2.0
     vh = vw * 9 / 16
-    for i, (vid, poster, cap) in enumerate([
-        ("demo_s07_person_tracking_4way.mp4", "video_poster_s07.jpg",
-         "S07 worker tracking · identity, CLAHE, DCP, DCP → CLAHE"),
-        ("demo_warehouse_meat_icebox_4way.mp4", "video_poster_warehouse.jpg",
-         "S03 / S06 meat and icebox · DCP → CLAHE restores the white boxes"),
+    vy = 2.15
+    for i, (vid, poster, head, watch) in enumerate([
+        ("demo_s07_person_tracking_4way_slide.mp4", "video_poster_s07_slide.jpg",
+         "Video 1 · S07 worker (Safety)",
+         "raw & CLAHE lose him, DCP keeps tracking."),
+        ("demo_warehouse_meat_icebox_4way_slide.mp4", "video_poster_warehouse_slide.jpg",
+         "Video 2 · S03 / S06 cargo",
+         "raw finds 1 icebox, DCP → CLAHE finds 5–7."),
     ]):
-        x = LEFT + i * (WIDTH - vw)
-        s.shapes.add_movie(str(VID_DIR / vid), Inches(x), Inches(1.6), width=Inches(vw), height=Inches(vh),
-                           poster_frame_image=str(FIG_DIR / poster), mime_type="video/mp4")
-        text(s, x, 1.6 + vh + 0.1, vw, 0.3, cap, size=11, color=GREY)
-    y = 1.6 + vh + 0.65
-    rect(s, LEFT, y, WIDTH, 0.015, LINE)
-    text(s, LEFT, y + 0.18, half - 0.4, 1.0, [[("Clear air → skip it", {"bold": True, "color": INK, "size": 17})],
-                                             "identity at 150–200 FPS, no over-dehazing penalty."],
-         size=13, color=GREY, spacing=1.25, after=3)
-    text(s, LEFT + half, y + 0.18, half, 1.0, [[("Heavy fog → switch it on", {"bold": True, "color": ACCENT, "size": 17})],
-                                              "CLAHE → DCP for worker tracking (HOTA 57.7%), DCP → CLAHE for white icebox (54.4%)."],
-         size=13, color=GREY, spacing=1.25, after=3)
+        vx = LEFT + i * (vw + gap)
+        text(s, vx, 1.42, vw, 0.85, [
+            [(head, {"bold": True, "size": 15, "color": ACCENT})],
+            [("Watch: ", {"bold": True, "color": INK}), watch],
+        ], size=15, color=BODY, spacing=1.05, after=2)
+        s.shapes.add_movie(
+            str(VID_DIR / vid), Inches(vx), Inches(vy), width=Inches(vw), height=Inches(vh),
+            poster_frame_image=str(FIG_DIR / poster), mime_type="video/mp4",
+        )
+
+    y_c = vy + vh + 0.20
+    rect(s, LEFT, y_c, WIDTH, 0.02, INK)
+    text(s, LEFT, y_c + 0.10, WIDTH, 0.9, [
+        [("Deployment: ", {"bold": True, "color": ACCENT}),
+         "clear air → bypass (150–200 FPS) · heavy fog → CLAHE→DCP (safety) or DCP→CLAHE (cargo)."],
+        [("Cost: ", {"bold": True, "color": INK}),
+         "DCP runs ~9 FPS → gate by fog level, half-res DCP, or Learned (16.7 FPS)."],
+    ], size=15, color=BODY, spacing=1.1, after=3)
 
     OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT_PPTX))

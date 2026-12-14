@@ -10,7 +10,7 @@ Matched 1:1 to `deliverables/final_submission/01_발표자료.pptx` (Target time
   > "Good afternoon, everyone. Today I will present our perception project, **FogDet**: a controlled evaluation of front-end dehazing for object detection and tracking in cold-storage warehouses.
   > In cold storage, condensation around doors creates dense fog that washes out image contrast and breaks robotic perception.
   > Instead of inventing a new black-box detector, we built a standardized modular pipeline — **Defog, YOLOv8n, Tracking, and Evaluation** — using 8,194 cold-storage RGB-D pairs.
-  > Keeping the detector completely fixed, we systematically tested six dehazing conditions across two tracks: worker safety on Track A, and custom meat and icebox inventory on Track B."
+  > Keeping the detector completely fixed, we systematically tested six dehazing conditions across two tracks: worker safety on Track A, and custom meat and icebox inventory on Track B — where we also expanded training data using both extra original warehouse frames and open-license web images."
 
 ---
 
