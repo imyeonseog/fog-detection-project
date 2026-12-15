@@ -91,10 +91,10 @@ def build_folder_diagram(out_png: Path) -> None:
         "3. Clear Reference Videos (no_fog, Optional)",
         [
             "robotvision&ai_perception_original_rgb_no_fog/",
-            "├─ 1.meat_lots_static/original_rgb_no_fog.mp4",
-            "├─ 2.meat_one_static/original_rgb_no_fog.mp4",
+            "├─ S01_meat_multi_static/original_rgb_no_fog.mp4",
+            "├─ S02_meat_single_static/original_rgb_no_fog.mp4",
             "├─ ... (7 clear videos in configs/scene_split.yaml)",
-            "└─ 7.warehouse_entry_30s/original_rgb_no_fog.mp4",
+            "└─ S07_warehouse_entry_30s/original_rgb_no_fog.mp4",
         ],
         edge="#475569", face="#f1f5f9", title_col="#0f172a",
     )
@@ -214,7 +214,7 @@ def build_docx():
     sub = doc.add_paragraph()
     sub.paragraph_format.space_after = Pt(10)
     sr = sub.add_run(
-        "연구 분야 / 팀: Perception Team 1 (이연석, 채병헌, 김서연, Manel, Thomas, Maxence)\n"
+        "연구 분야 / 팀: perception01 (Perception Team 1 · 팀장 이연석 · 팀원 채병헌, 김서연, Manel, Thomas, Maxence)\n"
         "GitHub 저장소: https://github.com/imyeonseog/fog-detection-project (main 브랜치)\n"
         "목적: 처음 보는 평가자도 이 문서만 보고 환경 설치 → 데이터 배치 → 1줄 실행 → 3회 반복 지표 확인까지 100% 재현할 수 있도록 작성"
     )
@@ -269,11 +269,9 @@ cd robotvisionai_ws""")
 uv venv --python 3.11 .venv
 source .venv/bin/activate
 
-# 2) CUDA 12.4용 PyTorch 설치
-uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
-
-# 3) 프로젝트 고정 의존성 설치
-uv pip install -r requirements.txt""")
+# 2) 프로젝트 고정 의존성 일괄 설치 (requirements.txt 상단에 CUDA 12.4 인덱스 포함)
+uv pip install -r requirements.txt
+# (일반 pip 사용 시: pip install -r requirements.txt)""")
 
     add_heading_2(doc, "2-4. 설치 완료 중간 확인 (필수)")
     doc.add_paragraph(
@@ -295,9 +293,10 @@ PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -v
     doc.add_paragraph(
         "강의에서 배포된 냉동창고 안개 RGB-D 데이터셋(`robotvision&ai_perception_dataset`, 9개 폴더 8,194 RGB-D 쌍; "
         "학생 배포본 `S01~S07` 7개 핵심 시나리오 대응)과 맑은 참조 영상(`robotvision&ai_perception_original_rgb_no_fog`, 7개 MP4)을 "
-        "로컬 디스크에 배치합니다. 기본 경로는 `/home/<user>/Desktop/`이며, 다른 경로에 둔 경우 "
-        "`configs/scene_split.yaml` 및 실행 YAML 파일의 `dataset_root` / `no_fog_root` 값만 수정하면 됩니다."
+        "로컬 디스크에 배치합니다. 기본 경로는 `/home/lys/Desktop/`으로 설정되어 있으며, 평가 PC의 다른 폴더에 둔 경우 아래 1줄 명령으로 `configs/*.yaml` 경로를 일괄 변경하면 됩니다."
     )
+    add_code_block(doc, """# 데이터셋을 다른 폴더(예: /home/evaluator/datasets)에 둔 경우 1줄로 경로 일괄 변경
+sed -i "s|/home/lys/Desktop|/home/evaluator/datasets|g" configs/*.yaml""")
 
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -331,10 +330,12 @@ PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -v
     )
 
     add_heading_2(doc, "4-1. 단일 조건 파이프라인 즉시 실행 (Config 경로 포함)")
-    add_code_block(doc, """# DCP + Guided Filter 전처리 -> YOLOv8n 검출 -> ByteTrack 추적 (detections.json, tracks.txt 생성)
-PYTHONPATH=. .venv/bin/python -m fogdet.run --config configs/dcp_yolo.yaml
+    add_code_block(doc, """# 1) Track A 최고 조합 (CLAHE -> DCP + YOLOv8n + ByteTrack) 즉시 실행
+PYTHONPATH=. .venv/bin/python -m fogdet.run --config configs/clahe_dcp_yolo.yaml
 
-# 기타 조건 config: configs/identity_yolo.yaml | configs/clahe_yolo.yaml | configs/learned_yolo.yaml""")
+# 2) 기타 조건 config (단일 줄 교체 실행 가능):
+#    configs/identity_yolo.yaml | configs/clahe_yolo.yaml | configs/dcp_yolo.yaml
+#    configs/dcp_clahe_yolo.yaml | configs/learned_yolo.yaml""")
 
     add_heading_2(doc, "4-2. Track A 전체 3회 반복 벤치마크 (COCO 검출 + 농도 스윕 + MOT + Depth)")
     add_code_block(doc, """# (선택) 학습 기반 ResidualDehazeNet 사전 학습 (장면 단위 분할)
@@ -353,7 +354,11 @@ PYTHONPATH=. .venv/bin/python scripts/run_custom_warehouse_benchmark.py --learne
 
 # 방향 1 (v2_orig, 원본 추가 302장) 및 방향 1+2 (v2_orig+web, 웹 보강 341장) 재현
 PYTHONPATH=. .venv/bin/python scripts/build_yolo_warehouse_v2.py --no-web --reviewed-only --out data/yolo_warehouse_v2_orig
-PYTHONPATH=. .venv/bin/python scripts/run_custom_warehouse_benchmark.py --dataset v2 --yolo-yaml data/yolo_warehouse_v2_orig/dataset.yaml --out-dir runs/benchmark_warehouse_v2_orig --epochs 40""")
+PYTHONPATH=. .venv/bin/python scripts/run_custom_warehouse_benchmark.py --dataset v2 --yolo-yaml data/yolo_warehouse_v2_orig/dataset.yaml --out-dir runs/benchmark_warehouse_v2_orig --epochs 40
+
+# (참고) AOD-Net vs ResidualDehazeNet 동일 조건 20-epoch 비교 재현
+PYTHONPATH=. .venv/bin/python -m fogdet.train_defog --config configs/train_aodnet_local.yaml
+PYTHONPATH=. .venv/bin/python scripts/eval_aodnet_comparison.py""")
 
     # =========================================================================
     # 5. 결과 확인 방법
